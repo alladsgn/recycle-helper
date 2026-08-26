@@ -73,6 +73,12 @@ document.addEventListener('DOMContentLoaded', function () {
 		var locateButtonLabel = root.querySelector('[data-location-switch-text]');
 		var locationStatus = root.querySelector('[data-location-status]');
 		var materialButtons = Array.prototype.slice.call(root.querySelectorAll('[data-material-filters] [data-material-filter]'));
+		var moreFilter = root.querySelector('[data-material-more]');
+		var moreToggle = moreFilter ? moreFilter.querySelector('[data-material-more-toggle]') : null;
+		var moreMenu = moreFilter ? moreFilter.querySelector('[data-material-more-menu]') : null;
+		var moreOptionInputs = moreFilter ? Array.prototype.slice.call(moreFilter.querySelectorAll('[data-material-more-option]')) : [];
+		var moreApplyButton = moreFilter ? moreFilter.querySelector('[data-material-more-apply]') : null;
+		var moreResetButton = moreFilter ? moreFilter.querySelector('[data-material-more-reset]') : null;
 
 		function text(key, fallback) {
 			return config[key] || fallback;
@@ -139,6 +145,61 @@ document.addEventListener('DOMContentLoaded', function () {
 			locateButton.setAttribute('aria-checked', active ? 'true' : 'false');
 			locateButton.disabled = Boolean(disabled);
 			setLocateButtonText(label || text('locateButton', 'Show nearby'));
+		}
+
+		function moreMenuIsOpen() {
+			return Boolean(moreMenu && !moreMenu.hasAttribute('hidden'));
+		}
+
+		function materialIsMoreSelection(material) {
+			return moreOptionInputs.some(function (input) {
+				return input.value === material;
+			});
+		}
+
+		function syncMoreFilterState() {
+			if (!moreToggle) return;
+
+			var isMoreSelection = materialIsMoreSelection(currentMaterial);
+			moreToggle.classList.toggle('is-selected', isMoreSelection);
+			moreToggle.setAttribute('aria-pressed', isMoreSelection ? 'true' : 'false');
+
+			moreOptionInputs.forEach(function (input) {
+				input.checked = input.value === currentMaterial;
+			});
+		}
+
+		function setMoreMenuOpen(open) {
+			if (!moreToggle || !moreMenu) return;
+
+			if (open) {
+				syncMoreFilterState();
+				moreMenu.removeAttribute('hidden');
+			} else {
+				moreMenu.setAttribute('hidden', '');
+			}
+
+			moreToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		}
+
+		function setCurrentMaterial(material, options) {
+			var nextMaterial = normalizeMaterial(material || 'all');
+			if (lockMaterial && nextMaterial !== currentMaterial) return;
+
+			currentMaterial = nextMaterial;
+			updateActiveMaterialButtons();
+			setLocationStatus('');
+			mapFitRequestId += 1;
+
+			if (map) {
+				map.stop();
+			}
+
+			if (!options || !options.keepMenuOpen) {
+				setMoreMenuOpen(false);
+			}
+
+			applyFilters({ fitToResults: currentMaterial !== 'all' });
 		}
 
 		function renderMessage(title, messageText) {
@@ -1527,6 +1588,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				button.classList.toggle('rh-material-chip--active', isActive);
 				button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
 			});
+			syncMoreFilterState();
 		}
 
 		function updatePointTypeControls() {
@@ -1549,16 +1611,69 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			btn.addEventListener('click', function () {
 				if (lockMaterial && (btn.dataset.materialFilter || 'all') !== currentMaterial) return;
-				currentMaterial = normalizeMaterial(btn.dataset.materialFilter || 'all');
-				updateActiveMaterialButtons();
-				setLocationStatus('');
-				mapFitRequestId += 1;
-				if (map) {
-					map.stop();
-				}
-				applyFilters({ fitToResults: currentMaterial !== 'all' });
+				setCurrentMaterial(btn.dataset.materialFilter || 'all');
 			});
 		});
+
+		if (moreToggle) {
+			if (lockMaterial && !materialIsMoreSelection(currentMaterial)) {
+				moreToggle.disabled = true;
+			}
+
+			moreToggle.addEventListener('click', function () {
+				if (moreToggle.classList.contains('is-selected')) {
+					setCurrentMaterial('all');
+					return;
+				}
+
+				setMoreMenuOpen(!moreMenuIsOpen());
+			});
+		}
+
+		moreOptionInputs.forEach(function (input) {
+			input.addEventListener('change', function () {
+				if (!input.checked) return;
+
+				moreOptionInputs.forEach(function (otherInput) {
+					if (otherInput !== input) {
+						otherInput.checked = false;
+					}
+				});
+			});
+		});
+
+		if (moreApplyButton) {
+			moreApplyButton.addEventListener('click', function () {
+				var checkedInput = moreOptionInputs.find(function (input) {
+					return input.checked;
+				});
+
+				setCurrentMaterial(checkedInput ? checkedInput.value : 'all');
+			});
+		}
+
+		if (moreResetButton) {
+			moreResetButton.addEventListener('click', function () {
+				setCurrentMaterial('all');
+			});
+		}
+
+		if (moreFilter) {
+			document.addEventListener('click', function (event) {
+				if (!moreMenuIsOpen() || moreFilter.contains(event.target)) return;
+
+				setMoreMenuOpen(false);
+				syncMoreFilterState();
+			});
+
+			document.addEventListener('keydown', function (event) {
+				if (event.key !== 'Escape' || !moreMenuIsOpen()) return;
+
+				setMoreMenuOpen(false);
+				moreToggle.focus();
+				syncMoreFilterState();
+			});
+		}
 
 		if (pointTypeSelect) {
 			pointTypeSelect.addEventListener('change', function () {

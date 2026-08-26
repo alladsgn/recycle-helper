@@ -52,6 +52,27 @@ $lock_material = (bool) $args['lock_material'];
 $explicit_point_ids = array_values( array_filter( array_unique( array_map( 'absint', (array) $args['explicit_point_ids'] ) ) ) );
 $point_type_select_id = wp_unique_id( 'rh-point-type-filter-' );
 $type_options = array( 'all' => $map_ui_texts['pointTypeAll'] ) + $point_types;
+$primary_material_filter_codes = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'TEXTILE' );
+$map_material_filter_labels = array(
+	'ru' => array( 'PACKAGING' => 'Пластик и металл' ),
+	'lt' => array( 'PACKAGING' => 'Plastikas ir metalas' ),
+	'en' => array( 'PACKAGING' => 'Plastic and metal' ),
+	'uk' => array( 'PACKAGING' => 'Пластик і метал' ),
+);
+$visible_material_filters = array();
+$more_material_filters = array();
+
+foreach ( $map_materials as $material ) {
+	if ( isset( $material['show_filter'] ) && ! $material['show_filter'] ) {
+		continue;
+	}
+
+	if ( in_array( $material['code'], $primary_material_filter_codes, true ) ) {
+		$visible_material_filters[] = $material;
+	} else {
+		$more_material_filters[] = $material;
+	}
+}
 ?>
 
 <div
@@ -67,30 +88,56 @@ $type_options = array( 'all' => $map_ui_texts['pointTypeAll'] ) + $point_types;
 		<?php if ( $show_material_filters ) : ?>
 			<div class="rh-map-control-row rh-material-map-filter" data-material-filters>
 				<span class="rh-material-map-filter__label"><?php echo esc_html( $map_ui_texts['materialsFilterLabel'] ); ?></span>
-				<div class="rh-material-map-filter__buttons">
-					<button class="rh-material-chip" type="button" data-material-filter="all" aria-pressed="false" <?php disabled( $lock_material && 'all' !== $default_material ); ?>>
-						<span><?php echo esc_html( $map_ui_texts['materialsAll'] ); ?></span>
-					</button>
-					<?php foreach ( $map_materials as $material ) : ?>
-						<?php if ( isset( $material['show_filter'] ) && ! $material['show_filter'] ) : ?>
-							<?php continue; ?>
-						<?php endif; ?>
-						<button
-							class="rh-material-chip"
-							type="button"
-							data-material-filter="<?php echo esc_attr( $material['code'] ); ?>"
-							aria-pressed="false"
-							<?php disabled( $lock_material && $default_material !== $material['code'] ); ?>
-							style="--rh-material-color: <?php echo esc_attr( $material['color'] ); ?>; --rh-material-bg: <?php echo esc_attr( $material['background'] ); ?>;"
-						>
-							<?php if ( ! empty( $material['icon_url'] ) ) : ?>
-								<img class="rh-material-chip__icon" src="<?php echo esc_url( $material['icon_url'] ); ?>" alt="" aria-hidden="true">
-							<?php else : ?>
-								<span class="rh-material-chip__dot" aria-hidden="true"></span>
-							<?php endif; ?>
-							<span><?php echo esc_html( $material['label'] ); ?></span>
+				<div class="rh-material-map-filter__main">
+					<div class="rh-map-location-pill">
+						<button class="rh-map-location-switch" type="button" role="switch" aria-checked="false" aria-label="<?php echo esc_attr( $map_ui_texts['locateButton'] ); ?>" data-locate-button>
+							<span class="rh-map-location-switch__text" data-location-switch-text><?php echo esc_html( $map_ui_texts['locateButton'] ); ?></span>
+							<span class="rh-map-location-switch__track" aria-hidden="true">
+								<span class="rh-map-location-switch__thumb"></span>
+							</span>
 						</button>
-					<?php endforeach; ?>
+					</div>
+					<div class="rh-material-map-filter__buttons">
+						<button class="rh-material-chip" type="button" data-material-filter="all" aria-pressed="false" <?php disabled( $lock_material && 'all' !== $default_material ); ?>>
+							<span><?php echo esc_html( $map_ui_texts['materialsAll'] ); ?></span>
+						</button>
+						<?php foreach ( $visible_material_filters as $material ) : ?>
+							<?php $material_filter_label = $map_material_filter_labels[ $lang ][ $material['code'] ] ?? $material['label']; ?>
+							<button
+								class="rh-material-chip"
+								type="button"
+								data-material-filter="<?php echo esc_attr( $material['code'] ); ?>"
+								aria-pressed="false"
+								<?php disabled( $lock_material && $default_material !== $material['code'] ); ?>
+								style="--rh-material-color: <?php echo esc_attr( $material['color'] ); ?>; --rh-material-bg: <?php echo esc_attr( $material['background'] ); ?>;"
+							>
+								<span><?php echo esc_html( $material_filter_label ); ?></span>
+							</button>
+						<?php endforeach; ?>
+					</div>
+					<?php if ( $more_material_filters ) : ?>
+						<div class="rh-material-more" data-material-more>
+							<button class="rh-material-more__toggle" type="button" aria-expanded="false" aria-haspopup="true" data-material-more-toggle>
+								<span><?php echo esc_html( sprintf( $map_ui_texts['materialsMore'], count( $more_material_filters ) ) ); ?></span>
+								<span class="rh-material-more__icon" aria-hidden="true"></span>
+							</button>
+							<div class="rh-material-more__menu" data-material-more-menu hidden>
+								<div class="rh-material-more__options">
+									<?php foreach ( $more_material_filters as $material ) : ?>
+										<label class="rh-material-more__option">
+											<input type="checkbox" value="<?php echo esc_attr( $material['code'] ); ?>" data-material-more-option <?php disabled( $lock_material && $default_material !== $material['code'] ); ?>>
+											<span><?php echo esc_html( $material['label'] ); ?></span>
+										</label>
+									<?php endforeach; ?>
+								</div>
+								<div class="rh-material-more__actions">
+									<button class="rh-material-more__button rh-material-more__button--reset" type="button" data-material-more-reset><?php echo esc_html( $map_ui_texts['materialsReset'] ); ?></button>
+									<button class="rh-material-more__button rh-material-more__button--apply" type="button" data-material-more-apply><?php echo esc_html( $map_ui_texts['materialsApply'] ); ?></button>
+								</div>
+							</div>
+						</div>
+					<?php endif; ?>
+					<span class="rh-map-location-status" data-location-status aria-live="polite"></span>
 				</div>
 			</div>
 		<?php endif; ?>
@@ -108,17 +155,19 @@ $type_options = array( 'all' => $map_ui_texts['pointTypeAll'] ) + $point_types;
 			</div>
 		<?php endif; ?>
 
-		<div class="rh-map-control-row rh-map-location-control">
-			<span class="rh-material-map-filter__label"><?php echo esc_html( $map_ui_texts['locateButton'] ); ?></span>
-			<div>
-				<button class="rh-map-location-switch" type="button" role="switch" aria-checked="false" aria-label="<?php echo esc_attr( $map_ui_texts['locateButton'] ); ?>" data-locate-button>
-					<span class="rh-map-location-switch__track" aria-hidden="true">
-						<span class="rh-map-location-switch__thumb"></span>
-					</span>
-				</button>
-				<span class="rh-map-location-status" data-location-status aria-live="polite"></span>
+		<?php if ( ! $show_material_filters ) : ?>
+			<div class="rh-map-control-row rh-map-location-control">
+				<span class="rh-material-map-filter__label"><?php echo esc_html( $map_ui_texts['locateButton'] ); ?></span>
+				<div>
+					<button class="rh-map-location-switch" type="button" role="switch" aria-checked="false" aria-label="<?php echo esc_attr( $map_ui_texts['locateButton'] ); ?>" data-locate-button>
+						<span class="rh-map-location-switch__track" aria-hidden="true">
+							<span class="rh-map-location-switch__thumb"></span>
+						</span>
+					</button>
+					<span class="rh-map-location-status" data-location-status aria-live="polite"></span>
+				</div>
 			</div>
-		</div>
+		<?php endif; ?>
 	</div>
 
 	<div class="rh-map-view">
