@@ -139,6 +139,7 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 	$material_code = function_exists( 'rh_normalize_map_material_code' ) ? rh_normalize_map_material_code( $route['map_material_code'] ?? '' ) : '';
 	$map_point_type = rh_normalize_search_result_map_point_type( $route['map_point_type'] ?? '' );
 	$point_ids = rh_parse_disposal_route_point_ids( $route['explicit_point_ids'] ?? array(), $validate_point_ids );
+	$conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ?? array() ) : array();
 
 	if ( '' === $title && '' === $description && '' === $material_code && '' === $map_point_type && empty( $point_ids ) ) {
 		return array();
@@ -152,6 +153,7 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 		'map_material_code'  => $material_code,
 		'map_point_type'     => $map_point_type,
 		'explicit_point_ids' => $point_ids,
+		'conditions'         => $conditions,
 		'has_map'            => '' !== $material_code || '' !== $map_point_type || ! empty( $point_ids ),
 	);
 }
@@ -263,14 +265,17 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			'map_material_code'  => '',
 			'map_point_type'     => '',
 			'explicit_point_ids' => array(),
+			'conditions'         => array(),
 		)
 	);
 
 	$statuses = rh_get_disposal_route_status_config( 'ru' );
 	$materials = function_exists( 'rh_get_map_material_config' ) ? rh_get_map_material_config( 'ru' ) : array();
 	$point_types = function_exists( 'rh_get_point_types' ) ? rh_get_point_types() : array();
+	$conditions = function_exists( 'rh_get_item_condition_config' ) ? rh_get_item_condition_config( 'ru' ) : array();
 	$field_prefix = 'rh_disposal_routes[' . $index . ']';
 	$point_ids = implode( ', ', rh_parse_disposal_route_point_ids( $route['explicit_point_ids'] ) );
+	$route_conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ) : array();
 	?>
 	<div class="rh-disposal-route-admin-row" data-disposal-route-row>
 		<p>
@@ -291,6 +296,15 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 				<?php endforeach; ?>
 			</select>
 		</p>
+		<?php if ( $conditions ) : ?>
+			<p><strong><?php esc_html_e( 'Состояние предмета', 'recycle-helper' ); ?></strong></p>
+			<?php foreach ( $conditions as $condition ) : ?>
+				<label style="display:block;margin:4px 0;">
+					<input type="checkbox" name="<?php echo esc_attr( $field_prefix ); ?>[conditions][]" value="<?php echo esc_attr( $condition['code'] ); ?>" <?php checked( in_array( $condition['code'], $route_conditions, true ) ); ?>>
+					<?php echo esc_html( $condition['label'] . ' (' . $condition['code'] . ')' ); ?>
+				</label>
+			<?php endforeach; ?>
+		<?php endif; ?>
 		<p>
 			<label><strong><?php esc_html_e( 'Описание', 'recycle-helper' ); ?></strong></label><br>
 			<textarea class="widefat" rows="3" name="<?php echo esc_attr( $field_prefix ); ?>[description]"><?php echo esc_textarea( $route['description'] ); ?></textarea>

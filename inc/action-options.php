@@ -28,6 +28,52 @@ function rh_get_action_mode_codes() {
 	);
 }
 
+function rh_get_item_condition_config( $lang = '' ) {
+	$lang = function_exists( 'rh_normalize_map_language' ) ? rh_normalize_map_language( $lang ) : ( $lang ?: 'ru' );
+
+	$config = array(
+		'usable' => array(
+			'ru' => 'Работает / можно использовать',
+			'lt' => 'Veikia / galima naudoti',
+			'en' => 'Usable / working',
+			'uk' => 'Працює / можна використовувати',
+		),
+		'broken' => array(
+			'ru' => 'Сломано / нельзя использовать',
+			'lt' => 'Sugedę / netinkama naudoti',
+			'en' => 'Broken / unusable',
+			'uk' => 'Зламано / не можна використовувати',
+		),
+	);
+
+	foreach ( $config as $code => $labels ) {
+		$config[ $code ] = array(
+			'code'   => $code,
+			'label'  => $labels[ $lang ] ?? $labels['ru'],
+			'labels' => $labels,
+		);
+	}
+
+	return $config;
+}
+
+function rh_normalize_item_condition_code( $code ) {
+	$code = strtolower( sanitize_key( (string) $code ) );
+	$aliases = array(
+		'working'  => 'usable',
+		'workable' => 'usable',
+		'usable'   => 'usable',
+		'unusable' => 'broken',
+		'broken'   => 'broken',
+	);
+
+	return $aliases[ $code ] ?? '';
+}
+
+function rh_parse_item_condition_codes( $value ) {
+	return rh_parse_code_list_meta( $value, 'rh_normalize_item_condition_code' );
+}
+
 function rh_get_allowed_action_mode_pairs() {
 	return array(
 		'GIVE_AWAY:DROP_OFF' => true,
@@ -261,6 +307,7 @@ function rh_register_action_option_meta() {
 		'mode',
 		'provider_id',
 		'accepted_item_categories',
+		'accepted_item_conditions',
 		'point_ids',
 		'address_text',
 		'option_url',
@@ -568,6 +615,7 @@ function rh_render_action_option_metabox( $post ) {
 	$action      = rh_normalize_action_code( get_post_meta( $post->ID, 'action', true ) );
 	$mode        = rh_normalize_action_mode_code( get_post_meta( $post->ID, 'mode', true ) );
 	$categories  = rh_action_option_meta_array( $post->ID, 'accepted_item_categories', 'rh_normalize_item_category_code' );
+	$conditions  = rh_parse_item_condition_codes( get_post_meta( $post->ID, 'accepted_item_conditions', true ) );
 	$point_ids   = implode( ', ', rh_parse_id_list_meta( get_post_meta( $post->ID, 'point_ids', true ) ) );
 	?>
 	<p>
@@ -604,6 +652,13 @@ function rh_render_action_option_metabox( $post ) {
 		<label style="display:block;margin:4px 0;">
 			<input type="checkbox" name="accepted_item_categories[]" value="<?php echo esc_attr( $code ); ?>" <?php checked( in_array( $code, $categories, true ) ); ?>>
 			<?php echo esc_html( $code . ' — ' . $category['label'] ); ?>
+		</label>
+	<?php endforeach; ?>
+	<p><strong>accepted_item_conditions[]</strong></p>
+	<?php foreach ( rh_get_item_condition_config( 'ru' ) as $code => $condition ) : ?>
+		<label style="display:block;margin:4px 0;">
+			<input type="checkbox" name="accepted_item_conditions[]" value="<?php echo esc_attr( $code ); ?>" <?php checked( in_array( $code, $conditions, true ) ); ?>>
+			<?php echo esc_html( $code . ' — ' . $condition['label'] ); ?>
 		</label>
 	<?php endforeach; ?>
 	<p>
@@ -699,6 +754,7 @@ function rh_save_action_options_meta( $post_id ) {
 		update_post_meta( $post_id, 'mode', $mode );
 		update_post_meta( $post_id, 'provider_id', absint( $_POST['provider_id'] ?? 0 ) );
 		rh_update_json_list_meta( $post_id, 'accepted_item_categories', array_map( 'rh_normalize_item_category_code', (array) ( $_POST['accepted_item_categories'] ?? array() ) ) );
+		rh_update_json_list_meta( $post_id, 'accepted_item_conditions', rh_parse_item_condition_codes( $_POST['accepted_item_conditions'] ?? array() ) );
 		rh_update_json_list_meta( $post_id, 'point_ids', rh_parse_id_list_meta( $_POST['point_ids'] ?? '' ) );
 
 		foreach ( array( 'address_text', 'option_url', 'source_url', 'checked_at', 'verification_status', 'active', 'note' ) as $key ) {
@@ -758,6 +814,7 @@ function rh_prepare_action_option( $post_id, $lang = '' ) {
 		'provider_active'          => $provider_active,
 		'provider_verification_status' => $provider_verification_status,
 		'accepted_item_categories' => rh_action_option_meta_array( $post_id, 'accepted_item_categories', 'rh_normalize_item_category_code' ),
+		'accepted_item_conditions' => rh_parse_item_condition_codes( get_post_meta( $post_id, 'accepted_item_conditions', true ) ),
 		'point_ids'                => $point_ids,
 		'point_count'              => count( $point_ids ),
 		'address_text'             => trim( (string) get_post_meta( $post_id, 'address_text', true ) ),
@@ -900,6 +957,7 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			'search_result_id' => 0,
 			'lang'             => '',
 			'jurisdiction'     => '',
+			'condition'        => '',
 		)
 	);
 
@@ -912,6 +970,7 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
 		? rh_normalize_jurisdiction_slug( $args['jurisdiction'] )
 		: sanitize_key( (string) $args['jurisdiction'] );
+	$condition = rh_normalize_item_condition_code( $args['condition'] );
 
 	if ( $jurisdiction && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
 		return array();
@@ -930,12 +989,20 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 
 	foreach ( array( 'physical', 'online' ) as $bucket ) {
 		foreach ( $options['GIVE_AWAY'][ $bucket ] ?? array() as $option ) {
-			$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction );
+			if ( ! rh_local_action_model_option_matches_condition( $option, $condition ) ) {
+				continue;
+			}
+
+			$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction, $condition );
 		}
 	}
 
 	foreach ( $options['SELL']['online'] ?? array() as $option ) {
-		$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction );
+		if ( ! rh_local_action_model_option_matches_condition( $option, $condition ) ) {
+			continue;
+		}
+
+		$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction, $condition );
 	}
 
 	if ( function_exists( 'rh_get_search_result_disposal_routes' ) ) {
@@ -944,7 +1011,11 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 				continue;
 			}
 
-			$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction );
+			if ( ! rh_local_action_model_route_matches_condition( $route, $condition ) ) {
+				continue;
+			}
+
+			$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction, $condition );
 		}
 	}
 
@@ -958,17 +1029,59 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		'jurisdiction' => array(
 			'slug' => $jurisdiction,
 		),
+		'condition'    => $condition,
 		'actions'      => $actions,
 	);
 }
 
-function rh_prepare_local_action_model_option_entry( $option, $jurisdiction = '' ) {
+function rh_local_action_model_option_matches_condition( $option, $condition = '' ) {
+	$condition = rh_normalize_item_condition_code( $condition );
+
+	if ( '' === $condition ) {
+		return true;
+	}
+
+	$accepted_conditions = rh_condition_codes_for_action_option( $option );
+
+	return empty( $accepted_conditions ) || in_array( $condition, $accepted_conditions, true );
+}
+
+function rh_condition_codes_for_action_option( $option ) {
+	$accepted_conditions = rh_parse_item_condition_codes( $option['accepted_item_conditions'] ?? array() );
+
+	return ! empty( $accepted_conditions ) ? $accepted_conditions : rh_default_item_conditions_for_action( $option['action'] ?? '' );
+}
+
+function rh_local_action_model_route_matches_condition( $route, $condition = '' ) {
+	$condition = rh_normalize_item_condition_code( $condition );
+
+	if ( '' === $condition ) {
+		return true;
+	}
+
+	$route_conditions = rh_parse_item_condition_codes( $route['conditions'] ?? array() );
+
+	return empty( $route_conditions ) || in_array( $condition, $route_conditions, true );
+}
+
+function rh_default_item_conditions_for_action( $action ) {
+	$action = rh_normalize_action_code( $action );
+
+	if ( in_array( $action, array( 'GIVE_AWAY', 'SELL' ), true ) ) {
+		return array( 'usable' );
+	}
+
+	return array();
+}
+
+function rh_prepare_local_action_model_option_entry( $option, $jurisdiction = '', $condition = '' ) {
 	return array(
 		'source'       => 'rh_action_option',
 		'action'       => $option['action'] ?? '',
 		'mode'         => $option['mode'] ?? '',
 		'applies'      => true,
 		'jurisdiction' => $jurisdiction,
+		'condition'    => $condition,
 		'option'       => array(
 			'id'      => (int) ( $option['id'] ?? 0 ),
 			'key'     => $option['option_key'] ?? '',
@@ -988,19 +1101,21 @@ function rh_prepare_local_action_model_option_entry( $option, $jurisdiction = ''
 		),
 		'rule'         => array(
 			'item_category_codes' => array_values( (array) ( $option['accepted_item_categories'] ?? array() ) ),
+			'condition_codes'     => rh_condition_codes_for_action_option( $option ),
 			'material_code'       => '',
 			'point_type'          => '',
 		),
 	);
 }
 
-function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '', $jurisdiction = '' ) {
+function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '', $jurisdiction = '', $condition = '' ) {
 	return array(
 		'source'       => 'disposal_route',
 		'action'       => 'RECYCLE',
 		'mode'         => 'DROP_OFF',
 		'applies'      => true,
 		'jurisdiction' => $jurisdiction,
+		'condition'    => $condition,
 		'route'        => array(
 			'key'         => $route['route_key'] ?? '',
 			'title'       => $route['title'] ?? '',
@@ -1014,6 +1129,7 @@ function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '',
 		),
 		'rule'         => array(
 			'item_category_codes' => array(),
+			'condition_codes'     => rh_parse_item_condition_codes( $route['conditions'] ?? array() ),
 			'material_code'       => $route['map_material_code'] ?? '',
 			'point_type'          => $route['map_point_type'] ?? '',
 		),
