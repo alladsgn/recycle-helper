@@ -488,6 +488,17 @@ function rh_update_json_list_meta( $post_id, $key, $values ) {
 	update_post_meta( (int) $post_id, $key, wp_json_encode( $values, JSON_UNESCAPED_UNICODE ) );
 }
 
+function rh_update_optional_json_list_meta( $post_id, $key, $values ) {
+	$values = is_array( $values ) ? array_values( array_filter( $values ) ) : array();
+
+	if ( empty( $values ) ) {
+		delete_post_meta( (int) $post_id, $key );
+		return;
+	}
+
+	update_post_meta( (int) $post_id, $key, wp_json_encode( $values, JSON_UNESCAPED_UNICODE ) );
+}
+
 function rh_get_action_option_by_key( $option_key ) {
 	$posts = get_posts(
 		array(
@@ -778,9 +789,9 @@ function rh_save_action_options_meta( $post_id ) {
 			)
 		);
 
-		rh_update_json_list_meta( $post_id, 'rh_item_category_codes', $item_category_codes );
-		rh_update_json_list_meta( $post_id, 'rh_action_option_include_ids', rh_parse_id_list_meta( $_POST['rh_action_option_include_ids'] ?? array() ) );
-		rh_update_json_list_meta( $post_id, 'rh_action_option_exclude_ids', rh_parse_id_list_meta( $_POST['rh_action_option_exclude_ids'] ?? array() ) );
+		rh_update_optional_json_list_meta( $post_id, 'rh_item_category_codes', $item_category_codes );
+		rh_update_optional_json_list_meta( $post_id, 'rh_action_option_include_ids', rh_parse_id_list_meta( $_POST['rh_action_option_include_ids'] ?? array() ) );
+		rh_update_optional_json_list_meta( $post_id, 'rh_action_option_exclude_ids', rh_parse_id_list_meta( $_POST['rh_action_option_exclude_ids'] ?? array() ) );
 		wp_set_object_terms( $post_id, array_map( 'rh_item_category_slug', rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' ) ), 'rh_item_category', false );
 	}
 }
