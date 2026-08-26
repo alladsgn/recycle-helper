@@ -256,7 +256,7 @@ function rh_register_action_option_entities() {
 
 	register_taxonomy(
 		'rh_item_category',
-		array( 'search_result', 'rh_action_option' ),
+		array( 'rh_item', 'search_result', 'rh_action_option' ),
 		array(
 			'labels'       => array(
 				'name'          => __( 'Категории вещи', 'recycle-helper' ),
@@ -833,6 +833,8 @@ function rh_get_action_options_for_item( $args = array() ) {
 		$args,
 		array(
 			'search_result_id'    => 0,
+			'item_id'             => 0,
+			'item_code'           => '',
 			'item_category_codes' => array(),
 			'lang'                => '',
 			'jurisdiction'        => '',
@@ -840,10 +842,23 @@ function rh_get_action_options_for_item( $args = array() ) {
 	);
 
 	$post_id    = absint( $args['search_result_id'] );
+	$item_id    = absint( $args['item_id'] );
 	$categories = rh_parse_code_list_meta( $args['item_category_codes'], 'rh_normalize_item_category_code' );
 	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
 		? rh_normalize_jurisdiction_slug( $args['jurisdiction'] )
 		: '';
+
+	if ( ! $item_id && '' !== trim( (string) $args['item_code'] ) && function_exists( 'rh_get_item_by_code' ) ) {
+		$item_id = rh_get_item_by_code( $args['item_code'] );
+	}
+
+	if ( ! $item_id && $post_id && function_exists( 'rh_get_search_result_item_id' ) ) {
+		$item_id = rh_get_search_result_item_id( $post_id );
+	}
+
+	if ( $item_id && empty( $categories ) && function_exists( 'rh_get_item_category_codes_for_item' ) ) {
+		$categories = rh_get_item_category_codes_for_item( $item_id );
+	}
 
 	if ( $post_id && empty( $categories ) ) {
 		$categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
@@ -955,6 +970,8 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		$args,
 		array(
 			'search_result_id' => 0,
+			'item_id'          => 0,
+			'item_code'        => '',
 			'lang'             => '',
 			'jurisdiction'     => '',
 			'condition'        => '',
@@ -962,25 +979,46 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 	);
 
 	$post_id = absint( $args['search_result_id'] );
-
-	if ( ! $post_id || 'search_result' !== get_post_type( $post_id ) ) {
-		return array();
-	}
-
+	$item_id = absint( $args['item_id'] );
+	$item_code = function_exists( 'rh_normalize_item_code' ) ? rh_normalize_item_code( $args['item_code'] ) : sanitize_key( (string) $args['item_code'] );
 	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
 		? rh_normalize_jurisdiction_slug( $args['jurisdiction'] )
 		: sanitize_key( (string) $args['jurisdiction'] );
 	$condition = rh_normalize_item_condition_code( $args['condition'] );
 
+	if ( ! $item_id && '' !== $item_code && function_exists( 'rh_get_item_by_code' ) ) {
+		$item_id = rh_get_item_by_code( $item_code );
+	}
+
+	if ( ! $item_id && $post_id && function_exists( 'rh_get_search_result_item_id' ) ) {
+		$item_id = rh_get_search_result_item_id( $post_id );
+	}
+
+	if ( $item_id && ! $post_id && function_exists( 'rh_get_search_result_for_item' ) ) {
+		$post_id = rh_get_search_result_for_item( $item_id, $jurisdiction );
+	}
+
+	if ( ! $post_id || 'search_result' !== get_post_type( $post_id ) ) {
+		return array();
+	}
+
 	if ( $jurisdiction && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
 		return array();
 	}
 
-	$item_categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
+	$item_categories = ( $item_id && function_exists( 'rh_get_item_category_codes_for_item' ) )
+		? rh_get_item_category_codes_for_item( $item_id )
+		: array();
+
+	if ( empty( $item_categories ) ) {
+		$item_categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
+	}
+
 	$actions = array();
 	$options = rh_get_action_options_for_item(
 		array(
 			'search_result_id'    => $post_id,
+			'item_id'             => $item_id,
 			'item_category_codes' => $item_categories,
 			'lang'                => $args['lang'],
 			'jurisdiction'        => $jurisdiction,
@@ -1021,10 +1059,17 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 
 	return array(
 		'item'         => array(
-			'id'                  => $post_id,
-			'slug'                => get_post_field( 'post_name', $post_id ),
-			'title'               => get_the_title( $post_id ),
+			'id'                  => $item_id ?: $post_id,
+			'post_type'           => $item_id ? 'rh_item' : 'search_result',
+			'item_code'           => $item_id && function_exists( 'rh_get_item_code' ) ? rh_get_item_code( $item_id ) : get_post_field( 'post_name', $post_id ),
+			'title'               => $item_id ? get_the_title( $item_id ) : get_the_title( $post_id ),
 			'item_category_codes' => $item_categories,
+		),
+		'search_result' => array(
+			'id'     => $post_id,
+			'slug'   => get_post_field( 'post_name', $post_id ),
+			'title'  => get_the_title( $post_id ),
+			'status' => get_post_status( $post_id ),
 		),
 		'jurisdiction' => array(
 			'slug' => $jurisdiction,

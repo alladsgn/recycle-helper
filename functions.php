@@ -21,6 +21,7 @@ require_once RH_THEME_DIR . '/inc/cpt-material.php';
 require_once RH_THEME_DIR . '/inc/cpt-search-result.php';
 require_once RH_THEME_DIR . '/inc/cpt-point.php';
 require_once RH_THEME_DIR . '/inc/action-options.php';
+require_once RH_THEME_DIR . '/inc/cpt-item.php';
 require_once RH_THEME_DIR . '/inc/points-import.php';
 require_once RH_THEME_DIR . '/inc/rest-search.php';
 require_once RH_THEME_DIR . '/inc/ai-result-cache.php';
