@@ -61,6 +61,8 @@ $map_material_filter_labels = array(
 );
 $visible_material_filters = array();
 $more_material_filters = array();
+$more_open_icon_url = rh_get_versioned_theme_asset_url( 'assets/img/map-icons/open.svg' );
+$more_close_icon_url = rh_get_versioned_theme_asset_url( 'assets/img/map-icons/close.svg' );
 
 foreach ( $map_materials as $material ) {
 	if ( isset( $material['show_filter'] ) && ! $material['show_filter'] ) {
@@ -119,7 +121,10 @@ foreach ( $map_materials as $material ) {
 						<div class="rh-material-more" data-material-more>
 							<button class="rh-material-more__toggle" type="button" aria-expanded="false" aria-haspopup="true" data-material-more-toggle>
 								<span><?php echo esc_html( sprintf( $map_ui_texts['materialsMore'], count( $more_material_filters ) ) ); ?></span>
-								<span class="rh-material-more__icon" aria-hidden="true"></span>
+								<span class="rh-material-more__icon" aria-hidden="true">
+									<img class="rh-material-more__icon-img rh-material-more__icon-img--open" src="<?php echo esc_url( $more_open_icon_url ); ?>" alt="">
+									<img class="rh-material-more__icon-img rh-material-more__icon-img--close" src="<?php echo esc_url( $more_close_icon_url ); ?>" alt="">
+								</span>
 							</button>
 							<div class="rh-material-more__menu" data-material-more-menu hidden>
 								<div class="rh-material-more__options">

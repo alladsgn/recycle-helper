@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		var locateButton = root.querySelector('[data-locate-button]');
 		var locateButtonLabel = root.querySelector('[data-location-switch-text]');
 		var locationStatus = root.querySelector('[data-location-status]');
+		var materialFiltersRoot = root.querySelector('[data-material-filters]');
 		var materialButtons = Array.prototype.slice.call(root.querySelectorAll('[data-material-filters] [data-material-filter]'));
 		var moreFilter = root.querySelector('[data-material-more]');
 		var moreToggle = moreFilter ? moreFilter.querySelector('[data-material-more-toggle]') : null;
@@ -175,8 +176,16 @@ document.addEventListener('DOMContentLoaded', function () {
 			if (open) {
 				syncMoreFilterState();
 				moreMenu.removeAttribute('hidden');
+				if (materialFiltersRoot) {
+					materialFiltersRoot.classList.add('has-open-more');
+					materialFiltersRoot.style.setProperty('--rh-material-more-menu-offset', (moreMenu.offsetHeight + 8) + 'px');
+				}
 			} else {
 				moreMenu.setAttribute('hidden', '');
+				if (materialFiltersRoot) {
+					materialFiltersRoot.classList.remove('has-open-more');
+					materialFiltersRoot.style.removeProperty('--rh-material-more-menu-offset');
+				}
 			}
 
 			moreToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
