@@ -19,6 +19,7 @@ require_once RH_THEME_DIR . '/inc/jurisdiction.php';
 require_once RH_THEME_DIR . '/inc/consent.php';
 require_once RH_THEME_DIR . '/inc/cpt-material.php';
 require_once RH_THEME_DIR . '/inc/cpt-search-result.php';
+require_once RH_THEME_DIR . '/inc/cpt-local-rule-set.php';
 require_once RH_THEME_DIR . '/inc/cpt-point.php';
 require_once RH_THEME_DIR . '/inc/action-options.php';
 require_once RH_THEME_DIR . '/inc/cpt-item.php';

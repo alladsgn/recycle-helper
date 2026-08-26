@@ -279,7 +279,15 @@ while ( have_posts() ) :
 	$tips           = rh_search_result_lines( rh_search_result_field( 'tips' ) );
 	$map_material_code = function_exists( 'rh_get_search_result_map_material_code' ) ? rh_get_search_result_map_material_code( $post_id ) : '';
 	$action_map_point_ids = function_exists( 'rh_get_search_result_action_map_point_ids' ) ? rh_get_search_result_action_map_point_ids( $post_id ) : array();
-	$disposal_routes = function_exists( 'rh_get_search_result_disposal_routes' ) ? rh_get_search_result_disposal_routes( $post_id ) : array();
+	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
+		? rh_get_local_rule_set_route_lookup(
+			array(
+				'search_result_id' => $post_id,
+				'jurisdiction'     => function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : '',
+			)
+		)
+		: array();
+	$disposal_routes = $route_lookup['routes'] ?? ( function_exists( 'rh_get_search_result_disposal_routes' ) ? rh_get_search_result_disposal_routes( $post_id ) : array() );
 	$disposal_cards  = $disposal_routes ? $disposal_routes : rh_search_result_legacy_disposal_cards( $options, $map_material_code, $current_lang );
 	$disposal_map_material_code = $map_material_code;
 	$disposal_map_point_type = '';

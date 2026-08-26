@@ -260,6 +260,44 @@ function rh_sanitize_search_result_disposal_routes_meta( $value ) {
 	return empty( $routes ) ? '' : wp_json_encode( $routes, JSON_UNESCAPED_UNICODE );
 }
 
+function rh_parse_search_result_disposal_routes_admin_submission( $raw_routes ) {
+	$raw_routes = (array) wp_unslash( $raw_routes );
+	$routes = array();
+	$seen_keys = array();
+	$index = 1;
+
+	foreach ( $raw_routes as $raw_route ) {
+		if ( ! is_array( $raw_route ) ) {
+			continue;
+		}
+
+		$route = rh_normalize_search_result_disposal_route( $raw_route, true );
+
+		if ( empty( $route ) ) {
+			continue;
+		}
+
+		if ( '' === $route['route_key'] ) {
+			$route['route_key'] = 'route-' . $index;
+		}
+
+		$base_key = $route['route_key'];
+		$suffix = 2;
+
+		while ( isset( $seen_keys[ $route['route_key'] ] ) ) {
+			$route['route_key'] = $base_key . '-' . $suffix;
+			$suffix++;
+		}
+
+		$seen_keys[ $route['route_key'] ] = true;
+		unset( $route['has_map'] );
+		$routes[] = $route;
+		$index++;
+	}
+
+	return $routes;
+}
+
 function rh_register_search_result_disposal_routes_meta() {
 	register_post_meta(
 		'search_result',
@@ -356,8 +394,17 @@ function rh_search_result_preview_conditions( $post_id, $jurisdiction = '' ) {
 	$post_id = absint( $post_id );
 	$has_condition_specific_rules = false;
 	$condition_codes = array( '' );
+	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
+		? rh_get_local_rule_set_route_lookup(
+			array(
+				'search_result_id' => $post_id,
+				'jurisdiction'     => $jurisdiction,
+			)
+		)
+		: array();
+	$routes = $route_lookup['routes'] ?? rh_get_search_result_disposal_routes( $post_id );
 
-	foreach ( rh_get_search_result_disposal_routes( $post_id ) as $route ) {
+	foreach ( $routes as $route ) {
 		$route_conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ?? array() ) : array();
 
 		if ( empty( $route_conditions ) ) {
@@ -627,12 +674,40 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 function rh_render_search_result_disposal_routes_metabox( $post ) {
 	wp_nonce_field( 'rh_save_search_result_disposal_routes', 'rh_search_result_disposal_routes_nonce' );
 
-	$routes = rh_get_search_result_disposal_routes( $post->ID );
+	$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post->ID );
+	$jurisdiction = $jurisdictions[0] ?? '';
+	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
+		? rh_get_local_rule_set_route_lookup(
+			array(
+				'search_result_id' => $post->ID,
+				'jurisdiction'     => $jurisdiction,
+			)
+		)
+		: array();
+	$routes = $route_lookup['routes'] ?? rh_get_search_result_disposal_routes( $post->ID );
+	$rule_set_id = (int) ( $route_lookup['rule_set_id'] ?? 0 );
+	$route_source = $route_lookup['source'] ?? 'legacy_search_result';
+	$item_id = function_exists( 'rh_get_search_result_item_id' ) ? rh_get_search_result_item_id( $post->ID ) : 0;
+	$item_code = ( $item_id && function_exists( 'rh_get_item_code' ) ) ? rh_get_item_code( $item_id ) : '';
 	?>
 	<style>
 		.rh-disposal-route-admin-row { margin: 0 0 16px; padding: 12px; border: 1px solid #dcdcde; background: #fff; }
 		.rh-disposal-route-admin-row p { margin: 0 0 12px; }
 	</style>
+	<p>
+		<strong><?php esc_html_e( 'Shared local rule set', 'recycle-helper' ); ?></strong><br>
+		<?php if ( $item_id && $jurisdiction ) : ?>
+			<code><?php echo esc_html( trim( ( $item_code ?: 'item#' . $item_id ) . ' + ' . $jurisdiction ) ); ?></code>
+			<?php if ( $rule_set_id ) : ?>
+				<br><span><?php echo esc_html( sprintf( 'Rule set #%d · source: %s', $rule_set_id, $route_source ) ); ?></span>
+			<?php else : ?>
+				<br><span class="description"><?php esc_html_e( 'Общий rule set ещё не создан. Он будет безопасно создан при сохранении маршрутов, но не создаётся от простого просмотра админки.', 'recycle-helper' ); ?></span>
+			<?php endif; ?>
+		<?php else : ?>
+			<span class="description"><?php esc_html_e( 'Нет связки rh_item + jurisdiction; используется legacy disposal_routes этой search_result страницы.', 'recycle-helper' ); ?></span>
+		<?php endif; ?>
+	</p>
+	<p><?php esc_html_e( 'Эти local rules общие для всех языковых search_result страниц с тем же rh_item и jurisdiction. Language, URL, SEO и редакционный текст остаются на search_result.', 'recycle-helper' ); ?></p>
 	<p><?php esc_html_e( 'Добавьте один или несколько структурированных маршрутов. Обычные маршруты лучше связывать через код материала карты; конкретные ID точек используйте только как исключение.', 'recycle-helper' ); ?></p>
 	<div data-disposal-routes-list>
 		<?php
@@ -699,38 +774,14 @@ function rh_save_search_result_disposal_routes_meta( $post_id ) {
 		return;
 	}
 
-	$raw_routes = isset( $_POST['rh_disposal_routes'] ) ? (array) wp_unslash( $_POST['rh_disposal_routes'] ) : array();
-	$routes = array();
-	$seen_keys = array();
-	$index = 1;
+	$routes = rh_parse_search_result_disposal_routes_admin_submission( $_POST['rh_disposal_routes'] ?? array() );
 
-	foreach ( $raw_routes as $raw_route ) {
-		if ( ! is_array( $raw_route ) ) {
-			continue;
+	if ( function_exists( 'rh_save_local_rule_set_routes_for_search_result' ) ) {
+		$rule_set_id = rh_save_local_rule_set_routes_for_search_result( $post_id, $routes );
+
+		if ( $rule_set_id ) {
+			return;
 		}
-
-		$route = rh_normalize_search_result_disposal_route( $raw_route, true );
-
-		if ( empty( $route ) ) {
-			continue;
-		}
-
-		if ( '' === $route['route_key'] ) {
-			$route['route_key'] = 'route-' . $index;
-		}
-
-		$base_key = $route['route_key'];
-		$suffix = 2;
-
-		while ( isset( $seen_keys[ $route['route_key'] ] ) ) {
-			$route['route_key'] = $base_key . '-' . $suffix;
-			$suffix++;
-		}
-
-		$seen_keys[ $route['route_key'] ] = true;
-		unset( $route['has_map'] );
-		$routes[] = $route;
-		$index++;
 	}
 
 	if ( empty( $routes ) ) {

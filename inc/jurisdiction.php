@@ -16,7 +16,7 @@ function rh_jurisdiction_taxonomy() {
 }
 
 function rh_get_jurisdiction_object_types() {
-	return array( 'rh_point', 'rh_provider', 'rh_action_option', 'search_result' );
+	return array( 'rh_point', 'rh_provider', 'rh_action_option', 'search_result', 'rh_local_rule_set' );
 }
 
 function rh_register_jurisdiction_taxonomy() {

@@ -1057,18 +1057,32 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction, $condition );
 	}
 
-	if ( function_exists( 'rh_get_search_result_disposal_routes' ) ) {
-		foreach ( rh_get_search_result_disposal_routes( $post_id ) as $route ) {
-			if ( empty( $route['has_map'] ) ) {
-				continue;
-			}
+	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
+		? rh_get_local_rule_set_route_lookup(
+			array(
+				'search_result_id' => $post_id,
+				'item_id'          => $item_id,
+				'jurisdiction'     => $jurisdiction,
+			)
+		)
+		: array(
+			'source'       => 'legacy_search_result',
+			'rule_set_id'  => 0,
+			'item_id'      => $item_id,
+			'jurisdiction' => $jurisdiction,
+			'routes'       => function_exists( 'rh_get_search_result_disposal_routes' ) ? rh_get_search_result_disposal_routes( $post_id ) : array(),
+		);
 
-			if ( ! rh_local_action_model_route_matches_condition( $route, $condition ) ) {
-				continue;
-			}
-
-			$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction, $condition );
+	foreach ( $route_lookup['routes'] ?? array() as $route ) {
+		if ( empty( $route['has_map'] ) ) {
+			continue;
 		}
+
+		if ( ! rh_local_action_model_route_matches_condition( $route, $condition ) ) {
+			continue;
+		}
+
+		$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction, $condition );
 	}
 
 	return array(
@@ -1084,6 +1098,10 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			'slug'   => get_post_field( 'post_name', $post_id ),
 			'title'  => get_the_title( $post_id ),
 			'status' => get_post_status( $post_id ),
+		),
+		'local_rule_set' => array(
+			'id'     => (int) ( $route_lookup['rule_set_id'] ?? 0 ),
+			'source' => $route_lookup['source'] ?? 'none',
 		),
 		'jurisdiction' => array(
 			'slug' => $jurisdiction,
