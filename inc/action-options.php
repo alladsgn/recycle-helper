@@ -1167,6 +1167,15 @@ function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '',
 			'status'      => $route['status'] ?? '',
 			'description' => $route['description'] ?? '',
 		),
+		'source_metadata' => array(
+			'url' => $route['source_url'] ?? '',
+		),
+		'verification' => array(
+			'status'      => $route['verification_status'] ?? '',
+			'verified_at' => $route['verified_at'] ?? '',
+			'valid_from'  => $route['valid_from'] ?? '',
+			'valid_to'    => $route['valid_to'] ?? '',
+		),
 		'provider'     => array(),
 		'points'       => array(
 			'ids'   => array_values( array_map( 'absint', (array) ( $route['explicit_point_ids'] ?? array() ) ) ),

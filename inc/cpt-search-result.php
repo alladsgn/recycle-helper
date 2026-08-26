@@ -127,6 +127,31 @@ function rh_normalize_search_result_map_point_type( $point_type ) {
 	return isset( $point_types[ $point_type ] ) ? $point_type : '';
 }
 
+function rh_get_disposal_route_verification_statuses() {
+	if ( function_exists( 'rh_get_point_review_statuses' ) ) {
+		return rh_get_point_review_statuses();
+	}
+
+	return array(
+		'unreviewed'   => __( 'Не проверено', 'recycle-helper' ),
+		'needs_review' => __( 'Требуется проверка', 'recycle-helper' ),
+		'verified'     => __( 'Проверено', 'recycle-helper' ),
+		'rejected'     => __( 'Отклонено', 'recycle-helper' ),
+	);
+}
+
+function rh_sanitize_disposal_route_verification_status( $status ) {
+	$status = sanitize_key( (string) $status );
+
+	return array_key_exists( $status, rh_get_disposal_route_verification_statuses() ) ? $status : 'unreviewed';
+}
+
+function rh_sanitize_disposal_route_date( $date ) {
+	$date = trim( sanitize_text_field( (string) $date ) );
+
+	return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ? $date : '';
+}
+
 function rh_normalize_search_result_disposal_route( $route, $validate_point_ids = false ) {
 	if ( ! is_array( $route ) ) {
 		return array();
@@ -140,6 +165,11 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 	$map_point_type = rh_normalize_search_result_map_point_type( $route['map_point_type'] ?? '' );
 	$point_ids = rh_parse_disposal_route_point_ids( $route['explicit_point_ids'] ?? array(), $validate_point_ids );
 	$conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ?? array() ) : array();
+	$source_url = esc_url_raw( $route['source_url'] ?? '' );
+	$verified_at = rh_sanitize_disposal_route_date( $route['verified_at'] ?? ( $route['checked_at'] ?? '' ) );
+	$verification_status = rh_sanitize_disposal_route_verification_status( $route['verification_status'] ?? '' );
+	$valid_from = rh_sanitize_disposal_route_date( $route['valid_from'] ?? '' );
+	$valid_to = rh_sanitize_disposal_route_date( $route['valid_to'] ?? '' );
 
 	if ( '' === $title && '' === $description && '' === $material_code && '' === $map_point_type && empty( $point_ids ) ) {
 		return array();
@@ -154,6 +184,11 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 		'map_point_type'     => $map_point_type,
 		'explicit_point_ids' => $point_ids,
 		'conditions'         => $conditions,
+		'source_url'         => $source_url,
+		'verified_at'        => $verified_at,
+		'verification_status' => $verification_status,
+		'valid_from'         => $valid_from,
+		'valid_to'           => $valid_to,
 		'has_map'            => '' !== $material_code || '' !== $map_point_type || ! empty( $point_ids ),
 	);
 }
@@ -266,10 +301,16 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			'map_point_type'     => '',
 			'explicit_point_ids' => array(),
 			'conditions'         => array(),
+			'source_url'         => '',
+			'verified_at'        => '',
+			'verification_status' => 'unreviewed',
+			'valid_from'         => '',
+			'valid_to'           => '',
 		)
 	);
 
 	$statuses = rh_get_disposal_route_status_config( 'ru' );
+	$verification_statuses = rh_get_disposal_route_verification_statuses();
 	$materials = function_exists( 'rh_get_map_material_config' ) ? rh_get_map_material_config( 'ru' ) : array();
 	$point_types = function_exists( 'rh_get_point_types' ) ? rh_get_point_types() : array();
 	$conditions = function_exists( 'rh_get_item_condition_config' ) ? rh_get_item_condition_config( 'ru' ) : array();
@@ -308,6 +349,32 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 		<p>
 			<label><strong><?php esc_html_e( 'Описание', 'recycle-helper' ); ?></strong></label><br>
 			<textarea class="widefat" rows="3" name="<?php echo esc_attr( $field_prefix ); ?>[description]"><?php echo esc_textarea( $route['description'] ); ?></textarea>
+		</p>
+		<p>
+			<label><strong>Source URL</strong></label><br>
+			<input class="widefat" type="url" name="<?php echo esc_attr( $field_prefix ); ?>[source_url]" value="<?php echo esc_attr( $route['source_url'] ); ?>">
+		</p>
+		<p>
+			<label><strong>Verified at</strong></label><br>
+			<input class="widefat" type="date" name="<?php echo esc_attr( $field_prefix ); ?>[verified_at]" value="<?php echo esc_attr( $route['verified_at'] ); ?>">
+		</p>
+		<p>
+			<label><strong>Verification status</strong></label><br>
+			<select class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[verification_status]">
+				<?php foreach ( $verification_statuses as $verification_status => $verification_label ) : ?>
+					<option value="<?php echo esc_attr( $verification_status ); ?>" <?php selected( $route['verification_status'], $verification_status ); ?>>
+						<?php echo esc_html( $verification_label . ' (' . $verification_status . ')' ); ?>
+					</option>
+				<?php endforeach; ?>
+			</select>
+		</p>
+		<p>
+			<label><strong>Valid from</strong></label><br>
+			<input class="widefat" type="date" name="<?php echo esc_attr( $field_prefix ); ?>[valid_from]" value="<?php echo esc_attr( $route['valid_from'] ); ?>">
+		</p>
+		<p>
+			<label><strong>Valid to</strong></label><br>
+			<input class="widefat" type="date" name="<?php echo esc_attr( $field_prefix ); ?>[valid_to]" value="<?php echo esc_attr( $route['valid_to'] ); ?>">
 		</p>
 		<p>
 			<label><strong><?php esc_html_e( 'Код материала для карты', 'recycle-helper' ); ?></strong></label><br>
