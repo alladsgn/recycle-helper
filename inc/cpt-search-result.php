@@ -280,14 +280,229 @@ add_action( 'init', 'rh_register_search_result_disposal_routes_meta', 12 );
 function rh_register_search_result_disposal_routes_metabox() {
 	add_meta_box(
 		'rh_search_result_disposal_routes',
-		__( 'Маршруты утилизации', 'recycle-helper' ),
+		__( 'LOCAL RULES / Что делать с вещью', 'recycle-helper' ),
 		'rh_render_search_result_disposal_routes_metabox',
 		'search_result',
 		'normal',
 		'high'
 	);
+
+	add_meta_box(
+		'rh_search_result_market',
+		__( 'MARKET / Jurisdiction', 'recycle-helper' ),
+		'rh_render_search_result_market_metabox',
+		'search_result',
+		'side',
+		'high'
+	);
+
+	add_meta_box(
+		'rh_search_result_resolver_preview',
+		__( 'RESULT PREVIEW / Resolver output', 'recycle-helper' ),
+		'rh_render_search_result_resolver_preview_metabox',
+		'search_result',
+		'normal',
+		'default'
+	);
 }
 add_action( 'add_meta_boxes_search_result', 'rh_register_search_result_disposal_routes_metabox' );
+
+function rh_get_search_result_admin_jurisdiction_slugs( $post_id ) {
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+	$terms = wp_get_post_terms( (int) $post_id, $taxonomy, array( 'fields' => 'slugs' ) );
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return array( function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius' );
+	}
+
+	return array_values( array_filter( array_map( 'sanitize_title', $terms ) ) );
+}
+
+function rh_get_search_result_admin_language_label( $post_id ) {
+	if ( function_exists( 'pll_get_post_language' ) ) {
+		$lang = pll_get_post_language( (int) $post_id, 'slug' );
+
+		if ( $lang ) {
+			return $lang;
+		}
+	}
+
+	return get_locale();
+}
+
+function rh_render_search_result_market_metabox( $post ) {
+	$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post->ID );
+	$language = rh_get_search_result_admin_language_label( $post->ID );
+	?>
+	<p class="description">
+		<?php esc_html_e( 'Показывает, для какого рынка и языка подготовлена эта SEO-страница. Изменяйте значения в стандартных блоках WordPress/Polylang.', 'recycle-helper' ); ?>
+	</p>
+	<p>
+		<strong><?php esc_html_e( 'Jurisdiction', 'recycle-helper' ); ?></strong><br>
+		<code><?php echo esc_html( implode( ', ', $jurisdictions ) ); ?></code>
+	</p>
+	<p>
+		<strong><?php esc_html_e( 'Language', 'recycle-helper' ); ?></strong><br>
+		<code><?php echo esc_html( $language ); ?></code>
+	</p>
+	<p>
+		<strong><?php esc_html_e( 'Publish status', 'recycle-helper' ); ?></strong><br>
+		<code><?php echo esc_html( get_post_status( $post ) ); ?></code>
+	</p>
+	<?php
+}
+
+function rh_search_result_preview_conditions( $post_id, $jurisdiction = '' ) {
+	$post_id = absint( $post_id );
+	$has_condition_specific_rules = false;
+	$condition_codes = array( '' );
+
+	foreach ( rh_get_search_result_disposal_routes( $post_id ) as $route ) {
+		$route_conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ?? array() ) : array();
+
+		if ( empty( $route_conditions ) ) {
+			continue;
+		}
+
+		$has_condition_specific_rules = true;
+		$condition_codes = array_merge( $condition_codes, $route_conditions );
+	}
+
+	if ( function_exists( 'rh_get_action_options_for_item' ) ) {
+		$options = rh_get_action_options_for_item(
+			array(
+				'search_result_id' => $post_id,
+				'jurisdiction'     => $jurisdiction,
+			)
+		);
+
+		foreach ( array( 'GIVE_AWAY', 'SELL' ) as $action ) {
+			foreach ( $options[ $action ] ?? array() as $bucket ) {
+				foreach ( $bucket as $option ) {
+					$option_conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $option['accepted_item_conditions'] ?? array() ) : array();
+
+					if ( empty( $option_conditions ) ) {
+						continue;
+					}
+
+					$has_condition_specific_rules = true;
+					$condition_codes = array_merge( $condition_codes, $option_conditions );
+				}
+			}
+		}
+	}
+
+	if ( $has_condition_specific_rules && function_exists( 'rh_get_item_condition_config' ) ) {
+		$condition_codes = array_merge( $condition_codes, array_keys( rh_get_item_condition_config( 'ru' ) ) );
+	}
+
+	return array_values( array_unique( array_filter( $condition_codes, static function ( $code ) {
+		return '' === $code || ( function_exists( 'rh_normalize_item_condition_code' ) && '' !== rh_normalize_item_condition_code( $code ) );
+	} ) ) );
+}
+
+function rh_search_result_preview_condition_label( $condition ) {
+	if ( '' === $condition ) {
+		return __( 'All / no condition selected', 'recycle-helper' );
+	}
+
+	$config = function_exists( 'rh_get_item_condition_config' ) ? rh_get_item_condition_config( 'ru' ) : array();
+
+	return isset( $config[ $condition ] ) ? $config[ $condition ]['label'] . ' (' . $condition . ')' : $condition;
+}
+
+function rh_search_result_preview_action_label( $action ) {
+	$actions = function_exists( 'rh_get_action_codes' ) ? rh_get_action_codes() : array();
+
+	return isset( $actions[ $action ] ) ? $actions[ $action ] . ' (' . $action . ')' : $action;
+}
+
+function rh_search_result_preview_mode_label( $mode ) {
+	$modes = function_exists( 'rh_get_action_mode_codes' ) ? rh_get_action_mode_codes() : array();
+
+	return isset( $modes[ $mode ] ) ? $modes[ $mode ] . ' (' . $mode . ')' : $mode;
+}
+
+function rh_render_search_result_preview_action( $action ) {
+	$provider_name = $action['provider']['name'] ?? '';
+	$route_title = $action['route']['title'] ?? '';
+	$points_count = (int) ( $action['points']['count'] ?? 0 );
+	$material_code = $action['rule']['material_code'] ?? '';
+	$point_type = $action['rule']['point_type'] ?? '';
+	?>
+	<li>
+		<strong><?php echo esc_html( rh_search_result_preview_action_label( $action['action'] ?? '' ) ); ?></strong>
+		<span><?php echo esc_html( rh_search_result_preview_mode_label( $action['mode'] ?? '' ) ); ?></span>
+		<?php if ( $provider_name ) : ?>
+			<br><span><?php echo esc_html( sprintf( '→ %s', $provider_name ) ); ?></span>
+		<?php elseif ( $route_title ) : ?>
+			<br><span><?php echo esc_html( sprintf( '→ %s', $route_title ) ); ?></span>
+		<?php endif; ?>
+		<?php if ( $material_code || $point_type ) : ?>
+			<br><code><?php echo esc_html( trim( $material_code . ( $point_type ? ' + ' . $point_type : '' ) ) ); ?></code>
+		<?php endif; ?>
+		<br><span><?php echo esc_html( sprintf( _n( '→ %d point', '→ %d points', $points_count, 'recycle-helper' ), $points_count ) ); ?></span>
+	</li>
+	<?php
+}
+
+function rh_render_search_result_resolver_preview_metabox( $post ) {
+	if ( ! function_exists( 'rh_get_local_action_model_for_item' ) ) {
+		echo '<p class="description">' . esc_html__( 'Resolver preview is not available yet.', 'recycle-helper' ) . '</p>';
+		return;
+	}
+
+	$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post->ID );
+	$jurisdiction = $jurisdictions[0] ?? ( function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius' );
+	$conditions = rh_search_result_preview_conditions( $post->ID, $jurisdiction );
+	?>
+	<style>
+		.rh-result-preview { display: grid; gap: 12px; }
+		.rh-result-preview__panel { padding: 12px; border: 1px solid #dcdcde; background: #fff; }
+		.rh-result-preview__panel h4 { margin: 0 0 8px; }
+		.rh-result-preview__panel ul { margin: 0; padding-left: 18px; }
+		.rh-result-preview__panel li + li { margin-top: 10px; }
+		.rh-result-preview code { font-size: 12px; }
+	</style>
+	<p class="description">
+		<?php esc_html_e( 'Read-only preview of item + jurisdiction + condition. It does not save anything to the database.', 'recycle-helper' ); ?>
+	</p>
+	<div class="rh-result-preview">
+		<?php foreach ( $conditions as $condition ) : ?>
+			<?php
+			$model = rh_get_local_action_model_for_item(
+				array(
+					'search_result_id' => $post->ID,
+					'jurisdiction'     => $jurisdiction,
+					'condition'        => $condition,
+				)
+			);
+			$actions = $model['actions'] ?? array();
+			$item = $model['item'] ?? array();
+			?>
+			<div class="rh-result-preview__panel">
+				<h4><?php echo esc_html( rh_search_result_preview_condition_label( $condition ) ); ?></h4>
+				<p>
+					<strong><?php echo esc_html( $item['title'] ?? get_the_title( $post ) ); ?></strong>
+					<?php if ( ! empty( $item['item_code'] ) ) : ?>
+						<code><?php echo esc_html( $item['item_code'] ); ?></code>
+					<?php endif; ?>
+					<br><span><?php echo esc_html( sprintf( 'Jurisdiction: %s', $jurisdiction ) ); ?></span>
+				</p>
+				<?php if ( $actions ) : ?>
+					<ul>
+						<?php foreach ( $actions as $action ) : ?>
+							<?php rh_render_search_result_preview_action( $action ); ?>
+						<?php endforeach; ?>
+					</ul>
+				<?php else : ?>
+					<p class="description"><?php esc_html_e( 'No actions matched for this state.', 'recycle-helper' ); ?></p>
+				<?php endif; ?>
+			</div>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
 
 function rh_render_search_result_disposal_route_row( $index, $route = array() ) {
 	$route = wp_parse_args(

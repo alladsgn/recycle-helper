@@ -561,7 +561,7 @@ function rh_register_action_option_metaboxes() {
 	add_meta_box( 'rh_provider_details', __( 'Данные провайдера', 'recycle-helper' ), 'rh_render_provider_metabox', 'rh_provider', 'normal', 'high' );
 	add_meta_box( 'rh_provider_summary', __( 'Короткое описание сервиса', 'recycle-helper' ), 'rh_render_provider_summary_metabox', 'rh_provider', 'normal', 'default' );
 	add_meta_box( 'rh_action_option_details', __( 'Данные варианта действия', 'recycle-helper' ), 'rh_render_action_option_metabox', 'rh_action_option', 'normal', 'high' );
-	add_meta_box( 'rh_search_result_action_options', __( 'Связь с вариантами действий', 'recycle-helper' ), 'rh_render_search_result_action_options_metabox', 'search_result', 'side', 'default' );
+	add_meta_box( 'rh_search_result_action_options', __( 'ADVANCED / LEGACY — action overrides', 'recycle-helper' ), 'rh_render_search_result_action_options_metabox', 'search_result', 'side', 'low' );
 }
 add_action( 'add_meta_boxes', 'rh_register_action_option_metaboxes' );
 
@@ -682,7 +682,10 @@ function rh_render_search_result_action_options_metabox( $post ) {
 	$excluded = rh_parse_id_list_meta( get_post_meta( $post->ID, 'rh_action_option_exclude_ids', true ) );
 	$options  = rh_get_action_option_posts_for_select();
 	?>
-	<p><strong><?php esc_html_e( 'Категории вещи', 'recycle-helper' ); ?></strong></p>
+	<p class="description">
+		<?php esc_html_e( 'Эти поля сохранены для совместимости и ручных исключений. Для новых страниц категории должны приходить из canonical rh_item, а обычные правила — из LOCAL RULES.', 'recycle-helper' ); ?>
+	</p>
+	<p><strong><?php esc_html_e( 'Legacy категории вещи на search_result', 'recycle-helper' ); ?></strong></p>
 	<?php foreach ( rh_get_item_category_config( 'ru' ) as $code => $category ) : ?>
 		<?php if ( 'GENERAL_REUSABLE' === $code ) : ?>
 			<?php continue; ?>
@@ -693,7 +696,7 @@ function rh_render_search_result_action_options_metabox( $post ) {
 		</label>
 	<?php endforeach; ?>
 	<p>
-		<label for="rh_action_option_include_ids"><strong><?php esc_html_e( 'Включить конкретные варианты', 'recycle-helper' ); ?></strong></label>
+		<label for="rh_action_option_include_ids"><strong><?php esc_html_e( 'Legacy include: включить конкретные варианты', 'recycle-helper' ); ?></strong></label>
 		<select class="widefat" id="rh_action_option_include_ids" name="rh_action_option_include_ids[]" multiple size="5">
 			<?php foreach ( $options as $id => $label ) : ?>
 				<option value="<?php echo esc_attr( $id ); ?>" <?php selected( in_array( (int) $id, $included, true ) ); ?>><?php echo esc_html( $label ); ?></option>
@@ -701,7 +704,7 @@ function rh_render_search_result_action_options_metabox( $post ) {
 		</select>
 	</p>
 	<p>
-		<label for="rh_action_option_exclude_ids"><strong><?php esc_html_e( 'Исключить конкретные варианты', 'recycle-helper' ); ?></strong></label>
+		<label for="rh_action_option_exclude_ids"><strong><?php esc_html_e( 'Legacy exclude: исключить конкретные варианты', 'recycle-helper' ); ?></strong></label>
 		<select class="widefat" id="rh_action_option_exclude_ids" name="rh_action_option_exclude_ids[]" multiple size="5">
 			<?php foreach ( $options as $id => $label ) : ?>
 				<option value="<?php echo esc_attr( $id ); ?>" <?php selected( in_array( (int) $id, $excluded, true ) ); ?>><?php echo esc_html( $label ); ?></option>

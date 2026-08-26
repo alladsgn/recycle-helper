@@ -501,6 +501,8 @@ while ( have_posts() ) :
 						$route_material_code = $route['map_material_code'] ?? '';
 						$route_material = ( $route_material_code && function_exists( 'rh_get_map_material_config' ) ) ? ( rh_get_map_material_config( $current_lang )[ $route_material_code ] ?? array() ) : array();
 						$route_has_map = ! empty( $route['has_map'] );
+						$route_source_url = ! empty( $route['source_url'] ) ? esc_url( $route['source_url'] ) : '';
+						$route_verified_at = ( 'verified' === ( $route['verification_status'] ?? '' ) && ! empty( $route['verified_at'] ) ) ? $route['verified_at'] : '';
 						?>
 						<article class="rh-disposal-card rh-disposal-card--route<?php echo 'recommended' === $route_status ? ' is-recommended' : ''; ?>">
 							<div class="rh-disposal-card__top">
@@ -519,6 +521,16 @@ while ( have_posts() ) :
 							<h3><?php echo esc_html( $route['title'] ?? '' ); ?></h3>
 							<?php if ( ! empty( $route['description'] ) ) : ?>
 								<p><?php echo nl2br( esc_html( $route['description'] ) ); ?></p>
+							<?php endif; ?>
+							<?php if ( $route_source_url || $route_verified_at ) : ?>
+								<p class="rh-disposal-card__meta">
+									<?php if ( $route_source_url ) : ?>
+										<a href="<?php echo esc_url( $route_source_url ); ?>" rel="nofollow noopener" target="_blank"><?php esc_html_e( 'Источник', 'recycle-helper' ); ?></a>
+									<?php endif; ?>
+									<?php if ( $route_verified_at ) : ?>
+										<span><?php echo esc_html( sprintf( __( 'Проверено: %s', 'recycle-helper' ), $route_verified_at ) ); ?></span>
+									<?php endif; ?>
+								</p>
 							<?php endif; ?>
 							<?php if ( $route_has_map && $has_disposal_map ) : ?>
 								<div class="rh-disposal-card__links">

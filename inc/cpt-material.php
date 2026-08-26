@@ -43,9 +43,9 @@ add_action( 'init', 'rh_register_material_cpt' );
 function rh_register_material_taxonomy() {
 
 	$labels = array(
-		'name'          => __( 'Категории', 'recycle-helper' ),
-		'singular_name' => __( 'Категория', 'recycle-helper' ),
-		'all_items'     => __( 'Все категории', 'recycle-helper' ),
+		'name'          => __( 'Категории контента / похожих материалов', 'recycle-helper' ),
+		'singular_name' => __( 'Категория контента', 'recycle-helper' ),
+		'all_items'     => __( 'Все категории контента', 'recycle-helper' ),
 	);
 
 	register_taxonomy(

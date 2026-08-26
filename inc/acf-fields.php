@@ -389,24 +389,14 @@ acf_add_local_field_group(
 acf_add_local_field_group(
 	array(
 		'key'      => 'group_search_result',
-		'title'    => 'Search Result Template — детали',
+		'title'    => 'EDITORIAL / SEO — публичный текст страницы',
 		'fields'   => array(
-			array(
-				'key'           => 'field_search_result_map_material_code',
-				'label'         => 'Код материала на карте',
-				'name'          => 'map_material_code',
-				'type'          => 'select',
-				'instructions'  => 'Связывает SEO-страницу с точками карты. Варианты берутся из rh_get_map_material_config().',
-				'choices'       => rh_acf_map_material_code_choices(),
-				'allow_null'    => 1,
-				'return_format' => 'value',
-			),
 			array(
 				'key'          => 'field_search_result_keywords',
 				'label'        => 'Ключевые слова и синонимы для поиска',
 				'name'         => 'search_keywords',
 				'type'         => 'textarea',
-				'instructions' => 'По одному варианту в строке или через запятую: батарейка, батарейки, пальчиковая батарейка.',
+				'instructions' => 'Редакционные синонимы для поиска по этой локализованной странице. По одному варианту в строке или через запятую.',
 			),
 			array(
 				'key'          => 'field_search_result_warning_title',
@@ -420,13 +410,6 @@ acf_add_local_field_group(
 				'label'        => 'Предупреждение — текст',
 				'name'         => 'warning_text',
 				'type'         => 'textarea',
-			),
-			array(
-				'key'          => 'field_search_result_disposal_options',
-				'label'        => 'Куда деть — варианты',
-				'name'         => 'disposal_options',
-				'type'         => 'textarea',
-				'instructions' => 'Один вариант в строке: Название | Метка | Текст. Если метку не указать, она подставится автоматически.',
 			),
 			array(
 				'key'          => 'field_search_result_accepts',
@@ -462,6 +445,41 @@ acf_add_local_field_group(
 				'name'         => 'editorial_note',
 				'type'         => 'textarea',
 				'instructions' => 'Внутренняя заметка для редакции. На сайте не выводится автоматически.',
+			),
+		),
+		'location' => array(
+			array(
+				array(
+					'param'    => 'post_type',
+					'operator' => '==',
+					'value'    => 'search_result',
+				),
+			),
+		),
+	)
+);
+
+acf_add_local_field_group(
+	array(
+		'key'      => 'group_search_result_advanced_legacy',
+		'title'    => 'ADVANCED / LEGACY — обычно не редактировать вручную',
+		'fields'   => array(
+			array(
+				'key'           => 'field_search_result_map_material_code',
+				'label'         => 'Legacy map_material_code',
+				'name'          => 'map_material_code',
+				'type'          => 'select',
+				'instructions'  => 'Старый fallback для карты. Для новых страниц используйте material в LOCAL RULES / disposal_routes.',
+				'choices'       => rh_acf_map_material_code_choices(),
+				'allow_null'    => 1,
+				'return_format' => 'value',
+			),
+			array(
+				'key'          => 'field_search_result_disposal_options',
+				'label'        => 'Legacy disposal_options',
+				'name'         => 'disposal_options',
+				'type'         => 'textarea',
+				'instructions' => 'Старый текстовый fallback: Название | Метка | Текст. Для новых страниц используйте LOCAL RULES / disposal_routes.',
 			),
 		),
 		'location' => array(

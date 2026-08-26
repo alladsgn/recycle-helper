@@ -229,7 +229,7 @@ function rh_get_items_for_select() {
 
 function rh_register_item_metaboxes() {
 	add_meta_box( 'rh_item_details', __( 'Canonical item', 'recycle-helper' ), 'rh_render_item_metabox', rh_item_post_type(), 'normal', 'high' );
-	add_meta_box( 'rh_search_result_item', __( 'Canonical item', 'recycle-helper' ), 'rh_render_search_result_item_metabox', 'search_result', 'side', 'default' );
+	add_meta_box( 'rh_search_result_item', __( 'ITEM / Canonical item', 'recycle-helper' ), 'rh_render_search_result_item_metabox', 'search_result', 'side', 'high' );
 }
 add_action( 'add_meta_boxes', 'rh_register_item_metaboxes' );
 
@@ -260,7 +260,13 @@ function rh_render_search_result_item_metabox( $post ) {
 	wp_nonce_field( 'rh_save_search_result_item_meta', 'rh_search_result_item_meta_nonce' );
 
 	$item_id = rh_get_search_result_item_id( $post->ID );
+	$item_code = $item_id ? rh_get_item_code( $item_id ) : '';
+	$item_categories = $item_id ? rh_get_item_category_codes_for_item( $item_id ) : array();
+	$category_config = function_exists( 'rh_get_item_category_config' ) ? rh_get_item_category_config( 'ru' ) : array();
 	?>
+	<p class="description">
+		<?php esc_html_e( 'Связывает эту локальную SEO-страницу с внутренним canonical item.', 'recycle-helper' ); ?>
+	</p>
 	<p>
 		<label for="rh_item_id"><strong>rh_item</strong></label><br>
 		<select class="widefat" id="rh_item_id" name="rh_item_id">
@@ -270,6 +276,29 @@ function rh_render_search_result_item_metabox( $post ) {
 			<?php endforeach; ?>
 		</select>
 	</p>
+	<?php if ( $item_id ) : ?>
+		<p>
+			<strong>item_code</strong><br>
+			<code><?php echo esc_html( $item_code ? $item_code : '—' ); ?></code>
+		</p>
+		<p>
+			<strong><?php esc_html_e( 'Canonical categories', 'recycle-helper' ); ?></strong><br>
+			<?php if ( $item_categories ) : ?>
+				<?php foreach ( $item_categories as $category_code ) : ?>
+					<?php $category_label = $category_config[ $category_code ]['label'] ?? $category_code; ?>
+					<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 6px;border:1px solid #dcdcde;border-radius:3px;background:#f6f7f7;">
+						<?php echo esc_html( $category_label . ' (' . $category_code . ')' ); ?>
+					</span>
+				<?php endforeach; ?>
+			<?php else : ?>
+				<span class="description"><?php esc_html_e( 'Категории у canonical item не заданы.', 'recycle-helper' ); ?></span>
+			<?php endif; ?>
+		</p>
+	<?php else : ?>
+		<p class="description">
+			<?php esc_html_e( 'После выбора rh_item здесь появятся item_code и canonical categories.', 'recycle-helper' ); ?>
+		</p>
+	<?php endif; ?>
 	<?php
 }
 

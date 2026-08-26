@@ -845,6 +845,9 @@ button.rh-action-card { cursor: pointer; }
 .rh-disposal-card__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
 .rh-disposal-card__links a { color: var(--rh-interactive-primary); font-weight: 700; text-decoration: none; }
 .rh-disposal-card__links a:hover { text-decoration: underline; }
+.rh-disposal-card__meta { display: flex; flex-wrap: wrap; gap: 10px; margin: -10px 0 0; color: var(--rh-text-meta); font-size: var(--rh-text-xs); line-height: var(--rh-line-card); }
+.rh-disposal-card__meta a { color: var(--rh-interactive-primary); text-decoration: none; }
+.rh-disposal-card__meta a:hover { text-decoration: underline; }
 .rh-condition-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rh-grid-gap); }
 .rh-condition-card { padding: var(--rh-card-padding-sm); border-radius: var(--rh-radius-sm); background: #fafafa; }
 .rh-condition-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 18px; line-height: var(--rh-line-heading); }
