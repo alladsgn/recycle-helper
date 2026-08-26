@@ -778,11 +778,15 @@ function rh_get_action_options_for_item( $args = array() ) {
 			'search_result_id'    => 0,
 			'item_category_codes' => array(),
 			'lang'                => '',
+			'jurisdiction'        => '',
 		)
 	);
 
 	$post_id    = absint( $args['search_result_id'] );
 	$categories = rh_parse_code_list_meta( $args['item_category_codes'], 'rh_normalize_item_category_code' );
+	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
+		? rh_normalize_jurisdiction_slug( $args['jurisdiction'] )
+		: '';
 
 	if ( $post_id && empty( $categories ) ) {
 		$categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
@@ -826,6 +830,10 @@ function rh_get_action_options_for_item( $args = array() ) {
 			continue;
 		}
 
+		if ( ! rh_action_option_matches_jurisdiction( $option_id, $jurisdiction ) ) {
+			continue;
+		}
+
 		$option = rh_prepare_action_option( $option_id, $args['lang'] );
 
 		if ( empty( $option ) || empty( $option['active'] ) || 'VERIFIED' !== $option['verification_status'] ) {
@@ -863,6 +871,187 @@ function rh_get_action_options_for_item( $args = array() ) {
 	}
 
 	return $out;
+}
+
+function rh_action_option_matches_jurisdiction( $option_id, $jurisdiction = '' ) {
+	$option_id = absint( $option_id );
+
+	if ( ! $option_id ) {
+		return false;
+	}
+
+	if ( '' === trim( (string) $jurisdiction ) || ! function_exists( 'rh_post_matches_jurisdiction' ) ) {
+		return true;
+	}
+
+	if ( ! rh_post_matches_jurisdiction( $option_id, $jurisdiction ) ) {
+		return false;
+	}
+
+	$provider_id = absint( get_post_meta( $option_id, 'provider_id', true ) );
+
+	return ! $provider_id || rh_post_matches_jurisdiction( $provider_id, $jurisdiction );
+}
+
+function rh_get_local_action_model_for_item( $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'search_result_id' => 0,
+			'lang'             => '',
+			'jurisdiction'     => '',
+		)
+	);
+
+	$post_id = absint( $args['search_result_id'] );
+
+	if ( ! $post_id || 'search_result' !== get_post_type( $post_id ) ) {
+		return array();
+	}
+
+	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
+		? rh_normalize_jurisdiction_slug( $args['jurisdiction'] )
+		: sanitize_key( (string) $args['jurisdiction'] );
+
+	if ( $jurisdiction && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
+		return array();
+	}
+
+	$item_categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
+	$actions = array();
+	$options = rh_get_action_options_for_item(
+		array(
+			'search_result_id'    => $post_id,
+			'item_category_codes' => $item_categories,
+			'lang'                => $args['lang'],
+			'jurisdiction'        => $jurisdiction,
+		)
+	);
+
+	foreach ( array( 'physical', 'online' ) as $bucket ) {
+		foreach ( $options['GIVE_AWAY'][ $bucket ] ?? array() as $option ) {
+			$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction );
+		}
+	}
+
+	foreach ( $options['SELL']['online'] ?? array() as $option ) {
+		$actions[] = rh_prepare_local_action_model_option_entry( $option, $jurisdiction );
+	}
+
+	if ( function_exists( 'rh_get_search_result_disposal_routes' ) ) {
+		foreach ( rh_get_search_result_disposal_routes( $post_id ) as $route ) {
+			if ( empty( $route['has_map'] ) ) {
+				continue;
+			}
+
+			$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction );
+		}
+	}
+
+	return array(
+		'item'         => array(
+			'id'                  => $post_id,
+			'slug'                => get_post_field( 'post_name', $post_id ),
+			'title'               => get_the_title( $post_id ),
+			'item_category_codes' => $item_categories,
+		),
+		'jurisdiction' => array(
+			'slug' => $jurisdiction,
+		),
+		'actions'      => $actions,
+	);
+}
+
+function rh_prepare_local_action_model_option_entry( $option, $jurisdiction = '' ) {
+	return array(
+		'source'       => 'rh_action_option',
+		'action'       => $option['action'] ?? '',
+		'mode'         => $option['mode'] ?? '',
+		'applies'      => true,
+		'jurisdiction' => $jurisdiction,
+		'option'       => array(
+			'id'      => (int) ( $option['id'] ?? 0 ),
+			'key'     => $option['option_key'] ?? '',
+			'note'    => $option['note'] ?? '',
+			'url'     => $option['url'] ?? '',
+			'checked' => $option['checked_at'] ?? '',
+		),
+		'provider'     => array(
+			'id'      => (int) ( $option['provider_id'] ?? 0 ),
+			'name'    => $option['provider_name'] ?? '',
+			'url'     => $option['provider_url'] ?? '',
+			'summary' => $option['provider_summary'] ?? '',
+		),
+		'points'       => array(
+			'ids'   => array_values( array_map( 'absint', (array) ( $option['point_ids'] ?? array() ) ) ),
+			'count' => (int) ( $option['point_count'] ?? 0 ),
+		),
+		'rule'         => array(
+			'item_category_codes' => array_values( (array) ( $option['accepted_item_categories'] ?? array() ) ),
+			'material_code'       => '',
+			'point_type'          => '',
+		),
+	);
+}
+
+function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '', $jurisdiction = '' ) {
+	return array(
+		'source'       => 'disposal_route',
+		'action'       => 'RECYCLE',
+		'mode'         => 'DROP_OFF',
+		'applies'      => true,
+		'jurisdiction' => $jurisdiction,
+		'route'        => array(
+			'key'         => $route['route_key'] ?? '',
+			'title'       => $route['title'] ?? '',
+			'status'      => $route['status'] ?? '',
+			'description' => $route['description'] ?? '',
+		),
+		'provider'     => array(),
+		'points'       => array(
+			'ids'   => array_values( array_map( 'absint', (array) ( $route['explicit_point_ids'] ?? array() ) ) ),
+			'count' => rh_count_local_action_model_route_points( $route, $lang, $jurisdiction ),
+		),
+		'rule'         => array(
+			'item_category_codes' => array(),
+			'material_code'       => $route['map_material_code'] ?? '',
+			'point_type'          => $route['map_point_type'] ?? '',
+		),
+	);
+}
+
+function rh_count_local_action_model_route_points( $route, $lang = '', $jurisdiction = '' ) {
+	$explicit_point_ids = (array) ( $route['explicit_point_ids'] ?? array() );
+
+	if ( ! empty( $explicit_point_ids ) && function_exists( 'rh_get_map_points_by_ids' ) ) {
+		return count( rh_get_map_points_by_ids( $explicit_point_ids, $lang, $jurisdiction ) );
+	}
+
+	$material_code = $route['map_material_code'] ?? '';
+	$point_type    = $route['map_point_type'] ?? '';
+
+	if ( '' !== $material_code && function_exists( 'rh_get_map_points_by_material_code' ) ) {
+		$points = rh_get_map_points_by_material_code( $material_code, $lang, 0, $jurisdiction );
+
+		if ( '' !== $point_type ) {
+			$points = array_values(
+				array_filter(
+					$points,
+					static function ( $point ) use ( $point_type ) {
+						return $point_type === ( $point['category'] ?? '' );
+					}
+				)
+			);
+		}
+
+		return count( $points );
+	}
+
+	if ( '' !== $point_type && function_exists( 'rh_get_map_points' ) ) {
+		return count( rh_get_map_points( $point_type, $lang, $jurisdiction ) );
+	}
+
+	return 0;
 }
 
 function rh_get_search_result_action_map_point_ids( $post_id = 0 ) {
