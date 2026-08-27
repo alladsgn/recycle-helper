@@ -288,7 +288,8 @@ while ( have_posts() ) :
 		)
 		: array();
 	$disposal_routes = $route_lookup['routes'] ?? ( function_exists( 'rh_get_search_result_disposal_routes' ) ? rh_get_search_result_disposal_routes( $post_id ) : array() );
-	$disposal_cards  = $disposal_routes ? $disposal_routes : rh_search_result_legacy_disposal_cards( $options, $map_material_code, $current_lang );
+	$uses_shared_disposal_routes = 'shared_local_rule_set' === ( $route_lookup['source'] ?? '' );
+	$disposal_cards  = ( $disposal_routes || $uses_shared_disposal_routes ) ? $disposal_routes : rh_search_result_legacy_disposal_cards( $options, $map_material_code, $current_lang );
 	$disposal_map_material_code = $map_material_code;
 	$disposal_map_point_type = '';
 	$disposal_map_point_ids = array();
@@ -332,6 +333,7 @@ while ( have_posts() ) :
 	) : array();
 	$provider_cards = rh_search_result_action_provider_cards( $matched_action_options, $current_lang );
 	$has_action_options = ! empty( $provider_cards );
+	$hero_thumbnail_id = function_exists( 'rh_get_search_result_effective_thumbnail_id' ) ? rh_get_search_result_effective_thumbnail_id( $post_id ) : get_post_thumbnail_id( $post_id );
 	$hero_material_code = $disposal_map_material_code ?: $map_material_code;
 	$hero_materials = function_exists( 'rh_get_map_material_config' ) ? rh_get_map_material_config( $current_lang ) : array();
 	$hero_material = ( $hero_material_code && isset( $hero_materials[ $hero_material_code ] ) ) ? $hero_materials[ $hero_material_code ] : array();
@@ -411,8 +413,8 @@ while ( have_posts() ) :
 	<article class="rh-search-template">
 		<header class="rh-search-template__hero">
 			<figure class="rh-search-template__media" aria-hidden="true">
-				<?php if ( has_post_thumbnail() ) : ?>
-					<?php the_post_thumbnail( 'medium', array( 'class' => 'rh-search-template__image', 'loading' => 'eager' ) ); ?>
+				<?php if ( $hero_thumbnail_id ) : ?>
+					<?php echo wp_get_attachment_image( $hero_thumbnail_id, 'medium', false, array( 'class' => 'rh-search-template__image', 'loading' => 'eager' ) ); ?>
 				<?php else : ?>
 					<span>📷</span>
 				<?php endif; ?>

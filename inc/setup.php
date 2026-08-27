@@ -904,6 +904,14 @@ function rh_meta_description() {
 add_action( 'wp_head', 'rh_meta_description', 1 );
 
 function rh_get_social_image_url() {
+	if ( is_singular( 'search_result' ) && function_exists( 'rh_get_search_result_effective_thumbnail_url' ) ) {
+		$image_url = rh_get_search_result_effective_thumbnail_url( get_the_ID(), 'large' );
+
+		if ( $image_url ) {
+			return $image_url;
+		}
+	}
+
 	if ( is_singular() && has_post_thumbnail() ) {
 		$image_url = get_the_post_thumbnail_url( get_the_ID(), 'large' );
 
@@ -972,7 +980,7 @@ function rh_get_site_organization_schema() {
 function rh_get_post_article_schema( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 
-	return array(
+	$schema = array(
 		'@type'         => 'Article',
 		'headline'      => get_the_title( $post_id ),
 		'datePublished' => get_the_date( 'c', $post_id ),
@@ -980,6 +988,21 @@ function rh_get_post_article_schema( $post_id = 0 ) {
 		'author'        => rh_get_site_organization_schema(),
 		'publisher'     => rh_get_site_organization_schema(),
 	);
+
+	if ( 'search_result' === get_post_type( $post_id ) && function_exists( 'rh_get_search_result_effective_thumbnail_url' ) ) {
+		$image_url = rh_get_search_result_effective_thumbnail_url( $post_id, 'large' );
+	} else {
+		$image_url = has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'large' ) : '';
+	}
+
+	if ( $image_url ) {
+		$schema['image'] = array(
+			'@type' => 'ImageObject',
+			'url'   => $image_url,
+		);
+	}
+
+	return $schema;
 }
 
 function rh_get_breadcrumb_schema( $breadcrumbs ) {

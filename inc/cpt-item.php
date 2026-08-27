@@ -2,8 +2,8 @@
 /**
  * Canonical internal item model.
  *
- * rh_item is the global "what is this object?" layer. Public SEO pages remain
- * search_result posts and keep local/jurisdiction-specific rules for now.
+ * rh_item is the global "what is this object?" layer. Public SEO pages keep
+ * language/jurisdiction-specific presentation and link back to this canonical item.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -39,7 +39,7 @@ function rh_register_item_cpt() {
 			'query_var'           => false,
 			'rewrite'             => false,
 			'menu_icon'           => 'dashicons-tag',
-			'supports'            => array( 'title' ),
+			'supports'            => array( 'title', 'thumbnail' ),
 		)
 	);
 }
@@ -73,8 +73,52 @@ function rh_register_item_meta() {
 			},
 		)
 	);
+
+	register_post_meta(
+		rh_item_post_type(),
+		'rh_item_allowed_actions',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'sanitize_callback' => 'rh_sanitize_item_allowed_actions_meta',
+			'show_in_rest'      => false,
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
 }
 add_action( 'init', 'rh_register_item_meta', 12 );
+
+function rh_parse_item_allowed_action_codes( $value ) {
+	if ( function_exists( 'rh_parse_code_list_meta' ) ) {
+		return rh_parse_code_list_meta( $value, 'rh_normalize_action_code' );
+	}
+
+	if ( is_string( $value ) ) {
+		$decoded = json_decode( $value, true );
+		$value = is_array( $decoded ) ? $decoded : preg_split( '/[\s,]+/', $value );
+	}
+
+	$codes = array();
+
+	foreach ( (array) $value as $code ) {
+		$code = strtoupper( sanitize_key( (string) $code ) );
+		$code = str_replace( '-', '_', $code );
+
+		if ( '' !== $code ) {
+			$codes[ $code ] = true;
+		}
+	}
+
+	return array_keys( $codes );
+}
+
+function rh_sanitize_item_allowed_actions_meta( $value ) {
+	$codes = rh_parse_item_allowed_action_codes( $value );
+
+	return empty( $codes ) ? '' : wp_json_encode( $codes );
+}
 
 function rh_get_item_by_code( $item_code ) {
 	$item_code = rh_normalize_item_code( $item_code );
@@ -159,6 +203,81 @@ function rh_get_search_result_item_id( $search_result_id ) {
 	return $item_id && rh_item_post_type() === get_post_type( $item_id ) ? $item_id : 0;
 }
 
+function rh_get_item_allowed_action_codes( $item_id ) {
+	$item_id = absint( $item_id );
+
+	if ( ! $item_id || rh_item_post_type() !== get_post_type( $item_id ) ) {
+		return array();
+	}
+
+	return rh_parse_item_allowed_action_codes( get_post_meta( $item_id, 'rh_item_allowed_actions', true ) );
+}
+
+function rh_set_item_allowed_action_codes( $item_id, $action_codes ) {
+	$item_id = absint( $item_id );
+
+	if ( ! $item_id || rh_item_post_type() !== get_post_type( $item_id ) ) {
+		return false;
+	}
+
+	$action_codes = rh_parse_item_allowed_action_codes( $action_codes );
+
+	if ( empty( $action_codes ) ) {
+		delete_post_meta( $item_id, 'rh_item_allowed_actions' );
+		return true;
+	}
+
+	update_post_meta( $item_id, 'rh_item_allowed_actions', wp_json_encode( $action_codes ) );
+
+	return true;
+}
+
+function rh_item_allows_action( $item_id, $action_code ) {
+	$action_code = function_exists( 'rh_normalize_action_code' ) ? rh_normalize_action_code( $action_code ) : strtoupper( sanitize_key( (string) $action_code ) );
+
+	if ( '' === $action_code ) {
+		return false;
+	}
+
+	$allowed_actions = rh_get_item_allowed_action_codes( $item_id );
+
+	return empty( $allowed_actions ) || in_array( $action_code, $allowed_actions, true );
+}
+
+function rh_get_search_result_effective_thumbnail_id( $search_result_id = 0 ) {
+	$search_result_id = $search_result_id ? absint( $search_result_id ) : get_the_ID();
+
+	if ( ! $search_result_id ) {
+		return 0;
+	}
+
+	$own_thumbnail_id = get_post_thumbnail_id( $search_result_id );
+
+	if ( $own_thumbnail_id ) {
+		return (int) $own_thumbnail_id;
+	}
+
+	if ( 'search_result' !== get_post_type( $search_result_id ) ) {
+		return 0;
+	}
+
+	$item_id = rh_get_search_result_item_id( $search_result_id );
+
+	return $item_id ? (int) get_post_thumbnail_id( $item_id ) : 0;
+}
+
+function rh_get_search_result_effective_thumbnail_url( $search_result_id = 0, $size = 'large' ) {
+	$thumbnail_id = rh_get_search_result_effective_thumbnail_id( $search_result_id );
+
+	if ( ! $thumbnail_id ) {
+		return '';
+	}
+
+	$url = wp_get_attachment_image_url( $thumbnail_id, $size );
+
+	return $url ? $url : '';
+}
+
 function rh_get_search_result_for_item( $item_id, $jurisdiction = '' ) {
 	global $wpdb;
 
@@ -238,6 +357,8 @@ function rh_render_item_metabox( $post ) {
 
 	$item_code = rh_get_item_code( $post->ID );
 	$selected = rh_get_item_category_codes_for_item( $post->ID );
+	$allowed_actions = rh_get_item_allowed_action_codes( $post->ID );
+	$action_codes = function_exists( 'rh_get_action_codes' ) ? rh_get_action_codes() : array();
 	?>
 	<p>
 		<label for="item_code"><strong>item_code</strong></label><br>
@@ -253,6 +374,17 @@ function rh_render_item_metabox( $post ) {
 			<?php echo esc_html( $category['label'] ); ?>
 		</label>
 	<?php endforeach; ?>
+	<p><strong><?php esc_html_e( 'Разрешённые действия для вещи', 'recycle-helper' ); ?></strong></p>
+	<p class="description">
+		<?php esc_html_e( 'Если ничего не выбрано, resolver использует старую fallback-логику по категориям. Если действия выбраны, category-level providers применяются только внутри этих action codes.', 'recycle-helper' ); ?>
+	</p>
+	<input type="hidden" name="rh_item_allowed_actions_present" value="1">
+	<?php foreach ( $action_codes as $code => $label ) : ?>
+		<label style="display:block;margin:4px 0;">
+			<input type="checkbox" name="rh_item_allowed_actions[]" value="<?php echo esc_attr( $code ); ?>" <?php checked( in_array( $code, $allowed_actions, true ) ); ?>>
+			<?php echo esc_html( $label . ' (' . $code . ')' ); ?>
+		</label>
+	<?php endforeach; ?>
 	<?php
 }
 
@@ -263,6 +395,8 @@ function rh_render_search_result_item_metabox( $post ) {
 	$item_code = $item_id ? rh_get_item_code( $item_id ) : '';
 	$item_categories = $item_id ? rh_get_item_category_codes_for_item( $item_id ) : array();
 	$category_config = function_exists( 'rh_get_item_category_config' ) ? rh_get_item_category_config( 'ru' ) : array();
+	$item_thumbnail_id = $item_id ? get_post_thumbnail_id( $item_id ) : 0;
+	$own_thumbnail_id = get_post_thumbnail_id( $post->ID );
 	?>
 	<p class="description">
 		<?php esc_html_e( 'Связывает эту локальную SEO-страницу с внутренним canonical item.', 'recycle-helper' ); ?>
@@ -294,6 +428,16 @@ function rh_render_search_result_item_metabox( $post ) {
 				<span class="description"><?php esc_html_e( 'Категории у canonical item не заданы.', 'recycle-helper' ); ?></span>
 			<?php endif; ?>
 		</p>
+		<p>
+			<strong><?php esc_html_e( 'Featured image', 'recycle-helper' ); ?></strong><br>
+			<?php if ( $own_thumbnail_id ) : ?>
+				<span><?php esc_html_e( 'У этой search_result страницы задано собственное изображение; оно переопределяет rh_item.', 'recycle-helper' ); ?></span>
+			<?php elseif ( $item_thumbnail_id ) : ?>
+				<span><?php esc_html_e( 'Изображение наследуется от rh_item. Задавайте изображение здесь только для переопределения.', 'recycle-helper' ); ?></span>
+			<?php else : ?>
+				<span class="description"><?php esc_html_e( 'Изображение вещи лучше задать один раз на rh_item. Эта search_result страница пока использует общий fallback.', 'recycle-helper' ); ?></span>
+			<?php endif; ?>
+		</p>
 	<?php else : ?>
 		<p class="description">
 			<?php esc_html_e( 'После выбора rh_item здесь появятся item_code и canonical categories.', 'recycle-helper' ); ?>
@@ -321,6 +465,10 @@ function rh_save_item_meta( $post_id ) {
 
 	update_post_meta( $post_id, 'item_code', rh_normalize_item_code( $_POST['item_code'] ?? '' ) );
 	rh_set_item_category_codes_for_item( $post_id, $_POST['rh_item_category_codes'] ?? array() );
+
+	if ( isset( $_POST['rh_item_allowed_actions_present'] ) ) {
+		rh_set_item_allowed_action_codes( $post_id, $_POST['rh_item_allowed_actions'] ?? array() );
+	}
 }
 add_action( 'save_post_' . 'rh_item', 'rh_save_item_meta' );
 
@@ -431,3 +579,31 @@ function rh_migrate_pilot_canonical_items() {
 	update_option( 'rh_canonical_item_migration_version', $migration_version, false );
 }
 add_action( 'init', 'rh_migrate_pilot_canonical_items', 60 );
+
+function rh_migrate_light_bulb_item_defaults() {
+	$migration_version = 1;
+
+	if ( (int) get_option( 'rh_light_bulb_item_defaults_migration_version', 0 ) >= $migration_version ) {
+		return;
+	}
+
+	$light_bulb_id = rh_get_item_by_code( 'light_bulb' );
+
+	if ( $light_bulb_id ) {
+		rh_set_item_allowed_action_codes( $light_bulb_id, array( 'RECYCLE' ) );
+
+		$search_result_id = function_exists( 'rh_get_search_result_for_item' ) ? rh_get_search_result_for_item( $light_bulb_id, 'vilnius' ) : 0;
+		$search_thumbnail_id = $search_result_id ? get_post_thumbnail_id( $search_result_id ) : 0;
+
+		if ( $search_thumbnail_id && ! get_post_thumbnail_id( $light_bulb_id ) ) {
+			set_post_thumbnail( $light_bulb_id, $search_thumbnail_id );
+		}
+
+		if ( $search_result_id && $search_thumbnail_id && (int) get_post_thumbnail_id( $light_bulb_id ) === (int) $search_thumbnail_id ) {
+			delete_post_thumbnail( $search_result_id );
+		}
+	}
+
+	update_option( 'rh_light_bulb_item_defaults_migration_version', $migration_version, false );
+}
+add_action( 'init', 'rh_migrate_light_bulb_item_defaults', 80 );

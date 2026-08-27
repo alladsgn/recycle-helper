@@ -57,6 +57,13 @@ if ( 'none' !== $container_color && isset( $container_labels[ $container_color ]
 }
 
 $filter_dropoff_method = isset( $dropoff_labels[ $dropoff_method ] ) ? $dropoff_method : '';
+$thumbnail_id = 0;
+
+if ( 'search_result' === get_post_type( $material_id ) && function_exists( 'rh_get_search_result_effective_thumbnail_id' ) ) {
+	$thumbnail_id = rh_get_search_result_effective_thumbnail_id( $material_id );
+} else {
+	$thumbnail_id = get_post_thumbnail_id( $material_id );
+}
 ?>
 
 <a
@@ -69,9 +76,9 @@ $filter_dropoff_method = isset( $dropoff_labels[ $dropoff_method ] ) ? $dropoff_
 >
 	<span class="rh-material-card__media" aria-hidden="true">
 		<?php
-		if ( has_post_thumbnail( $material_id ) ) {
-			echo get_the_post_thumbnail(
-				$material_id,
+		if ( $thumbnail_id ) {
+			echo wp_get_attachment_image(
+				$thumbnail_id,
 				'medium_large',
 				array(
 					'class'   => 'rh-material-card__image',

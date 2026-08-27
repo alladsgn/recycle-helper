@@ -878,6 +878,9 @@ function rh_get_action_options_for_item( $args = array() ) {
 		$categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
 	}
 
+	$allowed_actions = ( $item_id && function_exists( 'rh_get_item_allowed_action_codes' ) )
+		? rh_get_item_allowed_action_codes( $item_id )
+		: array();
 	$include_ids = $post_id ? rh_parse_id_list_meta( get_post_meta( $post_id, 'rh_action_option_include_ids', true ) ) : array();
 	$exclude_ids = $post_id ? rh_parse_id_list_meta( get_post_meta( $post_id, 'rh_action_option_exclude_ids', true ) ) : array();
 	$exclude_map = array_fill_keys( $exclude_ids, true );
@@ -923,6 +926,10 @@ function rh_get_action_options_for_item( $args = array() ) {
 		$option = rh_prepare_action_option( $option_id, $args['lang'] );
 
 		if ( empty( $option ) || empty( $option['active'] ) || 'VERIFIED' !== $option['verification_status'] ) {
+			continue;
+		}
+
+		if ( ! empty( $allowed_actions ) && ! in_array( $option['action'], $allowed_actions, true ) ) {
 			continue;
 		}
 
@@ -1028,6 +1035,9 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		$item_categories = rh_action_option_meta_array( $post_id, 'rh_item_category_codes', 'rh_normalize_item_category_code' );
 	}
 
+	$allowed_actions = ( $item_id && function_exists( 'rh_get_item_allowed_action_codes' ) )
+		? rh_get_item_allowed_action_codes( $item_id )
+		: array();
 	$actions = array();
 	$options = rh_get_action_options_for_item(
 		array(
@@ -1074,6 +1084,10 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		);
 
 	foreach ( $route_lookup['routes'] ?? array() as $route ) {
+		if ( ! empty( $allowed_actions ) && ! in_array( 'RECYCLE', $allowed_actions, true ) ) {
+			continue;
+		}
+
 		if ( empty( $route['has_map'] ) ) {
 			continue;
 		}
@@ -1092,6 +1106,7 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			'item_code'           => $item_id && function_exists( 'rh_get_item_code' ) ? rh_get_item_code( $item_id ) : get_post_field( 'post_name', $post_id ),
 			'title'               => $item_id ? get_the_title( $item_id ) : get_the_title( $post_id ),
 			'item_category_codes' => $item_categories,
+			'allowed_action_codes' => $allowed_actions,
 		),
 		'search_result' => array(
 			'id'     => $post_id,
