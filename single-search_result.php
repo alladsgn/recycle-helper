@@ -498,7 +498,9 @@ while ( have_posts() ) :
 
 		<?php if ( $warning_title || $warning_text ) : ?>
 			<section class="rh-search-template__warning" <?php echo $warning_title ? 'aria-labelledby="rh-search-warning"' : ''; ?>>
-				<span aria-hidden="true">⚠️</span>
+				<span aria-hidden="true">
+					<img src="<?php echo esc_url( rh_get_versioned_theme_asset_url( 'assets/img/attention.svg' ) ); ?>" alt="">
+				</span>
 				<div>
 					<?php if ( $warning_title ) : ?>
 						<h2 id="rh-search-warning"><?php echo esc_html( $warning_title ); ?></h2>
