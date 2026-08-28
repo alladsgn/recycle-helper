@@ -1140,6 +1140,17 @@ function rh_source_ref_key( $ref ) {
 		return 'atvr:' . $facility_id;
 	}
 
+	if ( 'epa' === $source ) {
+		$dataset   = sanitize_key( $ref['dataset'] ?? '' );
+		$object_id = sanitize_title( (string) ( $ref['object_id'] ?? '' ) );
+
+		if ( '' === $dataset || '' === $object_id ) {
+			return '';
+		}
+
+		return 'epa:' . $dataset . ':' . $object_id;
+	}
+
 	return '';
 }
 
@@ -7559,4 +7570,398 @@ function rh_lks94_to_wgs84( $northing, $easting ) {
 		'lat' => rad2deg( $lat ),
 		'lng' => rad2deg( $lng ),
 	);
+}
+
+function rh_epa_lamp_collection_source_url() {
+	return 'https://www.epa.lt/surinkimo-vietu-sarasas/';
+}
+
+function rh_epa_lamp_collection_ajax_url() {
+	return 'https://www.epa.lt/wp-admin/admin-ajax.php';
+}
+
+function rh_epa_lamp_collection_dataset_key() {
+	return 'surinkimo-vietu-sarasas-lamps';
+}
+
+function rh_normalize_epa_lamp_address_key( $address ) {
+	$address = trim( preg_replace( '/\s+/u', ' ', (string) $address ) );
+	$address = preg_replace( '/\s+Vilnius(?:,?\s*Vilniaus\s*m\.\s*sav\.?)?$/iu', '', $address );
+	$address = trim( $address );
+
+	if ( function_exists( 'mb_strtolower' ) ) {
+		$address = mb_strtolower( $address, 'UTF-8' );
+	} else {
+		$address = strtolower( $address );
+	}
+
+	return trim( preg_replace( '/[^\p{L}\p{M}\p{N}]+/u', '-', $address ), '-' );
+}
+
+function rh_fetch_epa_vilnius_lamp_rows() {
+	$response = wp_remote_post(
+		rh_epa_lamp_collection_ajax_url(),
+		array(
+			'timeout' => 30,
+			'body'    => array(
+				'action'                 => 'gmp_marker',
+				'google_map_city'        => 'Vilnius',
+				'google_map_equipment[]' => 'lamps',
+			),
+		)
+	);
+
+	if ( is_wp_error( $response ) ) {
+		return $response;
+	}
+
+	$code = (int) wp_remote_retrieve_response_code( $response );
+
+	if ( 200 !== $code ) {
+		return new WP_Error( 'rh_epa_lamps_http', 'EPA lamps endpoint returned HTTP ' . $code . '.' );
+	}
+
+	$rows = json_decode( wp_remote_retrieve_body( $response ), true );
+
+	if ( ! is_array( $rows ) ) {
+		return new WP_Error( 'rh_epa_lamps_json', 'EPA lamps endpoint did not return a JSON array.' );
+	}
+
+	return $rows;
+}
+
+function rh_group_epa_vilnius_lamp_rows( $rows ) {
+	$groups = array();
+	$stats  = array(
+		'rows'                => 0,
+		'valid_lamp_rows'     => 0,
+		'non_lamp_rows'       => 0,
+		'non_vilnius_rows'    => 0,
+		'invalid_address_rows'=> 0,
+		'duplicate_rows'      => 0,
+	);
+
+	foreach ( (array) $rows as $row ) {
+		$stats['rows']++;
+
+		if ( ! is_array( $row ) ) {
+			$stats['invalid_address_rows']++;
+			continue;
+		}
+
+		$equipment = array_values( array_filter( array_map( 'sanitize_key', (array) ( $row['equipment'] ?? array() ) ) ) );
+
+		if ( ! in_array( 'lamps', $equipment, true ) ) {
+			$stats['non_lamp_rows']++;
+			continue;
+		}
+
+		$city = trim( (string) ( $row['city'] ?? '' ) );
+		$settlement = trim( (string) ( $row['settlement'] ?? '' ) );
+
+		if ( false === stripos( $city . ' ' . $settlement, 'Vilnius' ) ) {
+			$stats['non_vilnius_rows']++;
+			continue;
+		}
+
+		$address = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $row['address'] ?? '' ) ) ) );
+		$key     = rh_normalize_epa_lamp_address_key( $address );
+
+		if ( '' === $address || '' === $key ) {
+			$stats['invalid_address_rows']++;
+			continue;
+		}
+
+		if ( isset( $groups[ $key ] ) ) {
+			$stats['duplicate_rows']++;
+		} else {
+			$groups[ $key ] = array(
+				'address_key' => $key,
+				'address'     => $address,
+				'settlement'  => $settlement,
+				'titles'      => array(),
+				'equipment'   => array(),
+				'rows'        => array(),
+			);
+		}
+
+		$title = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $row['title'] ?? '' ) ) ) );
+
+		if ( '' !== $title ) {
+			$groups[ $key ]['titles'][ $title ] = true;
+		}
+
+		foreach ( $equipment as $equipment_code ) {
+			$groups[ $key ]['equipment'][ $equipment_code ] = true;
+		}
+
+		$groups[ $key ]['rows'][] = $row;
+		$stats['valid_lamp_rows']++;
+	}
+
+	foreach ( $groups as $key => $group ) {
+		$groups[ $key ]['titles'] = array_keys( $group['titles'] );
+		$groups[ $key ]['equipment'] = array_keys( $group['equipment'] );
+	}
+
+	$stats['unique_addresses'] = count( $groups );
+
+	return array(
+		'groups' => $groups,
+		'stats'  => $stats,
+	);
+}
+
+function rh_find_epa_lamp_point_by_address_key( $address_key ) {
+	$ref_key = 'epa:' . rh_epa_lamp_collection_dataset_key() . ':' . sanitize_title( (string) $address_key );
+	$matches = get_posts(
+		array(
+			'post_type'      => 'rh_point',
+			'post_status'    => array( 'publish', 'draft', 'pending' ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_query'     => array(
+				'relation' => 'OR',
+				array( 'key' => 'point_import_id', 'value' => $ref_key ),
+				array( 'key' => 'point_epa_address_key', 'value' => $address_key ),
+			),
+		)
+	);
+
+	return $matches ? (int) $matches[0] : 0;
+}
+
+function rh_find_coordinate_source_point_for_epa_address( $address_key, $exclude_id = 0 ) {
+	$points = get_posts(
+		array(
+			'post_type'      => 'rh_point',
+			'post_status'    => array( 'publish', 'draft', 'pending' ),
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_query'     => array(
+				array(
+					'key'     => 'point_lat',
+					'value'   => '',
+					'compare' => '!=',
+				),
+				array(
+					'key'     => 'point_lng',
+					'value'   => '',
+					'compare' => '!=',
+				),
+			),
+		)
+	);
+
+	foreach ( $points as $point_id ) {
+		if ( $exclude_id && (int) $point_id === (int) $exclude_id ) {
+			continue;
+		}
+
+		$address = get_post_meta( (int) $point_id, 'point_address', true );
+
+		if ( $address_key === rh_normalize_epa_lamp_address_key( $address ) ) {
+			return (int) $point_id;
+		}
+	}
+
+	return 0;
+}
+
+function rh_epa_lamp_point_title( $group ) {
+	$titles = array_values( array_filter( (array) ( $group['titles'] ?? array() ) ) );
+
+	if ( 1 === count( $titles ) ) {
+		return $titles[0];
+	}
+
+	return 'EPA lamp collection: ' . ( $group['address'] ?? '' );
+}
+
+function rh_prepare_epa_lamp_source_ref( $group ) {
+	return array(
+		'source'     => 'epa',
+		'dataset'    => rh_epa_lamp_collection_dataset_key(),
+		'object_id'  => $group['address_key'] ?? '',
+		'address'    => $group['address'] ?? '',
+		'settlement' => $group['settlement'] ?? '',
+		'equipment'  => array_values( (array) ( $group['equipment'] ?? array() ) ),
+		'providers'  => array_values( (array) ( $group['titles'] ?? array() ) ),
+		'source_url' => rh_epa_lamp_collection_source_url(),
+	);
+}
+
+function rh_replace_epa_lamp_point_source_ref( $post_id, $ref ) {
+	$target_key = rh_point_source_ref_key_from_ref( $ref );
+
+	if ( '' === $target_key ) {
+		return 'skipped';
+	}
+
+	$refs    = rh_get_point_source_refs( $post_id );
+	$next    = array();
+	$found   = false;
+	$updated = false;
+
+	foreach ( $refs as $existing_ref ) {
+		if ( ! is_array( $existing_ref ) ) {
+			continue;
+		}
+
+		$key          = rh_point_source_ref_key_from_ref( $existing_ref );
+		$is_epa_lamp = 'epa' === sanitize_key( $existing_ref['source'] ?? '' )
+			&& rh_epa_lamp_collection_dataset_key() === sanitize_key( $existing_ref['dataset'] ?? '' );
+
+		if ( $is_epa_lamp && $key !== $target_key ) {
+			$updated = true;
+			continue;
+		}
+
+		if ( $is_epa_lamp && $key === $target_key ) {
+			$found      = true;
+			$merged_ref = array_merge( $existing_ref, $ref );
+
+			if ( $existing_ref !== $merged_ref ) {
+				$existing_ref = $merged_ref;
+				$updated      = true;
+			}
+		}
+
+		$next[] = $existing_ref;
+	}
+
+	if ( ! $found ) {
+		$next[]   = $ref;
+		$updated = true;
+	}
+
+	if ( $updated ) {
+		rh_save_point_source_refs( $post_id, $next );
+	}
+
+	return $found ? ( $updated ? 'updated' : 'unchanged' ) : 'created';
+}
+
+function rh_import_epa_vilnius_lamp_points( $dry_run = false ) {
+	$rows = rh_fetch_epa_vilnius_lamp_rows();
+
+	if ( is_wp_error( $rows ) ) {
+		return $rows;
+	}
+
+	$grouped = rh_group_epa_vilnius_lamp_rows( $rows );
+	$result = array_merge(
+		$grouped['stats'],
+		array(
+			'created'            => 0,
+			'updated'            => 0,
+			'unchanged'          => 0,
+			'skipped'            => 0,
+			'coordinate_matches' => 0,
+			'errors'             => array(),
+			'skipped_addresses'  => array(),
+			'dry_run'            => (bool) $dry_run,
+		)
+	);
+
+	foreach ( $grouped['groups'] as $group ) {
+		$existing_id = rh_find_epa_lamp_point_by_address_key( $group['address_key'] );
+		$coordinate_source_id = $existing_id ?: rh_find_coordinate_source_point_for_epa_address( $group['address_key'], $existing_id );
+
+		if ( ! $coordinate_source_id ) {
+			$result['skipped']++;
+			$result['skipped_addresses'][] = $group['address'];
+			continue;
+		}
+
+		$lat = get_post_meta( $coordinate_source_id, 'point_lat', true );
+		$lng = get_post_meta( $coordinate_source_id, 'point_lng', true );
+
+		if ( ! rh_is_vilnius_wgs84( $lat, $lng ) ) {
+			$result['skipped']++;
+			$result['errors'][] = sprintf( 'Skipped %s: matched coordinates are outside Vilnius.', $group['address'] );
+			continue;
+		}
+
+		$result['coordinate_matches']++;
+
+		if ( $dry_run ) {
+			if ( $existing_id ) {
+				$result['updated']++;
+			} else {
+				$result['created']++;
+			}
+			continue;
+		}
+
+		$postarr = array(
+			'post_type'   => 'rh_point',
+			'post_status' => 'publish',
+			'post_title'  => rh_epa_lamp_point_title( $group ),
+		);
+
+		if ( $existing_id ) {
+			$postarr['ID'] = $existing_id;
+		}
+
+		$post_id = wp_insert_post( $postarr, true );
+
+		if ( is_wp_error( $post_id ) ) {
+			$result['errors'][] = $post_id->get_error_message();
+			continue;
+		}
+
+		$ref = rh_prepare_epa_lamp_source_ref( $group );
+		$ref_key = rh_point_source_ref_key_from_ref( $ref );
+		$provider_names = implode( "\n", array_values( (array) ( $group['titles'] ?? array() ) ) );
+		$equipment = implode( "\n", array_values( (array) ( $group['equipment'] ?? array() ) ) );
+		$now_mysql = current_time( 'mysql' );
+		$today = current_time( 'Y-m-d' );
+		$meta = array(
+			'point_address'       => $group['address'],
+			'point_lat'           => $lat,
+			'point_lng'           => $lng,
+			'point_type'          => 'store',
+			'point_materials'     => 'LAMPS - used lamps',
+			'point_provider'      => $provider_names ?: 'EPA',
+			'point_source'        => 'epa',
+			'point_source_url'    => rh_epa_lamp_collection_source_url(),
+			'point_verified_at'   => $today,
+			'point_import_id'     => $ref_key,
+			'point_import_reason' => 'EPA public collection list: equipment=lamps, city=Vilnius.',
+			'point_imported_at'   => $now_mysql,
+			'point_region_key'    => 'vilnius',
+			'point_review_status' => 'verified',
+			'point_reviewed_at'   => $now_mysql,
+			'point_verification_method' => 'source',
+			'point_epa_address_key' => $group['address_key'],
+			'point_epa_equipment' => $equipment,
+			'point_epa_provider_names' => $provider_names,
+			'point_epa_settlement' => $group['settlement'],
+			'point_epa_coordinate_source_point_id' => $coordinate_source_id,
+		);
+
+		foreach ( $meta as $key => $value ) {
+			update_post_meta( $post_id, $key, $value );
+		}
+
+		rh_replace_epa_lamp_point_source_ref( $post_id, $ref );
+
+		if ( function_exists( 'rh_assign_post_to_jurisdiction' ) ) {
+			rh_assign_post_to_jurisdiction( $post_id, 'vilnius' );
+		}
+
+		if ( $existing_id ) {
+			$result['updated']++;
+		} else {
+			$result['created']++;
+		}
+	}
+
+	if ( ! $dry_run && ( $result['created'] || $result['updated'] ) ) {
+		update_option( 'rh_epa_lamps_last_import_date', current_time( 'Y-m-d' ), false );
+		rh_clear_map_points_cache();
+	}
+
+	return $result;
 }

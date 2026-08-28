@@ -126,6 +126,11 @@ function rh_register_point_meta() {
 		'point_atvr_batteries_distance_m' => 'sanitize_text_field',
 		'point_atvr_batteries_source_dataset' => 'sanitize_text_field',
 		'point_atvr_batteries_license' => 'sanitize_text_field',
+		'point_epa_address_key' => 'sanitize_text_field',
+		'point_epa_equipment' => 'sanitize_textarea_field',
+		'point_epa_provider_names' => 'sanitize_textarea_field',
+		'point_epa_settlement' => 'sanitize_text_field',
+		'point_epa_coordinate_source_point_id' => 'absint',
 		'point_source_dataset' => 'sanitize_text_field',
 		'point_source_license' => 'sanitize_text_field',
 		'point_operational_whitelist' => 'sanitize_text_field',
@@ -256,6 +261,10 @@ function rh_point_material_tokens( $materials ) {
 		$tokens[] = 'ELECTRONICS';
 	}
 
+	if ( false !== stripos( $materials, 'LAMPS' ) ) {
+		$tokens[] = 'LAMPS';
+	}
+
 	if ( false !== stripos( $materials, 'BATTERIES' ) ) {
 		$tokens[] = 'BATTERIES';
 	}
@@ -309,7 +318,7 @@ function rh_point_material_meta_query_for_filter( $filter ) {
 					'compare' => 'LIKE',
 				),
 			),
-			rh_point_material_meta_not_contains_any( array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'BULKY', 'REUSE', 'GREEN', 'ELECTRONICS', 'BATTERIES' ) )
+			rh_point_material_meta_not_contains_any( array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'BULKY', 'REUSE', 'GREEN', 'ELECTRONICS', 'LAMPS', 'BATTERIES' ) )
 		);
 	}
 
@@ -325,6 +334,7 @@ function rh_point_material_meta_query_for_filter( $filter ) {
 		'reuse'   => array( 'REUSE' ),
 		'green'   => array( 'GREEN' ),
 		'electronics' => array( 'ELECTRONICS' ),
+		'lamps' => array( 'LAMPS' ),
 		'batteries' => array( 'BATTERIES' ),
 	);
 
