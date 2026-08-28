@@ -249,6 +249,32 @@ function rh_search_result_has_disposal_routes( $post_id = 0 ) {
 	return ! empty( rh_get_search_result_disposal_routes( $post_id ) );
 }
 
+function rh_search_result_has_disposal_map( $post_id = 0 ) {
+	$post_id = $post_id ? absint( $post_id ) : get_queried_object_id();
+
+	if ( ! $post_id || 'search_result' !== get_post_type( $post_id ) ) {
+		return false;
+	}
+
+	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
+		? rh_get_local_rule_set_route_lookup(
+			array(
+				'search_result_id' => $post_id,
+				'jurisdiction'     => function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : '',
+			)
+		)
+		: array();
+	$routes = $route_lookup['routes'] ?? rh_get_search_result_disposal_routes( $post_id );
+
+	foreach ( $routes as $route ) {
+		if ( ! empty( $route['map_material_code'] ) || ! empty( $route['explicit_point_ids'] ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 function rh_sanitize_search_result_disposal_routes_meta( $value ) {
 	$decoded = is_array( $value ) ? $value : json_decode( (string) $value, true );
 

@@ -1078,6 +1078,9 @@ function rh_should_enqueue_map_assets() {
 		function_exists( 'rh_search_result_has_map_material_code' )
 		&& rh_search_result_has_map_material_code()
 	) || (
+		function_exists( 'rh_search_result_has_disposal_map' )
+		&& rh_search_result_has_disposal_map()
+	) || (
 		function_exists( 'rh_search_result_has_action_map_points' )
 		&& rh_search_result_has_action_map_points()
 	);
@@ -1143,10 +1146,10 @@ function rh_enqueue_assets() {
 		$map_materials        = rh_get_map_material_config_for_js( $map_lang );
 		$map_point_types      = function_exists( 'rh_get_point_types' ) ? rh_get_point_types() : array();
 
-		wp_enqueue_style( 'maplibre-gl', 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css', array(), '5.24.0' );
-		wp_enqueue_script( 'maplibre-gl', 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js', array(), '5.24.0', true );
-		wp_enqueue_script( 'pmtiles', 'https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js', array( 'maplibre-gl' ), '4.4.1', true );
-		wp_enqueue_script( 'protomaps-themes-base', 'https://unpkg.com/protomaps-themes-base@4.5.0/dist/protomaps-themes-base.js', array( 'maplibre-gl' ), '4.5.0', true );
+		wp_enqueue_style( 'maplibre-gl', rh_theme_asset_url( 'assets/lib/map/maplibre-gl-5.24.0.css' ), array(), rh_asset_version( 'assets/lib/map/maplibre-gl-5.24.0.css' ) );
+		wp_enqueue_script( 'maplibre-gl', rh_theme_asset_url( 'assets/lib/map/maplibre-gl-5.24.0.js' ), array(), rh_asset_version( 'assets/lib/map/maplibre-gl-5.24.0.js' ), true );
+		wp_enqueue_script( 'pmtiles', rh_theme_asset_url( 'assets/lib/map/pmtiles-4.4.1.js' ), array( 'maplibre-gl' ), rh_asset_version( 'assets/lib/map/pmtiles-4.4.1.js' ), true );
+		wp_enqueue_script( 'protomaps-themes-base', rh_theme_asset_url( 'assets/lib/map/protomaps-themes-base-4.5.0.js' ), array( 'maplibre-gl' ), rh_asset_version( 'assets/lib/map/protomaps-themes-base-4.5.0.js' ), true );
 		wp_enqueue_script( 'rh-map', rh_theme_asset_url( 'assets/js/map.js' ), array( 'maplibre-gl', 'pmtiles', 'protomaps-themes-base' ), rh_asset_version( 'assets/js/map.js' ), true );
 		wp_localize_script(
 			'rh-map',
