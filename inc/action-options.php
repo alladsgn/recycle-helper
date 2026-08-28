@@ -1088,10 +1088,6 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			continue;
 		}
 
-		if ( empty( $route['has_map'] ) ) {
-			continue;
-		}
-
 		if ( ! rh_local_action_model_route_matches_condition( $route, $condition ) ) {
 			continue;
 		}
@@ -1213,6 +1209,7 @@ function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '',
 			'title'       => $route['title'] ?? '',
 			'status'      => $route['status'] ?? '',
 			'description' => $route['description'] ?? '',
+			'has_map'     => ! empty( $route['has_map'] ),
 		),
 		'source_metadata' => array(
 			'url' => $route['source_url'] ?? '',
@@ -1233,6 +1230,7 @@ function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '',
 			'condition_codes'     => rh_parse_item_condition_codes( $route['conditions'] ?? array() ),
 			'material_code'       => $route['map_material_code'] ?? '',
 			'point_type'          => $route['map_point_type'] ?? '',
+			'has_map'             => ! empty( $route['has_map'] ),
 		),
 	);
 }

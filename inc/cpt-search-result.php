@@ -171,7 +171,19 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 	$valid_from = rh_sanitize_disposal_route_date( $route['valid_from'] ?? '' );
 	$valid_to = rh_sanitize_disposal_route_date( $route['valid_to'] ?? '' );
 
-	if ( '' === $title && '' === $description && '' === $material_code && '' === $map_point_type && empty( $point_ids ) ) {
+	$has_route_content = '' !== $route_key
+		|| '' !== $title
+		|| '' !== $description
+		|| ! empty( $conditions )
+		|| '' !== $source_url
+		|| '' !== $verified_at
+		|| '' !== $valid_from
+		|| '' !== $valid_to
+		|| '' !== $material_code
+		|| '' !== $map_point_type
+		|| ! empty( $point_ids );
+
+	if ( ! $has_route_content || '' === $route_key || '' === $title ) {
 		return array();
 	}
 
@@ -260,25 +272,117 @@ function rh_sanitize_search_result_disposal_routes_meta( $value ) {
 	return empty( $routes ) ? '' : wp_json_encode( $routes, JSON_UNESCAPED_UNICODE );
 }
 
-function rh_parse_search_result_disposal_routes_admin_submission( $raw_routes ) {
+function rh_disposal_route_admin_row_has_input( $route ) {
+	if ( ! is_array( $route ) ) {
+		return false;
+	}
+
+	foreach ( $route as $value ) {
+		if ( is_array( $value ) ) {
+			if ( rh_disposal_route_admin_row_has_input( $value ) ) {
+				return true;
+			}
+
+			continue;
+		}
+
+		if ( '' !== trim( (string) $value ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+function rh_disposal_route_admin_row_warnings( $raw_route, $row_number ) {
+	$warnings = array();
+	$route_key = sanitize_key( $raw_route['route_key'] ?? '' );
+	$title = sanitize_text_field( $raw_route['title'] ?? '' );
+
+	if ( '' === $route_key ) {
+		$warnings[] = sprintf(
+			/* translators: %d: route row number */
+			__( 'Route #%d was not saved: Route key is required.', 'recycle-helper' ),
+			$row_number
+		);
+	}
+
+	if ( '' === $title ) {
+		$warnings[] = sprintf(
+			/* translators: %d: route row number */
+			__( 'Route #%d was not saved: title is required.', 'recycle-helper' ),
+			$row_number
+		);
+	}
+
+	return $warnings;
+}
+
+function rh_set_disposal_route_admin_warnings( $post_id, $warnings ) {
+	$warnings = array_values( array_unique( array_filter( array_map( 'sanitize_text_field', (array) $warnings ) ) ) );
+
+	if ( empty( $warnings ) ) {
+		return;
+	}
+
+	set_transient( 'rh_disposal_route_admin_warnings_' . get_current_user_id() . '_' . absint( $post_id ), $warnings, MINUTE_IN_SECONDS );
+}
+
+function rh_render_disposal_route_admin_warnings() {
+	$post_id = absint( $_GET['post'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	if ( ! $post_id ) {
+		return;
+	}
+
+	$warnings = get_transient( 'rh_disposal_route_admin_warnings_' . get_current_user_id() . '_' . $post_id );
+
+	if ( empty( $warnings ) || ! is_array( $warnings ) ) {
+		return;
+	}
+
+	delete_transient( 'rh_disposal_route_admin_warnings_' . get_current_user_id() . '_' . $post_id );
+	?>
+	<div class="notice notice-warning is-dismissible">
+		<p><strong><?php esc_html_e( 'Local route was not fully saved.', 'recycle-helper' ); ?></strong></p>
+		<ul>
+			<?php foreach ( $warnings as $warning ) : ?>
+				<li><?php echo esc_html( $warning ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+	<?php
+}
+add_action( 'admin_notices', 'rh_render_disposal_route_admin_warnings' );
+
+function rh_parse_search_result_disposal_routes_admin_submission( $raw_routes, &$warnings = array() ) {
 	$raw_routes = (array) wp_unslash( $raw_routes );
 	$routes = array();
 	$seen_keys = array();
-	$index = 1;
+	$row_number = 1;
+	$warnings = array();
 
 	foreach ( $raw_routes as $raw_route ) {
 		if ( ! is_array( $raw_route ) ) {
+			$row_number++;
 			continue;
+		}
+
+		if ( rh_disposal_route_admin_row_has_input( $raw_route ) ) {
+			$row_warnings = rh_disposal_route_admin_row_warnings( $raw_route, $row_number );
+
+			if ( ! empty( $row_warnings ) ) {
+				$warnings = array_merge( $warnings, $row_warnings );
+				$row_number++;
+				continue;
+			}
 		}
 
 		$route = rh_normalize_search_result_disposal_route( $raw_route, true );
 
 		if ( empty( $route ) ) {
+			$row_number++;
 			continue;
-		}
-
-		if ( '' === $route['route_key'] ) {
-			$route['route_key'] = 'route-' . $index;
 		}
 
 		$base_key = $route['route_key'];
@@ -292,7 +396,7 @@ function rh_parse_search_result_disposal_routes_admin_submission( $raw_routes ) 
 		$seen_keys[ $route['route_key'] ] = true;
 		unset( $route['has_map'] );
 		$routes[] = $route;
-		$index++;
+		$row_number++;
 	}
 
 	return $routes;
@@ -639,6 +743,9 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			<input class="widefat" type="date" name="<?php echo esc_attr( $field_prefix ); ?>[valid_to]" value="<?php echo esc_attr( $route['valid_to'] ); ?>">
 		</p>
 		<p>
+			<span class="description"><?php esc_html_e( 'Карта необязательна. Если точки ещё не связаны, правило и действие всё равно будут показаны, но без списка ближайших мест.', 'recycle-helper' ); ?></span>
+		</p>
+		<p>
 			<label><strong><?php esc_html_e( 'Код материала для карты', 'recycle-helper' ); ?></strong></label><br>
 			<select class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[map_material_code]">
 				<option value=""><?php esc_html_e( 'Не связан с материалом карты', 'recycle-helper' ); ?></option>
@@ -774,7 +881,16 @@ function rh_save_search_result_disposal_routes_meta( $post_id ) {
 		return;
 	}
 
-	$routes = rh_parse_search_result_disposal_routes_admin_submission( $_POST['rh_disposal_routes'] ?? array() );
+	$route_warnings = array();
+	$routes = rh_parse_search_result_disposal_routes_admin_submission( $_POST['rh_disposal_routes'] ?? array(), $route_warnings );
+
+	if ( ! empty( $route_warnings ) ) {
+		rh_set_disposal_route_admin_warnings( $post_id, $route_warnings );
+
+		if ( empty( $routes ) ) {
+			return;
+		}
+	}
 
 	if ( function_exists( 'rh_save_local_rule_set_routes_for_search_result' ) ) {
 		$rule_set_id = rh_save_local_rule_set_routes_for_search_result( $post_id, $routes );

@@ -447,9 +447,19 @@ function rh_save_local_rule_set_meta( $post_id ) {
 	}
 
 	if ( isset( $_POST['rh_local_rule_set_routes_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['rh_local_rule_set_routes_nonce'] ) ), 'rh_save_local_rule_set_routes' ) && current_user_can( 'edit_post', $post_id ) ) {
+		$route_warnings = array();
 		$routes = function_exists( 'rh_parse_search_result_disposal_routes_admin_submission' )
-			? rh_parse_search_result_disposal_routes_admin_submission( $_POST['rh_disposal_routes'] ?? array() )
+			? rh_parse_search_result_disposal_routes_admin_submission( $_POST['rh_disposal_routes'] ?? array(), $route_warnings )
 			: array();
+
+		if ( ! empty( $route_warnings ) && function_exists( 'rh_set_disposal_route_admin_warnings' ) ) {
+			rh_set_disposal_route_admin_warnings( $post_id, $route_warnings );
+
+			if ( empty( $routes ) ) {
+				return;
+			}
+		}
+
 		rh_update_local_rule_set_disposal_routes( $post_id, $routes );
 	}
 }
