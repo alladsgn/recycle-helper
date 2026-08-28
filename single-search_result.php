@@ -70,6 +70,24 @@ if ( ! function_exists( 'rh_search_result_text' ) ) {
 				'en' => 'Show on map',
 				'uk' => 'Показати на карті',
 			),
+			'recycle_special_collection' => array(
+				'ru' => 'Сдать на специальный сбор',
+				'lt' => 'Priduoti specialiam surinkimui',
+				'en' => 'Take to a special collection point',
+				'uk' => 'Здати до спеціального пункту збору',
+			),
+			'recycle_container' => array(
+				'ru' => 'Сдать в контейнер',
+				'lt' => 'Priduoti į konteinerį',
+				'en' => 'Take to a recycling container',
+				'uk' => 'Здати в контейнер',
+			),
+			'recycle_drop_off' => array(
+				'ru' => 'Сдать в пункт приёма',
+				'lt' => 'Priduoti į surinkimo punktą',
+				'en' => 'Take to a drop-off point',
+				'uk' => 'Здати до пункту прийому',
+			),
 			'open_site' => array(
 				'ru' => 'Открыть сайт',
 				'lt' => 'Atidaryti svetainę',
@@ -104,6 +122,32 @@ if ( ! function_exists( 'rh_search_result_action_label' ) ) {
 		$actions = function_exists( 'rh_get_action_codes' ) ? rh_get_action_codes() : array();
 
 		return $actions[ $action ] ?? $action;
+	}
+}
+
+if ( ! function_exists( 'rh_search_result_disposal_route_action_title' ) ) {
+	function rh_search_result_disposal_route_action_title( $route, $lang = '' ) {
+		$route = (array) $route;
+		$action = strtoupper( sanitize_key( (string) ( $route['action'] ?? 'RECYCLE' ) ) );
+		$action = str_replace( '-', '_', $action );
+
+		if ( 'RECYCLE' === $action ) {
+			$point_type = sanitize_key( (string) ( $route['map_point_type'] ?? '' ) );
+
+			if ( 'container' === $point_type ) {
+				return rh_search_result_text( 'recycle_container', $lang );
+			}
+
+			if ( 'site' === $point_type ) {
+				return rh_search_result_text( 'recycle_drop_off', $lang );
+			}
+
+			return rh_search_result_text( 'recycle_special_collection', $lang );
+		}
+
+		$label = rh_search_result_action_label( $action, $lang );
+
+		return '' !== $label ? $label : ( $route['title'] ?? '' );
 	}
 }
 
@@ -513,6 +557,10 @@ while ( have_posts() ) :
 						$route_has_map = ! empty( $route['has_map'] );
 						$route_source_url = ! empty( $route['source_url'] ) ? esc_url( $route['source_url'] ) : '';
 						$route_verified_at = ( 'verified' === ( $route['verification_status'] ?? '' ) && ! empty( $route['verified_at'] ) ) ? $route['verified_at'] : '';
+						$route_title = ! empty( $route['is_legacy'] )
+							? ( $route['title'] ?? '' )
+							: rh_search_result_disposal_route_action_title( $route, $current_lang );
+						$route_description = ! empty( $route['is_legacy'] ) ? ( $route['description'] ?? '' ) : '';
 						?>
 						<article class="rh-disposal-card rh-disposal-card--route<?php echo 'recommended' === $route_status ? ' is-recommended' : ''; ?>">
 							<div class="rh-disposal-card__top">
@@ -528,9 +576,9 @@ while ( have_posts() ) :
 								<?php endif; ?>
 								<span class="rh-disposal-card__label"><?php echo esc_html( $route_label ); ?></span>
 							</div>
-							<h3><?php echo esc_html( $route['title'] ?? '' ); ?></h3>
-							<?php if ( ! empty( $route['description'] ) ) : ?>
-								<p><?php echo nl2br( esc_html( $route['description'] ) ); ?></p>
+							<h3><?php echo esc_html( $route_title ); ?></h3>
+							<?php if ( '' !== $route_description ) : ?>
+								<p><?php echo nl2br( esc_html( $route_description ) ); ?></p>
 							<?php endif; ?>
 							<?php if ( $route_source_url || $route_verified_at ) : ?>
 								<p class="rh-disposal-card__meta">
