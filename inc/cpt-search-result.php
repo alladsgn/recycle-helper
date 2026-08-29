@@ -511,15 +511,47 @@ function rh_register_search_result_disposal_routes_metabox() {
 }
 add_action( 'add_meta_boxes_search_result', 'rh_register_search_result_disposal_routes_metabox' );
 
-function rh_get_search_result_admin_jurisdiction_slugs( $post_id ) {
+function rh_get_search_result_admin_jurisdiction_context( $post_id ) {
 	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
 	$terms = wp_get_post_terms( (int) $post_id, $taxonomy, array( 'fields' => 'slugs' ) );
+	$actual_slugs = is_wp_error( $terms ) ? array() : array_values( array_filter( array_map( 'sanitize_title', $terms ) ) );
+	$fallback = function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius';
+	$fallback = function_exists( 'rh_normalize_jurisdiction_slug' ) ? rh_normalize_jurisdiction_slug( $fallback ) : sanitize_title( $fallback );
 
-	if ( is_wp_error( $terms ) || empty( $terms ) ) {
-		return array( function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius' );
+	if ( ! empty( $actual_slugs ) ) {
+		return array(
+			'actual_slugs' => $actual_slugs,
+			'effective_slugs' => $actual_slugs,
+			'source'       => 'taxonomy',
+			'is_fallback'  => false,
+		);
 	}
 
-	return array_values( array_filter( array_map( 'sanitize_title', $terms ) ) );
+	return array(
+		'actual_slugs'    => array(),
+		'effective_slugs' => $fallback ? array( $fallback ) : array(),
+		'source'          => 'current_market_fallback',
+		'is_fallback'     => true,
+	);
+}
+
+function rh_get_search_result_admin_jurisdiction_slugs( $post_id ) {
+	$context = rh_get_search_result_admin_jurisdiction_context( $post_id );
+
+	return $context['effective_slugs'];
+}
+
+function rh_search_result_matches_effective_jurisdiction( $post_id, $jurisdiction = '' ) {
+	$post_id = absint( $post_id );
+	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
+		? rh_normalize_jurisdiction_slug( $jurisdiction )
+		: sanitize_title( (string) $jurisdiction );
+
+	if ( ! $post_id || '' === $jurisdiction || 'search_result' !== get_post_type( $post_id ) ) {
+		return false;
+	}
+
+	return in_array( $jurisdiction, rh_get_search_result_admin_jurisdiction_slugs( $post_id ), true );
 }
 
 function rh_get_search_result_admin_language_label( $post_id ) {
@@ -535,15 +567,23 @@ function rh_get_search_result_admin_language_label( $post_id ) {
 }
 
 function rh_render_search_result_market_metabox( $post ) {
-	$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post->ID );
+	$jurisdiction_context = rh_get_search_result_admin_jurisdiction_context( $post->ID );
+	$jurisdictions = $jurisdiction_context['effective_slugs'];
 	$language = rh_get_search_result_admin_language_label( $post->ID );
 	?>
 	<p class="description">
 		<?php esc_html_e( 'Показывает, для какого рынка и языка подготовлена эта SEO-страница. Изменяйте значения в стандартных блоках WordPress/Polylang.', 'recycle-helper' ); ?>
 	</p>
 	<p>
-		<strong><?php esc_html_e( 'Jurisdiction', 'recycle-helper' ); ?></strong><br>
+		<strong><?php esc_html_e( 'Effective jurisdiction', 'recycle-helper' ); ?></strong><br>
 		<code><?php echo esc_html( implode( ', ', $jurisdictions ) ); ?></code>
+		<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
+			<br><span class="description"><?php esc_html_e( 'Jurisdictions taxonomy is empty; using the current market fallback for legacy compatibility.', 'recycle-helper' ); ?></span>
+		<?php endif; ?>
+	</p>
+	<p>
+		<strong><?php esc_html_e( 'Saved Jurisdictions taxonomy', 'recycle-helper' ); ?></strong><br>
+		<code><?php echo esc_html( ! empty( $jurisdiction_context['actual_slugs'] ) ? implode( ', ', $jurisdiction_context['actual_slugs'] ) : '—' ); ?></code>
 	</p>
 	<p>
 		<strong><?php esc_html_e( 'Language', 'recycle-helper' ); ?></strong><br>
@@ -665,8 +705,8 @@ function rh_render_search_result_resolver_preview_metabox( $post ) {
 		return;
 	}
 
-	$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post->ID );
-	$jurisdiction = $jurisdictions[0] ?? ( function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius' );
+	$jurisdiction_context = rh_get_search_result_admin_jurisdiction_context( $post->ID );
+	$jurisdiction = $jurisdiction_context['effective_slugs'][0] ?? ( function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius' );
 	$conditions = rh_search_result_preview_conditions( $post->ID, $jurisdiction );
 	?>
 	<style>
@@ -701,6 +741,9 @@ function rh_render_search_result_resolver_preview_metabox( $post ) {
 						<code><?php echo esc_html( $item['item_code'] ); ?></code>
 					<?php endif; ?>
 					<br><span><?php echo esc_html( sprintf( 'Jurisdiction: %s', $jurisdiction ) ); ?></span>
+					<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
+						<br><span class="description"><?php esc_html_e( 'Using current market fallback; no Jurisdictions taxonomy term is saved on this search_result.', 'recycle-helper' ); ?></span>
+					<?php endif; ?>
 				</p>
 				<?php if ( $actions ) : ?>
 					<ul>
@@ -843,8 +886,8 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 function rh_render_search_result_disposal_routes_metabox( $post ) {
 	wp_nonce_field( 'rh_save_search_result_disposal_routes', 'rh_search_result_disposal_routes_nonce' );
 
-	$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post->ID );
-	$jurisdiction = $jurisdictions[0] ?? '';
+	$jurisdiction_context = rh_get_search_result_admin_jurisdiction_context( $post->ID );
+	$jurisdiction = $jurisdiction_context['effective_slugs'][0] ?? '';
 	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
 		? rh_get_local_rule_set_route_lookup(
 			array(
@@ -867,6 +910,9 @@ function rh_render_search_result_disposal_routes_metabox( $post ) {
 		<strong><?php esc_html_e( 'Shared local rule set', 'recycle-helper' ); ?></strong><br>
 		<?php if ( $item_id && $jurisdiction ) : ?>
 			<code><?php echo esc_html( trim( ( $item_code ?: 'item#' . $item_id ) . ' + ' . $jurisdiction ) ); ?></code>
+			<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
+				<br><span class="description"><?php esc_html_e( 'Jurisdiction is currently inferred from the current market fallback because this search_result has no saved Jurisdictions taxonomy term.', 'recycle-helper' ); ?></span>
+			<?php endif; ?>
 			<?php if ( $rule_set_id ) : ?>
 				<br><span><?php echo esc_html( sprintf( 'Rule set #%d · source: %s', $rule_set_id, $route_source ) ); ?></span>
 			<?php else : ?>

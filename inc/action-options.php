@@ -1034,6 +1034,11 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		$item_id = rh_get_search_result_item_id( $post_id );
 	}
 
+	if ( '' === trim( (string) $args['jurisdiction'] ) && $post_id && function_exists( 'rh_get_search_result_admin_jurisdiction_slugs' ) ) {
+		$jurisdictions = rh_get_search_result_admin_jurisdiction_slugs( $post_id );
+		$jurisdiction = $jurisdictions[0] ?? $jurisdiction;
+	}
+
 	if ( $item_id && ! $post_id && function_exists( 'rh_get_search_result_for_item' ) ) {
 		$post_id = rh_get_search_result_for_item( $item_id, $jurisdiction );
 	}
@@ -1042,7 +1047,11 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		return array();
 	}
 
-	if ( $jurisdiction && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
+	if ( $jurisdiction && function_exists( 'rh_search_result_matches_effective_jurisdiction' ) && ! rh_search_result_matches_effective_jurisdiction( $post_id, $jurisdiction ) ) {
+		return array();
+	}
+
+	if ( $jurisdiction && ! function_exists( 'rh_search_result_matches_effective_jurisdiction' ) && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
 		return array();
 	}
 

@@ -306,7 +306,11 @@ function rh_get_search_result_for_item( $item_id, $jurisdiction = '' ) {
 	$matched = array();
 
 	foreach ( $posts as $post_id ) {
-		if ( $jurisdiction && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
+		if ( $jurisdiction && function_exists( 'rh_search_result_matches_effective_jurisdiction' ) && ! rh_search_result_matches_effective_jurisdiction( $post_id, $jurisdiction ) ) {
+			continue;
+		}
+
+		if ( $jurisdiction && ! function_exists( 'rh_search_result_matches_effective_jurisdiction' ) && function_exists( 'rh_post_matches_jurisdiction' ) && ! rh_post_matches_jurisdiction( $post_id, $jurisdiction ) ) {
 			continue;
 		}
 
