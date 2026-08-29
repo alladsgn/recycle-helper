@@ -3615,6 +3615,53 @@ function rh_point_material_lines_include( $materials, $needle ) {
 	return false;
 }
 
+function rh_atvr_vaatc_construction_metal_waste_codes() {
+	return array(
+		'17 04 01',
+		'17 04 02',
+		'17 04 03',
+		'17 04 04',
+		'17 04 05',
+		'17 04 06',
+		'17 04 07',
+	);
+}
+
+function rh_atvr_vaatc_construction_matched_metal_codes( $codes ) {
+	$codes       = rh_atvr_vaatc_snapshot_string_list( $codes );
+	$metal_codes = rh_atvr_vaatc_construction_metal_waste_codes();
+
+	return array_values( array_intersect( $codes, $metal_codes ) );
+}
+
+function rh_atvr_vaatc_public_dgas_is_vilnius_city_facility( $item, $public_facility = array() ) {
+	$addresses = array(
+		$item['public_address'] ?? '',
+		$item['address'] ?? '',
+		$item['atvr_address'] ?? '',
+		$public_facility['public_address'] ?? '',
+		$public_facility['atvr_address'] ?? '',
+	);
+
+	foreach ( $addresses as $address ) {
+		$address = trim( (string) $address );
+
+		if ( '' === $address ) {
+			continue;
+		}
+
+		if ( false !== stripos( $address, 'Vilnius' ) && false !== stripos( $address, 'Vilniaus miesto sav' ) ) {
+			return true;
+		}
+
+		if ( preg_match( '/,\s*Vilnius\s*$/u', $address ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 function rh_atvr_vaatc_batteries_snapshot_file_path() {
 	$uploads = wp_upload_dir();
 
@@ -3988,6 +4035,7 @@ function rh_prepare_atvr_vaatc_public_dgas_service_item( $item, $index, $categor
 	$public_address = trim( (string) $public_facility['public_address'] );
 	$snapshot_public_address = trim( (string) ( $item['public_address'] ?? '' ) );
 	$warnings = array();
+	$materials = $category;
 
 	if ( '' !== $snapshot_public_address && $snapshot_public_address !== $public_address ) {
 		$warnings[] = sprintf( 'Facility %s snapshot public address differs from canonical whitelist address.', $facility_id );
@@ -4140,6 +4188,7 @@ function rh_prepare_atvr_vaatc_public_dgas_service_item( $item, $index, $categor
 		$excluded_codes = array( '17 02 04', '17 05 06', '17 06 01', '17 06 03', '17 06 05', '17 08 01' );
 		$codes          = rh_atvr_vaatc_snapshot_string_list( $item['construction_codes'] ?? array() );
 		$excluded_found = rh_atvr_vaatc_snapshot_string_list( $item['excluded_construction_codes_found'] ?? array() );
+		$metal_codes    = rh_atvr_vaatc_construction_matched_metal_codes( $codes );
 
 		if ( empty( $codes ) || array_diff( $codes, $approved_codes ) ) {
 			return new WP_Error( 'rh_atvr_public_dgas_construction_codes', sprintf( 'Facility %s has unexpected construction waste codes.', $facility_id ) );
@@ -4181,6 +4230,25 @@ function rh_prepare_atvr_vaatc_public_dgas_service_item( $item, $index, $categor
 			'point_atvr_construction_source_dataset' => 'ATVR dataset 3840',
 			'point_atvr_construction_license' => 'CC BY 4.0',
 		);
+
+		if ( ! empty( $metal_codes ) && rh_atvr_vaatc_public_dgas_is_vilnius_city_facility( $item, $public_facility ) ) {
+			$materials = rh_merge_point_material_lines( $materials, 'METAL' );
+			$service_ref['derived_capabilities'] = array(
+				'METAL' => array(
+					'waste_codes' => $metal_codes,
+					'source_service' => 'CONSTRUCTION',
+					'source_dataset' => 'ATVR dataset 3840',
+					'source_file' => trim( (string) ( $item['source_file'] ?? 'atvr-patvirtinta-atlieka.csv' ) ),
+					'derivation' => 'Confirmed 17 04 metal waste codes on a whitelisted public Vilnius DGAS facility.',
+				),
+			);
+			$private_meta['point_atvr_metal_facility_id'] = $facility_id;
+			$private_meta['point_atvr_metal_codes'] = implode( "\n", $metal_codes );
+			$private_meta['point_atvr_metal_source_service'] = 'CONSTRUCTION';
+			$private_meta['point_atvr_metal_source_dataset'] = 'ATVR dataset 3840';
+			$private_meta['point_atvr_metal_source_file'] = trim( (string) ( $item['source_file'] ?? 'atvr-patvirtinta-atlieka.csv' ) );
+			$private_meta['point_atvr_metal_license'] = 'CC BY 4.0';
+		}
 	} elseif ( 'COOKING_OIL' === $category ) {
 		$code = rh_normalize_waste_code( $item['waste_code'] ?? '' );
 
@@ -4292,7 +4360,7 @@ function rh_prepare_atvr_vaatc_public_dgas_service_item( $item, $index, $categor
 		'lat' => (string) (float) $lat,
 		'lng' => (string) (float) $lng,
 		'type' => 'site',
-		'materials' => $category,
+		'materials' => $materials,
 		'provider' => 'Aplinkos apsaugos agentūra / ATVR',
 		'source' => 'atvr',
 		'source_url' => 'https://data.gov.lt/datasets/3840/',
@@ -4853,7 +4921,15 @@ function rh_import_atvr_vaatc_public_dgas_service_points( $category, $dry_run = 
 		$will_create      = ! $post_id;
 		$before_materials = $post_id ? (string) get_post_meta( $post_id, 'point_materials', true ) : '';
 		$after_materials  = rh_merge_point_material_lines( $before_materials, $point['materials'] );
-		$already_had      = rh_point_material_lines_include( $before_materials, $category );
+		$missing_materials = array_values(
+			array_filter(
+				rh_parse_point_lines( $point['materials'] ),
+				static function ( $material ) use ( $before_materials ) {
+					return ! rh_point_material_lines_include( $before_materials, $material );
+				}
+			)
+		);
+		$already_had      = empty( $missing_materials );
 		$action           = $will_create ? 'CREATE' : ( $already_had ? 'NO CHANGE' : 'ENRICH' );
 		$source_ref_result = 'dry_run';
 
@@ -4902,6 +4978,7 @@ function rh_import_atvr_vaatc_public_dgas_service_points( $category, $dry_run = 
 			'atvr_address' => $point['atvr_address'],
 			'before_materials' => $before_materials,
 			'after_materials' => $after_materials,
+			'missing_materials' => $missing_materials,
 			'action' => $action,
 			'new_assignment' => ! $already_had,
 			'source_ref' => rh_point_source_ref_key_from_ref( $point['source_ref'] ),
