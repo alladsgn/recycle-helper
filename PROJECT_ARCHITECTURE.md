@@ -196,7 +196,11 @@ Existing import/source logic includes:
 - ATVR / VAATC snapshot-based imports and service application for selected
   public facilities and waste streams.
 - EPA lamp collection pilot logic for used lamp collection points, using source
-  references and existing coordinates where available.
+  references and existing coordinates where available. EPA is treated as an
+  official source for editorial verification only: no open-data licence has
+  been confirmed, `data_license` is `unknown`, and public reproduction/import is
+  disabled until written reuse permission or an explicit open-data licence is
+  confirmed.
 
 The project keeps source metadata on points. The common source-reference layer
 uses `point_source_refs` and `point_source_ref_keys`, with helpers for source

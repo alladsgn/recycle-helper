@@ -133,6 +133,7 @@ function rh_register_point_meta() {
 		'point_epa_coordinate_source_point_id' => 'absint',
 		'point_source_dataset' => 'sanitize_text_field',
 		'point_source_license' => 'sanitize_text_field',
+		'point_reuse_permission' => 'sanitize_text_field',
 		'point_operational_whitelist' => 'sanitize_text_field',
 	);
 

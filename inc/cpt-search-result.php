@@ -249,6 +249,36 @@ function rh_search_result_has_disposal_routes( $post_id = 0 ) {
 	return ! empty( rh_get_search_result_disposal_routes( $post_id ) );
 }
 
+function rh_disposal_map_selector_has_public_points( $material_code = '', $point_type = '', $point_ids = array(), $lang = '', $jurisdiction = '' ) {
+	$point_ids = rh_parse_disposal_route_point_ids( $point_ids );
+
+	if ( ! empty( $point_ids ) && function_exists( 'rh_get_map_points_by_ids' ) ) {
+		return ! empty( rh_get_map_points_by_ids( $point_ids, $lang, $jurisdiction ) );
+	}
+
+	$material_code = function_exists( 'rh_normalize_map_material_code' ) ? rh_normalize_map_material_code( $material_code, $lang ) : '';
+	$point_type    = rh_normalize_search_result_map_point_type( $point_type );
+
+	if ( '' === $material_code || ! function_exists( 'rh_get_map_points_by_material_code' ) ) {
+		return false;
+	}
+
+	$points = rh_get_map_points_by_material_code( $material_code, $lang, 0, $jurisdiction );
+
+	if ( '' !== $point_type ) {
+		$points = array_values(
+			array_filter(
+				$points,
+				static function ( $point ) use ( $point_type ) {
+					return $point_type === ( $point['category'] ?? '' );
+				}
+			)
+		);
+	}
+
+	return ! empty( $points );
+}
+
 function rh_search_result_has_disposal_map( $post_id = 0 ) {
 	$post_id = $post_id ? absint( $post_id ) : get_queried_object_id();
 
@@ -267,7 +297,13 @@ function rh_search_result_has_disposal_map( $post_id = 0 ) {
 	$routes = $route_lookup['routes'] ?? rh_get_search_result_disposal_routes( $post_id );
 
 	foreach ( $routes as $route ) {
-		if ( ! empty( $route['map_material_code'] ) || ! empty( $route['explicit_point_ids'] ) ) {
+		if ( rh_disposal_map_selector_has_public_points(
+			$route['map_material_code'] ?? '',
+			$route['map_point_type'] ?? '',
+			$route['explicit_point_ids'] ?? array(),
+			'',
+			$route_lookup['jurisdiction'] ?? ''
+		) ) {
 			return true;
 		}
 	}

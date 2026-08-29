@@ -310,6 +310,17 @@ function rh_get_public_map_point_records( $category, $region_key ) {
 	return $records;
 }
 
+function rh_public_map_point_source_is_allowed( $source ) {
+	$source = sanitize_key( (string) $source );
+
+	if ( 'epa' === $source ) {
+		return function_exists( 'rh_epa_lamp_collection_public_import_allowed' )
+			&& rh_epa_lamp_collection_public_import_allowed();
+	}
+
+	return true;
+}
+
 function rh_prepare_map_point( $post_id, $lang = '' ) {
 	$lang = rh_normalize_map_language( $lang );
 	$meta = array();
@@ -338,6 +349,11 @@ function rh_prepare_map_point_from_meta( $post_id, $post_title, $meta, $lang = '
 	}
 
 	$source          = sanitize_key( rh_get_point_meta_array_field( $meta, 'point_source' ) );
+
+	if ( ! rh_public_map_point_source_is_allowed( $source ) ) {
+		return array();
+	}
+
 	$provider        = rh_get_point_meta_array_field( $meta, 'point_provider' );
 	$source_label    = rh_public_point_source_label( $source, $provider, $lang );
 	$public_address  = rh_simplify_public_point_address( rh_get_point_meta_array_field( $meta, 'point_address' ) );

@@ -367,7 +367,15 @@ while ( have_posts() ) :
 		$disposal_map_point_ids = array_values( array_unique( array_filter( array_map( 'absint', $disposal_map_point_ids ) ) ) );
 	}
 
-	$has_disposal_map = '' !== $disposal_map_material_code || ! empty( $disposal_map_point_ids );
+	$has_disposal_map = function_exists( 'rh_disposal_map_selector_has_public_points' )
+		? rh_disposal_map_selector_has_public_points(
+			$disposal_map_material_code,
+			$disposal_map_point_type,
+			$disposal_map_point_ids,
+			$current_lang,
+			function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : ''
+		)
+		: ( '' !== $disposal_map_material_code || ! empty( $disposal_map_point_ids ) );
 	$show_action_map = ! empty( $action_map_point_ids ) && ! $has_disposal_map;
 	$matched_action_options = function_exists( 'rh_get_action_options_for_item' ) ? rh_get_action_options_for_item(
 		array(

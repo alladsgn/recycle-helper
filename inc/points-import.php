@@ -7584,6 +7584,28 @@ function rh_epa_lamp_collection_dataset_key() {
 	return 'surinkimo-vietu-sarasas-lamps';
 }
 
+function rh_epa_lamp_collection_data_policy() {
+	return array(
+		'source'                => 'EPA official website',
+		'source_url'            => rh_epa_lamp_collection_source_url(),
+		'data_license'          => 'unknown',
+		'reuse_permission'      => 'not confirmed',
+		'public_import_allowed' => rh_epa_lamp_collection_public_import_allowed(),
+	);
+}
+
+function rh_epa_lamp_collection_public_import_allowed() {
+	if ( defined( 'RH_EPA_LAMP_PUBLIC_IMPORT_ALLOWED' ) ) {
+		return (bool) RH_EPA_LAMP_PUBLIC_IMPORT_ALLOWED;
+	}
+
+	return (bool) apply_filters( 'rh_epa_lamp_collection_public_import_allowed', false );
+}
+
+function rh_epa_lamp_collection_point_post_status() {
+	return rh_epa_lamp_collection_public_import_allowed() ? 'publish' : 'draft';
+}
+
 function rh_normalize_epa_lamp_address_key( $address ) {
 	$address = trim( preg_replace( '/\s+/u', ' ', (string) $address ) );
 	$address = preg_replace( '/\s+Vilnius(?:,?\s*Vilniaus\s*m\.\s*sav\.?)?$/iu', '', $address );
@@ -7779,15 +7801,20 @@ function rh_epa_lamp_point_title( $group ) {
 }
 
 function rh_prepare_epa_lamp_source_ref( $group ) {
+	$policy = rh_epa_lamp_collection_data_policy();
+
 	return array(
-		'source'     => 'epa',
-		'dataset'    => rh_epa_lamp_collection_dataset_key(),
-		'object_id'  => $group['address_key'] ?? '',
-		'address'    => $group['address'] ?? '',
-		'settlement' => $group['settlement'] ?? '',
-		'equipment'  => array_values( (array) ( $group['equipment'] ?? array() ) ),
-		'providers'  => array_values( (array) ( $group['titles'] ?? array() ) ),
-		'source_url' => rh_epa_lamp_collection_source_url(),
+		'source'           => 'epa',
+		'source_name'      => $policy['source'],
+		'dataset'          => rh_epa_lamp_collection_dataset_key(),
+		'object_id'        => $group['address_key'] ?? '',
+		'address'          => $group['address'] ?? '',
+		'settlement'       => $group['settlement'] ?? '',
+		'equipment'        => array_values( (array) ( $group['equipment'] ?? array() ) ),
+		'providers'        => array_values( (array) ( $group['titles'] ?? array() ) ),
+		'source_url'       => $policy['source_url'],
+		'data_license'     => $policy['data_license'],
+		'reuse_permission' => $policy['reuse_permission'],
 	);
 }
 
@@ -7861,6 +7888,7 @@ function rh_import_epa_vilnius_lamp_points( $dry_run = false ) {
 			'errors'             => array(),
 			'skipped_addresses'  => array(),
 			'dry_run'            => (bool) $dry_run,
+			'public_import_allowed' => rh_epa_lamp_collection_public_import_allowed(),
 		)
 	);
 
@@ -7896,7 +7924,7 @@ function rh_import_epa_vilnius_lamp_points( $dry_run = false ) {
 
 		$postarr = array(
 			'post_type'   => 'rh_point',
-			'post_status' => 'publish',
+			'post_status' => rh_epa_lamp_collection_point_post_status(),
 			'post_title'  => rh_epa_lamp_point_title( $group ),
 		);
 
@@ -7917,6 +7945,7 @@ function rh_import_epa_vilnius_lamp_points( $dry_run = false ) {
 		$equipment = implode( "\n", array_values( (array) ( $group['equipment'] ?? array() ) ) );
 		$now_mysql = current_time( 'mysql' );
 		$today = current_time( 'Y-m-d' );
+		$policy = rh_epa_lamp_collection_data_policy();
 		$meta = array(
 			'point_address'       => $group['address'],
 			'point_lat'           => $lat,
@@ -7928,10 +7957,10 @@ function rh_import_epa_vilnius_lamp_points( $dry_run = false ) {
 			'point_source_url'    => rh_epa_lamp_collection_source_url(),
 			'point_verified_at'   => $today,
 			'point_import_id'     => $ref_key,
-			'point_import_reason' => 'EPA public collection list: equipment=lamps, city=Vilnius.',
+			'point_import_reason' => 'EPA official website: equipment=lamps, city=Vilnius. Public reproduction is disabled until reuse permission is confirmed.',
 			'point_imported_at'   => $now_mysql,
 			'point_region_key'    => 'vilnius',
-			'point_review_status' => 'verified',
+			'point_review_status' => rh_epa_lamp_collection_public_import_allowed() ? 'verified' : 'needs_review',
 			'point_reviewed_at'   => $now_mysql,
 			'point_verification_method' => 'source',
 			'point_epa_address_key' => $group['address_key'],
@@ -7939,6 +7968,9 @@ function rh_import_epa_vilnius_lamp_points( $dry_run = false ) {
 			'point_epa_provider_names' => $provider_names,
 			'point_epa_settlement' => $group['settlement'],
 			'point_epa_coordinate_source_point_id' => $coordinate_source_id,
+			'point_source_dataset' => $policy['source'],
+			'point_source_license' => $policy['data_license'],
+			'point_reuse_permission' => $policy['reuse_permission'],
 		);
 
 		foreach ( $meta as $key => $value ) {
