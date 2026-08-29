@@ -241,6 +241,10 @@ function rh_point_material_tokens( $materials ) {
 		$tokens[] = 'COOKING_OIL';
 	}
 
+	if ( false !== stripos( $materials, 'METAL' ) ) {
+		$tokens[] = 'METAL';
+	}
+
 	if ( false !== stripos( $materials, 'BULKY' ) ) {
 		$tokens[] = 'BULKY';
 	}
@@ -310,7 +314,7 @@ function rh_point_material_meta_query_for_filter( $filter ) {
 					'compare' => 'LIKE',
 				),
 			),
-				rh_point_material_meta_not_contains_any( array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'BULKY', 'REUSE', 'GREEN', 'ELECTRONICS', 'BATTERIES' ) )
+				rh_point_material_meta_not_contains_any( array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'METAL', 'BULKY', 'REUSE', 'GREEN', 'ELECTRONICS', 'BATTERIES' ) )
 		);
 	}
 
@@ -322,6 +326,7 @@ function rh_point_material_meta_query_for_filter( $filter ) {
 		'stikl'   => array( 'STIKL' ),
 		'sorting' => array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL' ),
 		'textile' => array( 'TEXTILE' ),
+		'metal'   => array( 'METAL' ),
 		'bulky'   => array( 'BULKY' ),
 		'reuse'   => array( 'REUSE' ),
 		'green'   => array( 'GREEN' ),

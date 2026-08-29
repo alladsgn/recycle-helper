@@ -439,6 +439,7 @@ function rh_public_point_material_codes( $value ) {
 		'TEXTILE - textile waste'               => 'TEXTILE',
 		'COOKING_OIL - cooking oil'             => 'COOKING_OIL',
 		'CONSTRUCTION - construction waste'     => 'CONSTRUCTION',
+		'METAL - metal waste and items'         => 'METAL',
 		'BULKY - bulky waste'                  => 'BULKY',
 		'REUSE - reusable items'                => 'REUSE',
 		'GREEN - garden and green waste'        => 'GREEN',
@@ -456,6 +457,7 @@ function rh_public_point_material_codes( $value ) {
 		'TEXTILE'                               => 'TEXTILE',
 		'COOKING_OIL'                           => 'COOKING_OIL',
 		'CONSTRUCTION'                          => 'CONSTRUCTION',
+		'METAL'                                 => 'METAL',
 		'BULKY'                                 => 'BULKY',
 		'REUSE'                                 => 'REUSE',
 		'GREEN'                                 => 'GREEN',
@@ -464,7 +466,7 @@ function rh_public_point_material_codes( $value ) {
 		'HAZARDOUS'                             => 'HAZARDOUS',
 		'TIRES'                                 => 'TIRES',
 	);
-	$allowed_order  = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' );
+	$allowed_order  = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'METAL', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' );
 	$found          = array();
 
 	foreach ( rh_parse_point_lines( $value ) as $material ) {
@@ -542,6 +544,8 @@ function rh_public_point_material_label( $material, $lang = '' ) {
 		'COOKING_OIL'                           => 'COOKING_OIL',
 		'CONSTRUCTION - construction waste'     => 'CONSTRUCTION',
 		'CONSTRUCTION'                          => 'CONSTRUCTION',
+		'METAL - metal waste and items'         => 'METAL',
+		'METAL'                                 => 'METAL',
 		'BULKY - bulky waste'                  => 'BULKY',
 		'BULKY'                                 => 'BULKY',
 		'REUSE - reusable items'                => 'REUSE',
@@ -609,6 +613,12 @@ function rh_public_point_material_label( $material, $lang = '' ) {
 			'lt' => 'Statybinės atliekos',
 			'en' => 'Construction waste',
 			'uk' => 'Будівельні відходи',
+		),
+		'METAL' => array(
+			'ru' => 'Металлические отходы и изделия',
+			'lt' => 'Metalo atliekos ir gaminiai',
+			'en' => 'Metal waste and items',
+			'uk' => 'Металеві відходи та вироби',
 		),
 		'BULKY' => array(
 			'ru' => 'Крупногабаритные отходы',

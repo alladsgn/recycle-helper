@@ -151,7 +151,7 @@ Current point types:
 Map material/capability codes are normalized from `point_materials`. Current
 codes include common container streams and special streams such as `PAPER`,
 `PACKAGING`, `STIKL`, `TEXTILE`, `COOKING_OIL`, `BULKY`, `REUSE`, `GREEN`,
-`ELECTRONICS`, `BATTERIES`, `HAZARDOUS`, `TIRES`, and others used by
+`ELECTRONICS`, `BATTERIES`, `HAZARDOUS`, `TIRES`, `METAL`, and others used by
 the current map config.
 
 The public points endpoint is:

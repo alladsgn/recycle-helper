@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 		var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	var materialOrder = ['MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN'].filter(function (code) {
+	var materialOrder = ['MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'METAL', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN'].filter(function (code) {
 			return Object.prototype.hasOwnProperty.call(materialsConfig, code);
 		});
 		var markerImageIds = Object.keys(markerImages).reduce(function (ids, key) {

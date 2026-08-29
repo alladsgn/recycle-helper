@@ -247,6 +247,7 @@ function rh_get_map_material_config( $lang = '' ) {
 			'TEXTILE' => array( 'label' => 'Текстиль', 'full_label' => 'Текстиль' ),
 			'COOKING_OIL' => array( 'label' => 'Пищевое масло', 'full_label' => 'Пищевое масло' ),
 			'CONSTRUCTION' => array( 'label' => 'Строительные отходы', 'full_label' => 'Строительные отходы' ),
+			'METAL' => array( 'label' => 'Металл', 'full_label' => 'Металлические отходы и изделия' ),
 			'BULKY' => array( 'label' => 'Крупногабаритные отходы', 'full_label' => 'Крупногабаритные отходы' ),
 			'REUSE' => array( 'label' => 'Отдать вещи', 'full_label' => 'Повторное использование' ),
 			'GREEN' => array( 'label' => 'Зелёные отходы', 'full_label' => 'Садовые и зелёные отходы' ),
@@ -264,6 +265,7 @@ function rh_get_map_material_config( $lang = '' ) {
 			'TEXTILE' => array( 'label' => 'Tekstilė', 'full_label' => 'Tekstilė' ),
 			'COOKING_OIL' => array( 'label' => 'Maistinis aliejus', 'full_label' => 'Maistinis aliejus' ),
 			'CONSTRUCTION' => array( 'label' => 'Statybinės atliekos', 'full_label' => 'Statybinės atliekos' ),
+			'METAL' => array( 'label' => 'Metalas', 'full_label' => 'Metalo atliekos ir gaminiai' ),
 			'BULKY' => array( 'label' => 'Didelių gabaritų atliekos', 'full_label' => 'Didelių gabaritų atliekos' ),
 			'REUSE' => array( 'label' => 'Atiduoti daiktus', 'full_label' => 'Pakartotinis daiktų naudojimas' ),
 			'GREEN' => array( 'label' => 'Žaliosios atliekos', 'full_label' => 'Žaliosios ir sodo atliekos' ),
@@ -281,6 +283,7 @@ function rh_get_map_material_config( $lang = '' ) {
 			'TEXTILE' => array( 'label' => 'Textiles', 'full_label' => 'Textiles' ),
 			'COOKING_OIL' => array( 'label' => 'Cooking oil', 'full_label' => 'Cooking oil' ),
 			'CONSTRUCTION' => array( 'label' => 'Construction waste', 'full_label' => 'Construction waste' ),
+			'METAL' => array( 'label' => 'Metal', 'full_label' => 'Metal waste and items' ),
 			'BULKY' => array( 'label' => 'Bulky waste', 'full_label' => 'Bulky waste' ),
 			'REUSE' => array( 'label' => 'Give items away', 'full_label' => 'Reuse' ),
 			'GREEN' => array( 'label' => 'Green waste', 'full_label' => 'Garden and green waste' ),
@@ -298,6 +301,7 @@ function rh_get_map_material_config( $lang = '' ) {
 			'TEXTILE' => array( 'label' => 'Текстиль', 'full_label' => 'Текстиль' ),
 			'COOKING_OIL' => array( 'label' => 'Харчова олія', 'full_label' => 'Харчова олія' ),
 			'CONSTRUCTION' => array( 'label' => 'Будівельні відходи', 'full_label' => 'Будівельні відходи' ),
+			'METAL' => array( 'label' => 'Метал', 'full_label' => 'Металеві відходи та вироби' ),
 			'BULKY' => array( 'label' => 'Великогабаритні відходи', 'full_label' => 'Великогабаритні відходи' ),
 			'REUSE' => array( 'label' => 'Віддати речі', 'full_label' => 'Повторне використання' ),
 			'GREEN' => array( 'label' => 'Зелені відходи', 'full_label' => 'Садові та зелені відходи' ),
@@ -352,6 +356,12 @@ function rh_get_map_material_config( $lang = '' ) {
 			'icon_url'   => rh_get_versioned_theme_asset_url( 'assets/img/map-icons/construction.svg' ),
 			'show_filter' => true,
 		),
+		'METAL' => array(
+			'color'      => '#64748b',
+			'background' => '#e2e8f0',
+			'icon_url'   => rh_get_versioned_theme_asset_url( 'assets/img/map-icons/iron-can.svg' ),
+			'show_filter' => true,
+		),
 		'BULKY' => array(
 			'color'      => '#c2410c',
 			'background' => '#fed7aa',
@@ -397,7 +407,7 @@ function rh_get_map_material_config( $lang = '' ) {
 	);
 	$config  = array();
 
-	foreach ( array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' ) as $code ) {
+	foreach ( array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'METAL', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' ) as $code ) {
 		$config[ $code ] = array_merge(
 			array(
 				'code'       => $code,
@@ -452,6 +462,7 @@ function rh_get_map_marker_image_config() {
 		'TEXTILE'                          => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-textile.svg' ),
 		'COOKING_OIL'                      => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-cooking-oil.svg' ),
 		'CONSTRUCTION'                     => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-construction.svg' ),
+		'METAL'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-fallback.svg' ),
 		'BULKY'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-bulky.svg' ),
 		'REUSE'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-reuse.svg' ),
 		'GREEN'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-green.svg' ),
