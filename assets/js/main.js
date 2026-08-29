@@ -22,6 +22,88 @@ document.addEventListener('DOMContentLoaded', function () {
 	var searchSpotlightOverlay = null;
 	var searchSpotlightFocusTimer = null;
 
+	function initActionTabs() {
+		document.querySelectorAll('[data-action-tabs]').forEach(function (tabs) {
+			var tabButtons = Array.prototype.slice.call(tabs.querySelectorAll('[data-action-tab]'));
+			var panels = Array.prototype.slice.call(tabs.querySelectorAll('.rh-action-tab-panel'));
+
+			if (tabButtons.length < 2 || panels.length < 2) {
+				return;
+			}
+
+			function activateTab(nextButton, shouldFocus) {
+				var panelId = nextButton.getAttribute('aria-controls');
+
+				tabButtons.forEach(function (button) {
+					var isActive = button === nextButton;
+					button.classList.toggle('is-active', isActive);
+					button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+					button.setAttribute('tabindex', isActive ? '0' : '-1');
+				});
+
+				panels.forEach(function (panel) {
+					var isActive = panel.id === panelId;
+					panel.classList.toggle('is-active', isActive);
+					panel.hidden = !isActive;
+				});
+
+				if (shouldFocus) {
+					nextButton.focus();
+				}
+			}
+
+			tabs.classList.add('is-enhanced');
+			tabButtons.forEach(function (button, index) {
+				button.setAttribute('tabindex', index === 0 ? '0' : '-1');
+				button.addEventListener('click', function () {
+					activateTab(button, false);
+				});
+				button.addEventListener('keydown', function (event) {
+					var nextIndex = index;
+
+					if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+						nextIndex = (index + 1) % tabButtons.length;
+					} else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+						nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+					} else if (event.key === 'Home') {
+						nextIndex = 0;
+					} else if (event.key === 'End') {
+						nextIndex = tabButtons.length - 1;
+					} else {
+						return;
+					}
+
+					event.preventDefault();
+					activateTab(tabButtons[nextIndex], true);
+				});
+			});
+			activateTab(tabButtons[0], false);
+		});
+	}
+
+	function initMapAnchorScroll() {
+		document.querySelectorAll('[data-scroll-to-map]').forEach(function (link) {
+			link.addEventListener('click', function (event) {
+				var targetId = link.getAttribute('href');
+				var target = targetId ? document.querySelector(targetId) : null;
+
+				if (!target) {
+					return;
+				}
+
+				event.preventDefault();
+				target.scrollIntoView({
+					behavior: reduceMotion.matches ? 'auto' : 'smooth',
+					block: 'start',
+				});
+
+				if (target.hasAttribute('tabindex')) {
+					target.focus({ preventScroll: true });
+				}
+			});
+		});
+	}
+
 	function getHeroWordWidth(word) {
 		var styles = window.getComputedStyle(heroWord);
 		heroWordMeasure.textContent = word;
@@ -83,6 +165,9 @@ document.addEventListener('DOMContentLoaded', function () {
 	} else {
 		initHeroWordRotator();
 	}
+
+	initActionTabs();
+	initMapAnchorScroll();
 
 	function updateCategoryRail() {
 		if (!categoryRail || !categoryTrack || !categoryPrev || !categoryNext) {

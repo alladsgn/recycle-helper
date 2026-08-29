@@ -64,6 +64,12 @@ if ( ! function_exists( 'rh_search_result_text' ) ) {
 				'en' => 'Where to drop off or dispose',
 				'uk' => 'Куди здати або викинути',
 			),
+			'map_section_title' => array(
+				'ru' => 'Что можно сдать',
+				'lt' => 'Ką galima priduoti',
+				'en' => 'What you can drop off',
+				'uk' => 'Що можна здати',
+			),
 			'map_cta' => array(
 				'ru' => 'Показать на карте',
 				'lt' => 'Rodyti žemėlapyje',
@@ -171,8 +177,10 @@ if ( ! function_exists( 'rh_search_result_mode_label' ) ) {
 }
 
 if ( ! function_exists( 'rh_search_result_action_provider_cards' ) ) {
-	function rh_search_result_action_provider_cards( $matched_options, $lang = '' ) {
+	function rh_search_result_action_provider_cards( $matched_options, $lang = '', $action_filter = '' ) {
 		$cards = array();
+		$action_filter = strtoupper( sanitize_key( (string) $action_filter ) );
+		$action_filter = str_replace( '-', '_', $action_filter );
 
 		foreach ( (array) $matched_options as $action_group ) {
 			if ( ! is_array( $action_group ) ) {
@@ -182,6 +190,14 @@ if ( ! function_exists( 'rh_search_result_action_provider_cards' ) ) {
 			foreach ( $action_group as $options_group ) {
 				foreach ( (array) $options_group as $option ) {
 					if ( empty( $option['id'] ) ) {
+						continue;
+					}
+
+					$action = strtoupper( sanitize_key( (string) ( $option['action'] ?? '' ) ) );
+					$action = str_replace( '-', '_', $action );
+					$mode   = strtoupper( sanitize_key( (string) ( $option['mode'] ?? '' ) ) );
+
+					if ( '' !== $action_filter && $action !== $action_filter ) {
 						continue;
 					}
 
@@ -198,9 +214,6 @@ if ( ! function_exists( 'rh_search_result_action_provider_cards' ) ) {
 							'map_eligible'  => false,
 						);
 					}
-
-					$action = strtoupper( sanitize_key( (string) ( $option['action'] ?? '' ) ) );
-					$mode   = strtoupper( sanitize_key( (string) ( $option['mode'] ?? '' ) ) );
 
 					if ( '' !== $action ) {
 						$cards[ $key ]['actions'][ $action ] = rh_search_result_action_label( $action, $lang );
@@ -383,8 +396,35 @@ while ( have_posts() ) :
 			'lang'             => $current_lang,
 		)
 	) : array();
-	$provider_cards = rh_search_result_action_provider_cards( $matched_action_options, $current_lang );
-	$has_action_options = ! empty( $provider_cards );
+	$give_away_provider_cards = rh_search_result_action_provider_cards( $matched_action_options, $current_lang, 'GIVE_AWAY' );
+	$sell_provider_cards = rh_search_result_action_provider_cards( $matched_action_options, $current_lang, 'SELL' );
+	$action_sections = array();
+
+	if ( $disposal_cards ) {
+		$action_sections[] = array(
+			'id'    => 'dispose',
+			'label' => rh_search_result_text( 'dispose', $current_lang ),
+			'type'  => 'disposal',
+		);
+	}
+
+	if ( $give_away_provider_cards ) {
+		$action_sections[] = array(
+			'id'    => 'give-away',
+			'label' => rh_search_result_action_label( 'GIVE_AWAY', $current_lang ),
+			'type'  => 'give_away',
+		);
+	}
+
+	if ( $sell_provider_cards ) {
+		$action_sections[] = array(
+			'id'    => 'sell',
+			'label' => rh_search_result_action_label( 'SELL', $current_lang ),
+			'type'  => 'sell',
+		);
+	}
+
+	$use_action_tabs = count( $action_sections ) > 1;
 	$hero_thumbnail_id = function_exists( 'rh_get_search_result_effective_thumbnail_id' ) ? rh_get_search_result_effective_thumbnail_id( $post_id ) : get_post_thumbnail_id( $post_id );
 	$hero_material_code = $disposal_map_material_code ?: $map_material_code;
 	$hero_materials = function_exists( 'rh_get_map_material_config' ) ? rh_get_map_material_config( $current_lang ) : array();
@@ -520,99 +560,134 @@ while ( have_posts() ) :
 			</section>
 		<?php endif; ?>
 
-		<?php if ( $has_action_options ) : ?>
-			<section class="rh-search-template__section rh-search-template__section--actions" aria-labelledby="rh-search-actions">
-				<h2 id="rh-search-actions"><?php echo esc_html( rh_search_result_action_section_title( $provider_cards, $current_lang ) ); ?></h2>
-				<div class="rh-action-options__list rh-action-options__list--providers">
-					<?php foreach ( $provider_cards as $card ) : ?>
-						<article class="rh-action-option-card rh-action-option-card--provider">
-							<div class="rh-action-option-card__top">
-								<h3><?php echo esc_html( $card['provider_name'] ); ?></h3>
-							</div>
-							<div class="rh-action-option-card__badges" aria-label="<?php esc_attr_e( 'Доступные действия', 'recycle-helper' ); ?>">
-								<?php foreach ( $card['modes'] as $mode_label ) : ?>
-									<span class="rh-action-option-card__badge rh-action-option-card__badge--mode"><?php echo esc_html( $mode_label ); ?></span>
-								<?php endforeach; ?>
-								<?php foreach ( $card['actions'] as $action_label ) : ?>
-									<span class="rh-action-option-card__badge"><?php echo esc_html( $action_label ); ?></span>
-								<?php endforeach; ?>
-							</div>
-							<?php if ( ! empty( $card['summary'] ) ) : ?>
-								<p class="rh-action-option-card__summary"><?php echo esc_html( $card['summary'] ); ?></p>
-							<?php endif; ?>
-							<div class="rh-action-option-card__links">
-								<?php if ( ! empty( $card['map_eligible'] ) && $show_action_map ) : ?>
-									<a href="#rh-action-options-map"><?php echo esc_html( rh_search_result_text( 'map_cta', $current_lang ) ); ?></a>
+		<?php if ( $action_sections ) : ?>
+			<section class="rh-search-template__section rh-search-template__section--action-tabs" aria-labelledby="rh-search-actions">
+				<h2 id="rh-search-actions"><?php echo esc_html( rh_search_result_text( 'actions_generic', $current_lang ) ); ?></h2>
+				<div class="rh-action-tabs<?php echo $use_action_tabs ? '' : ' rh-action-tabs--single'; ?>" data-action-tabs>
+					<?php if ( $use_action_tabs ) : ?>
+						<div class="rh-action-tabs__list" role="tablist" aria-label="<?php echo esc_attr( rh_search_result_text( 'actions_generic', $current_lang ) ); ?>">
+							<?php foreach ( $action_sections as $index => $section ) : ?>
+								<button
+									id="rh-action-tab-<?php echo esc_attr( $section['id'] ); ?>"
+									class="rh-action-tabs__tab<?php echo 0 === $index ? ' is-active' : ''; ?>"
+									type="button"
+									role="tab"
+									aria-selected="<?php echo 0 === $index ? 'true' : 'false'; ?>"
+									aria-controls="rh-action-panel-<?php echo esc_attr( $section['id'] ); ?>"
+									data-action-tab
+								>
+									<?php echo esc_html( $section['label'] ); ?>
+								</button>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+					<div class="rh-action-tabs__panels">
+						<?php foreach ( $action_sections as $index => $section ) : ?>
+							<div
+								id="rh-action-panel-<?php echo esc_attr( $section['id'] ); ?>"
+								class="rh-action-tab-panel<?php echo 0 === $index ? ' is-active' : ''; ?>"
+								role="<?php echo $use_action_tabs ? 'tabpanel' : 'region'; ?>"
+								<?php if ( $use_action_tabs ) : ?>
+									aria-labelledby="rh-action-tab-<?php echo esc_attr( $section['id'] ); ?>"
 								<?php endif; ?>
-								<?php if ( ! empty( $card['url'] ) ) : ?>
-									<a href="<?php echo esc_url( $card['url'] ); ?>" rel="nofollow noopener" target="_blank"><?php echo esc_html( rh_search_result_text( 'open_site', $current_lang ) ); ?></a>
+							>
+								<?php if ( ! $use_action_tabs ) : ?>
+									<h2><?php echo esc_html( $section['label'] ); ?></h2>
 								<?php endif; ?>
-							</div>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</section>
-		<?php endif; ?>
 
-		<?php if ( $disposal_cards ) : ?>
-			<section class="rh-search-template__section rh-search-template__section--disposal" aria-labelledby="rh-search-disposal">
-				<h2 id="rh-search-disposal"><?php echo esc_html( rh_search_result_text( 'dispose', $current_lang ) ); ?></h2>
-				<div class="rh-disposal-options rh-disposal-options--routes">
-					<?php foreach ( $disposal_cards as $route ) : ?>
-						<?php
-						$route_status = $route['status'] ?? 'alternative';
-						$route_label  = $route['status_label'] ?? rh_search_result_status_label( $route_status, $current_lang );
-						$route_material_code = $route['map_material_code'] ?? '';
-						$route_material = ( $route_material_code && function_exists( 'rh_get_map_material_config' ) ) ? ( rh_get_map_material_config( $current_lang )[ $route_material_code ] ?? array() ) : array();
-						$route_has_map = ! empty( $route['has_map'] );
-						$route_source_url = ! empty( $route['source_url'] ) ? esc_url( $route['source_url'] ) : '';
-						$route_verified_at = ( 'verified' === ( $route['verification_status'] ?? '' ) && ! empty( $route['verified_at'] ) ) ? $route['verified_at'] : '';
-						$route_title = ! empty( $route['is_legacy'] )
-							? ( $route['title'] ?? '' )
-							: rh_search_result_disposal_route_action_title( $route, $current_lang );
-						$route_description = ! empty( $route['is_legacy'] ) ? ( $route['description'] ?? '' ) : '';
-						?>
-						<article class="rh-disposal-card rh-disposal-card--route<?php echo 'recommended' === $route_status ? ' is-recommended' : ''; ?>">
-							<div class="rh-disposal-card__top">
-								<?php if ( $route_material ) : ?>
-									<span class="rh-disposal-card__material" style="--rh-material-color: <?php echo esc_attr( $route_material['color'] ?? '' ); ?>; --rh-material-bg: <?php echo esc_attr( $route_material['background'] ?? '' ); ?>;">
-										<?php if ( ! empty( $route_material['icon_url'] ) ) : ?>
-											<img src="<?php echo esc_url( $route_material['icon_url'] ); ?>" alt="" aria-hidden="true">
-										<?php else : ?>
-											<span aria-hidden="true"></span>
-										<?php endif; ?>
-										<span><?php echo esc_html( $route_material['label'] ?? $route_material_code ); ?></span>
-									</span>
+								<?php if ( 'disposal' === $section['type'] ) : ?>
+									<div class="rh-disposal-options rh-disposal-options--routes">
+										<?php foreach ( $disposal_cards as $route ) : ?>
+											<?php
+											$route_status = $route['status'] ?? 'alternative';
+											$route_label  = $route['status_label'] ?? rh_search_result_status_label( $route_status, $current_lang );
+											$route_material_code = $route['map_material_code'] ?? '';
+											$route_material = ( $route_material_code && function_exists( 'rh_get_map_material_config' ) ) ? ( rh_get_map_material_config( $current_lang )[ $route_material_code ] ?? array() ) : array();
+											$route_has_map = ! empty( $route['has_map'] );
+											$route_source_url = ! empty( $route['source_url'] ) ? esc_url( $route['source_url'] ) : '';
+											$route_verified_at = ( 'verified' === ( $route['verification_status'] ?? '' ) && ! empty( $route['verified_at'] ) ) ? $route['verified_at'] : '';
+											$route_title = ! empty( $route['is_legacy'] )
+												? ( $route['title'] ?? '' )
+												: rh_search_result_disposal_route_action_title( $route, $current_lang );
+											$route_description = ! empty( $route['is_legacy'] ) ? ( $route['description'] ?? '' ) : '';
+											?>
+											<article class="rh-disposal-card rh-disposal-card--route<?php echo 'recommended' === $route_status ? ' is-recommended' : ''; ?>">
+												<div class="rh-disposal-card__top">
+													<?php if ( $route_material ) : ?>
+														<span class="rh-disposal-card__material" style="--rh-material-color: <?php echo esc_attr( $route_material['color'] ?? '' ); ?>; --rh-material-bg: <?php echo esc_attr( $route_material['background'] ?? '' ); ?>;">
+															<?php if ( ! empty( $route_material['icon_url'] ) ) : ?>
+																<img src="<?php echo esc_url( $route_material['icon_url'] ); ?>" alt="" aria-hidden="true">
+															<?php else : ?>
+																<span aria-hidden="true"></span>
+															<?php endif; ?>
+															<span><?php echo esc_html( $route_material['label'] ?? $route_material_code ); ?></span>
+														</span>
+													<?php endif; ?>
+													<span class="rh-disposal-card__label"><?php echo esc_html( $route_label ); ?></span>
+												</div>
+												<h3><?php echo esc_html( $route_title ); ?></h3>
+												<?php if ( '' !== $route_description ) : ?>
+													<p><?php echo nl2br( esc_html( $route_description ) ); ?></p>
+												<?php endif; ?>
+												<?php if ( $route_source_url || $route_verified_at ) : ?>
+													<p class="rh-disposal-card__meta">
+														<?php if ( $route_source_url ) : ?>
+															<a href="<?php echo esc_url( $route_source_url ); ?>" rel="nofollow noopener" target="_blank"><?php esc_html_e( 'Источник', 'recycle-helper' ); ?></a>
+														<?php endif; ?>
+														<?php if ( $route_verified_at ) : ?>
+															<span><?php echo esc_html( sprintf( __( 'Проверено: %s', 'recycle-helper' ), $route_verified_at ) ); ?></span>
+														<?php endif; ?>
+													</p>
+												<?php endif; ?>
+												<?php if ( $route_has_map && $has_disposal_map ) : ?>
+													<div class="rh-disposal-card__links">
+														<a href="#rh-search-disposal-map" data-scroll-to-map data-route-material="<?php echo esc_attr( $route_material_code ); ?>"><?php echo esc_html( rh_search_result_text( 'map_cta', $current_lang ) ); ?></a>
+													</div>
+												<?php endif; ?>
+											</article>
+										<?php endforeach; ?>
+									</div>
+								<?php else : ?>
+									<?php $cards = 'sell' === $section['type'] ? $sell_provider_cards : $give_away_provider_cards; ?>
+									<div class="rh-action-options__list rh-action-options__list--providers">
+										<?php foreach ( $cards as $card ) : ?>
+											<article class="rh-action-option-card rh-action-option-card--provider">
+												<div class="rh-action-option-card__top">
+													<h3><?php echo esc_html( $card['provider_name'] ); ?></h3>
+												</div>
+												<div class="rh-action-option-card__badges" aria-label="<?php esc_attr_e( 'Доступные действия', 'recycle-helper' ); ?>">
+													<?php foreach ( $card['modes'] as $mode_label ) : ?>
+														<span class="rh-action-option-card__badge rh-action-option-card__badge--mode"><?php echo esc_html( $mode_label ); ?></span>
+													<?php endforeach; ?>
+													<?php foreach ( $card['actions'] as $action_label ) : ?>
+														<span class="rh-action-option-card__badge"><?php echo esc_html( $action_label ); ?></span>
+													<?php endforeach; ?>
+												</div>
+												<?php if ( ! empty( $card['summary'] ) ) : ?>
+													<p class="rh-action-option-card__summary"><?php echo esc_html( $card['summary'] ); ?></p>
+												<?php endif; ?>
+												<div class="rh-action-option-card__links">
+													<?php if ( ! empty( $card['map_eligible'] ) && $show_action_map ) : ?>
+														<a href="#rh-action-options-map" data-scroll-to-map><?php echo esc_html( rh_search_result_text( 'map_cta', $current_lang ) ); ?></a>
+													<?php endif; ?>
+													<?php if ( ! empty( $card['url'] ) ) : ?>
+														<a href="<?php echo esc_url( $card['url'] ); ?>" rel="nofollow noopener" target="_blank"><?php echo esc_html( rh_search_result_text( 'open_site', $current_lang ) ); ?></a>
+													<?php endif; ?>
+												</div>
+											</article>
+										<?php endforeach; ?>
+									</div>
 								<?php endif; ?>
-								<span class="rh-disposal-card__label"><?php echo esc_html( $route_label ); ?></span>
 							</div>
-							<h3><?php echo esc_html( $route_title ); ?></h3>
-							<?php if ( '' !== $route_description ) : ?>
-								<p><?php echo nl2br( esc_html( $route_description ) ); ?></p>
-							<?php endif; ?>
-							<?php if ( $route_source_url || $route_verified_at ) : ?>
-								<p class="rh-disposal-card__meta">
-									<?php if ( $route_source_url ) : ?>
-										<a href="<?php echo esc_url( $route_source_url ); ?>" rel="nofollow noopener" target="_blank"><?php esc_html_e( 'Источник', 'recycle-helper' ); ?></a>
-									<?php endif; ?>
-									<?php if ( $route_verified_at ) : ?>
-										<span><?php echo esc_html( sprintf( __( 'Проверено: %s', 'recycle-helper' ), $route_verified_at ) ); ?></span>
-									<?php endif; ?>
-								</p>
-							<?php endif; ?>
-							<?php if ( $route_has_map && $has_disposal_map ) : ?>
-								<div class="rh-disposal-card__links">
-									<a href="#rh-search-disposal-map"><?php echo esc_html( rh_search_result_text( 'map_cta', $current_lang ) ); ?></a>
-								</div>
-							<?php endif; ?>
-						</article>
-					<?php endforeach; ?>
+						<?php endforeach; ?>
+					</div>
 				</div>
 			</section>
 		<?php endif; ?>
 
 		<?php if ( $show_action_map ) : ?>
-			<section id="rh-action-options-map" class="rh-search-template__map" aria-label="<?php esc_attr_e( 'Карта вариантов действий', 'recycle-helper' ); ?>">
+			<section id="rh-action-options-map" class="rh-search-template__map" aria-label="<?php esc_attr_e( 'Карта вариантов действий', 'recycle-helper' ); ?>" tabindex="-1">
+				<h2><?php echo esc_html( rh_search_result_text( 'map_section_title', $current_lang ) ); ?></h2>
 				<?php
 				get_template_part(
 					'template-parts/map/map-component',
@@ -632,7 +707,8 @@ while ( have_posts() ) :
 		<?php endif; ?>
 
 		<?php if ( $has_disposal_map ) : ?>
-			<section id="rh-search-disposal-map" class="rh-search-template__map" aria-label="<?php esc_attr_e( 'Карта пунктов приёма', 'recycle-helper' ); ?>">
+			<section id="rh-search-disposal-map" class="rh-search-template__map" aria-label="<?php esc_attr_e( 'Карта пунктов приёма', 'recycle-helper' ); ?>" tabindex="-1">
+				<h2><?php echo esc_html( rh_search_result_text( 'map_section_title', $current_lang ) ); ?></h2>
 				<?php
 				get_template_part(
 					'template-parts/map/map-component',
