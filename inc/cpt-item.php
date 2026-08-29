@@ -579,31 +579,3 @@ function rh_migrate_pilot_canonical_items() {
 	update_option( 'rh_canonical_item_migration_version', $migration_version, false );
 }
 add_action( 'init', 'rh_migrate_pilot_canonical_items', 60 );
-
-function rh_migrate_light_bulb_item_defaults() {
-	$migration_version = 1;
-
-	if ( (int) get_option( 'rh_light_bulb_item_defaults_migration_version', 0 ) >= $migration_version ) {
-		return;
-	}
-
-	$light_bulb_id = rh_get_item_by_code( 'light_bulb' );
-
-	if ( $light_bulb_id ) {
-		rh_set_item_allowed_action_codes( $light_bulb_id, array( 'RECYCLE' ) );
-
-		$search_result_id = function_exists( 'rh_get_search_result_for_item' ) ? rh_get_search_result_for_item( $light_bulb_id, 'vilnius' ) : 0;
-		$search_thumbnail_id = $search_result_id ? get_post_thumbnail_id( $search_result_id ) : 0;
-
-		if ( $search_thumbnail_id && ! get_post_thumbnail_id( $light_bulb_id ) ) {
-			set_post_thumbnail( $light_bulb_id, $search_thumbnail_id );
-		}
-
-		if ( $search_result_id && $search_thumbnail_id && (int) get_post_thumbnail_id( $light_bulb_id ) === (int) $search_thumbnail_id ) {
-			delete_post_thumbnail( $search_result_id );
-		}
-	}
-
-	update_option( 'rh_light_bulb_item_defaults_migration_version', $migration_version, false );
-}
-add_action( 'init', 'rh_migrate_light_bulb_item_defaults', 80 );

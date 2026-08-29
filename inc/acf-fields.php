@@ -279,7 +279,6 @@ acf_add_local_field_group(
 					'manual' => 'Ручной ввод',
 					'vasa'   => 'VASA',
 					'atvr'   => 'ATVR / GPAIS',
-					'epa'    => 'EPA',
 				),
 				'allow_null'   => 1,
 				'return_format'=> 'value',

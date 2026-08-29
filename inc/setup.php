@@ -251,7 +251,6 @@ function rh_get_map_material_config( $lang = '' ) {
 			'REUSE' => array( 'label' => 'Отдать вещи', 'full_label' => 'Повторное использование' ),
 			'GREEN' => array( 'label' => 'Зелёные отходы', 'full_label' => 'Садовые и зелёные отходы' ),
 			'ELECTRONICS' => array( 'label' => 'Электроника', 'full_label' => 'Электроника и бытовая техника' ),
-			'LAMPS' => array( 'label' => 'Лампы', 'full_label' => 'Использованные лампы' ),
 			'BATTERIES' => array( 'label' => 'Батарейки и аккумуляторы', 'full_label' => 'Батарейки и аккумуляторы' ),
 			'HAZARDOUS' => array( 'label' => 'Опасные отходы', 'full_label' => 'Бытовые опасные отходы' ),
 			'TIRES' => array( 'label' => 'Шины', 'full_label' => 'Использованные шины' ),
@@ -269,7 +268,6 @@ function rh_get_map_material_config( $lang = '' ) {
 			'REUSE' => array( 'label' => 'Atiduoti daiktus', 'full_label' => 'Pakartotinis daiktų naudojimas' ),
 			'GREEN' => array( 'label' => 'Žaliosios atliekos', 'full_label' => 'Žaliosios ir sodo atliekos' ),
 			'ELECTRONICS' => array( 'label' => 'Elektronika', 'full_label' => 'Elektros ir elektroninė įranga' ),
-			'LAMPS' => array( 'label' => 'Lempos', 'full_label' => 'Naudotos lempos' ),
 			'BATTERIES' => array( 'label' => 'Baterijos ir akumuliatoriai', 'full_label' => 'Baterijos ir akumuliatoriai' ),
 			'HAZARDOUS' => array( 'label' => 'Pavojingosios atliekos', 'full_label' => 'Pavojingosios atliekos' ),
 			'TIRES' => array( 'label' => 'Padangos', 'full_label' => 'Naudotos padangos' ),
@@ -287,7 +285,6 @@ function rh_get_map_material_config( $lang = '' ) {
 			'REUSE' => array( 'label' => 'Give items away', 'full_label' => 'Reuse' ),
 			'GREEN' => array( 'label' => 'Green waste', 'full_label' => 'Garden and green waste' ),
 			'ELECTRONICS' => array( 'label' => 'Electronics', 'full_label' => 'Electrical and electronic equipment' ),
-			'LAMPS' => array( 'label' => 'Lamps', 'full_label' => 'Used lamps' ),
 			'BATTERIES' => array( 'label' => 'Batteries', 'full_label' => 'Batteries and accumulators' ),
 			'HAZARDOUS' => array( 'label' => 'Hazardous waste', 'full_label' => 'Household hazardous waste' ),
 			'TIRES' => array( 'label' => 'Tires', 'full_label' => 'Used tires' ),
@@ -305,7 +302,6 @@ function rh_get_map_material_config( $lang = '' ) {
 			'REUSE' => array( 'label' => 'Віддати речі', 'full_label' => 'Повторне використання' ),
 			'GREEN' => array( 'label' => 'Зелені відходи', 'full_label' => 'Садові та зелені відходи' ),
 			'ELECTRONICS' => array( 'label' => 'Електроніка', 'full_label' => 'Електроніка та побутова техніка' ),
-			'LAMPS' => array( 'label' => 'Лампи', 'full_label' => 'Використані лампи' ),
 			'BATTERIES' => array( 'label' => 'Батарейки та акумулятори', 'full_label' => 'Батарейки та акумулятори' ),
 			'HAZARDOUS' => array( 'label' => 'Небезпечні відходи', 'full_label' => 'Побутові небезпечні відходи' ),
 			'TIRES' => array( 'label' => 'Шини', 'full_label' => 'Використані шини' ),
@@ -380,12 +376,6 @@ function rh_get_map_material_config( $lang = '' ) {
 			'icon_url'   => rh_get_versioned_theme_asset_url( 'assets/img/map-icons/electronics.svg' ),
 			'show_filter' => true,
 		),
-		'LAMPS' => array(
-			'color'      => '#d97706',
-			'background' => '#fef3c7',
-			'icon_url'   => rh_get_versioned_theme_asset_url( 'assets/img/map-icons/lamps.svg' ),
-			'show_filter' => true,
-		),
 		'BATTERIES' => array(
 			'color'      => '#4f46e5',
 			'background' => '#e0e7ff',
@@ -407,7 +397,7 @@ function rh_get_map_material_config( $lang = '' ) {
 	);
 	$config  = array();
 
-	foreach ( array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'LAMPS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' ) as $code ) {
+	foreach ( array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' ) as $code ) {
 		$config[ $code ] = array_merge(
 			array(
 				'code'       => $code,
@@ -466,7 +456,6 @@ function rh_get_map_marker_image_config() {
 		'REUSE'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-reuse.svg' ),
 		'GREEN'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-green.svg' ),
 		'ELECTRONICS'                      => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-electronics.svg' ),
-		'LAMPS'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-lamps.svg' ),
 		'BATTERIES'                        => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-batteries.svg' ),
 		'HAZARDOUS'                        => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-hazardous.svg' ),
 		'TIRES'                            => rh_get_versioned_theme_asset_url( 'assets/img/map-markers/marker-tires.svg' ),

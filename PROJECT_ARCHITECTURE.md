@@ -18,8 +18,7 @@ Main fields and relationships:
 - Public access: disabled; admin UI is enabled.
 - Supported post fields: title and featured image.
 - `item_code`: stable internal code, normalized with `sanitize_title()` and
-  hyphens converted to underscores. Examples: `book`, `microwave`,
-  `light_bulb`.
+  hyphens converted to underscores. Examples: `book`, `microwave`.
 - Categories: taxonomy `rh_item_category`; category codes are stored in term
   meta as `rh_item_category_code`. This is the canonical item/action matching
   taxonomy.
@@ -152,7 +151,7 @@ Current point types:
 Map material/capability codes are normalized from `point_materials`. Current
 codes include common container streams and special streams such as `PAPER`,
 `PACKAGING`, `STIKL`, `TEXTILE`, `COOKING_OIL`, `BULKY`, `REUSE`, `GREEN`,
-`ELECTRONICS`, `LAMPS`, `BATTERIES`, `HAZARDOUS`, `TIRES`, and others used by
+`ELECTRONICS`, `BATTERIES`, `HAZARDOUS`, `TIRES`, and others used by
 the current map config.
 
 The public points endpoint is:
@@ -196,12 +195,6 @@ Existing import/source logic includes:
   waste sites.
 - ATVR / VAATC snapshot-based imports and service application for selected
   public facilities and waste streams.
-- EPA lamp collection pilot logic for used lamp collection points, using source
-  references and existing coordinates where available. EPA is treated as an
-  official source for editorial verification only: no open-data licence has
-  been confirmed, `data_license` is `unknown`, and public reproduction/import is
-  disabled until written reuse permission or an explicit open-data licence is
-  confirmed.
 
 The project keeps source metadata on points. The common source-reference layer
 uses `point_source_refs` and `point_source_ref_keys`, with helpers for source
@@ -343,7 +336,7 @@ result page, action cards, and map only when relevant points/selectors exist.
 | Map points and point types | `inc/cpt-point.php`, `inc/rest-points.php` |
 | Map frontend behavior | `template-parts/map/map-component.php`, `assets/js/map.js`, `assets/css/main.css` |
 | PMTiles / map assets | `inc/setup.php`, `assets/maps/`, `assets/lib/map/` |
-| VASA / GIS / ATVR / EPA imports | `inc/points-import.php`, `inc/cpt-point.php` |
+| VASA / GIS / ATVR imports | `inc/points-import.php`, `inc/cpt-point.php` |
 | SEO/editorial public page | `inc/cpt-search-result.php`, `single-search_result.php`, `inc/acf-fields.php`, `inc/setup.php` |
 | Search endpoint | `inc/rest-search.php`, `assets/js/search.js` |
 | Translations | `inc/setup.php`, `single-search_result.php`, `inc/action-options.php`, `inc/rest-points.php` |
@@ -356,8 +349,8 @@ result page, action cards, and map only when relevant points/selectors exist.
 - Do not make the existence of a factual local rule depend on the existence of a
   map selector.
 - Preserve backward compatibility for current public URLs and REST endpoints.
-- Before relevant architecture changes, regression-check Book, Microwave, and
-  Light bulb examples.
+- Before relevant architecture changes, regression-check Book and Microwave
+  examples.
 - Before importing or publicly exposing a new external dataset, verify its
   source and reuse/licence status. Do not assume that a publicly accessible list
   is open data.

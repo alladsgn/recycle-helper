@@ -313,11 +313,6 @@ function rh_get_public_map_point_records( $category, $region_key ) {
 function rh_public_map_point_source_is_allowed( $source ) {
 	$source = sanitize_key( (string) $source );
 
-	if ( 'epa' === $source ) {
-		return function_exists( 'rh_epa_lamp_collection_public_import_allowed' )
-			&& rh_epa_lamp_collection_public_import_allowed();
-	}
-
 	return true;
 }
 
@@ -448,7 +443,6 @@ function rh_public_point_material_codes( $value ) {
 		'REUSE - reusable items'                => 'REUSE',
 		'GREEN - garden and green waste'        => 'GREEN',
 		'ELECTRONICS - electrical and electronic equipment' => 'ELECTRONICS',
-		'LAMPS - used lamps'                   => 'LAMPS',
 		'BATTERIES - batteries and accumulators' => 'BATTERIES',
 		'HAZARDOUS - household hazardous waste' => 'HAZARDOUS',
 		'TIRES - used tires'                    => 'TIRES',
@@ -466,12 +460,11 @@ function rh_public_point_material_codes( $value ) {
 		'REUSE'                                 => 'REUSE',
 		'GREEN'                                 => 'GREEN',
 		'ELECTRONICS'                           => 'ELECTRONICS',
-		'LAMPS'                                 => 'LAMPS',
 		'BATTERIES'                             => 'BATTERIES',
 		'HAZARDOUS'                             => 'HAZARDOUS',
 		'TIRES'                                 => 'TIRES',
 	);
-	$allowed_order  = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'LAMPS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' );
+	$allowed_order  = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' );
 	$found          = array();
 
 	foreach ( rh_parse_point_lines( $value ) as $material ) {
@@ -557,8 +550,6 @@ function rh_public_point_material_label( $material, $lang = '' ) {
 		'GREEN'                                 => 'GREEN',
 		'ELECTRONICS - electrical and electronic equipment' => 'ELECTRONICS',
 		'ELECTRONICS'                           => 'ELECTRONICS',
-		'LAMPS - used lamps'                    => 'LAMPS',
-		'LAMPS'                                 => 'LAMPS',
 		'BATTERIES - batteries and accumulators' => 'BATTERIES',
 		'BATTERIES'                             => 'BATTERIES',
 		'HAZARDOUS - household hazardous waste' => 'HAZARDOUS',
@@ -643,12 +634,6 @@ function rh_public_point_material_label( $material, $lang = '' ) {
 			'en' => 'Electronics',
 			'uk' => 'Електроніка',
 		),
-		'LAMPS' => array(
-			'ru' => 'Использованные лампы',
-			'lt' => 'Naudotos lempos',
-			'en' => 'Used lamps',
-			'uk' => 'Використані лампи',
-		),
 		'BATTERIES' => array(
 			'ru' => 'Батарейки и аккумуляторы',
 			'lt' => 'Baterijos ir akumuliatoriai',
@@ -721,10 +706,6 @@ function rh_public_point_source_label( $source, $provider, $lang = '' ) {
 		return rh_public_map_label( 'vaatc_source', $lang );
 	}
 
-	if ( 'epa' === $source ) {
-		return rh_public_map_label( 'epa_source', $lang );
-	}
-
 	return trim( (string) $provider );
 }
 
@@ -790,12 +771,6 @@ function rh_public_map_label( $key, $lang = '' ) {
 			'lt' => 'Pagal VAATC / Vilniaus duomenis',
 			'en' => 'Based on VAATC / Vilnius data',
 			'uk' => 'За даними VAATC / Vilnius',
-		),
-		'epa_source' => array(
-			'ru' => 'По данным EPA',
-			'lt' => 'Pagal EPA duomenis',
-			'en' => 'Based on EPA data',
-			'uk' => 'За даними EPA',
 		),
 	);
 
