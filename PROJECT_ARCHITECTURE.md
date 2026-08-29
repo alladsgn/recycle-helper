@@ -352,4 +352,7 @@ result page, action cards, and map only when relevant points/selectors exist.
 - Preserve backward compatibility for current public URLs and REST endpoints.
 - Before relevant architecture changes, regression-check Book, Microwave, and
   Light bulb examples.
+- Before importing or publicly exposing a new external dataset, verify its
+  source and reuse/licence status. Do not assume that a publicly accessible list
+  is open data.
 - Do not do a broad refactor without a separate explicit task.
