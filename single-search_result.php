@@ -147,7 +147,7 @@ if ( ! function_exists( 'rh_search_result_disposal_route_action_title' ) ) {
 
 		$label = rh_search_result_action_label( $action, $lang );
 
-		return '' !== $label ? $label : ( $route['title'] ?? '' );
+		return '' !== $label ? $label : rh_search_result_text( 'variant', $lang );
 	}
 }
 

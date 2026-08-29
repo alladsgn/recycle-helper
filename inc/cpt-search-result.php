@@ -516,6 +516,7 @@ function rh_hide_search_result_jurisdiction_taxonomy_metabox() {
 
 	remove_meta_box( $taxonomy . 'div', 'search_result', 'side' );
 	remove_meta_box( 'tagsdiv-' . $taxonomy, 'search_result', 'side' );
+	remove_meta_box( 'material_categorydiv', 'search_result', 'side' );
 }
 add_action( 'add_meta_boxes_search_result', 'rh_hide_search_result_jurisdiction_taxonomy_metabox', 20 );
 
@@ -527,11 +528,41 @@ function rh_hide_search_result_jurisdiction_block_editor_panel() {
 	}
 
 	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
-	$script = "wp.domReady(function(){if(wp.data&&wp.data.dispatch('core/edit-post')){wp.data.dispatch('core/edit-post').removeEditorPanel('taxonomy-panel-" . esc_js( $taxonomy ) . "');}});";
+	$panels = array( 'taxonomy-panel-' . $taxonomy, 'taxonomy-panel-material_category' );
+	$script = 'wp.domReady(function(){if(wp.data&&wp.data.dispatch("core/edit-post")){var editPost=wp.data.dispatch("core/edit-post");' . implode(
+		'',
+		array_map(
+			static function ( $panel ) {
+				return 'editPost.removeEditorPanel("' . esc_js( $panel ) . '");';
+			},
+			$panels
+		)
+	) . '}});';
 
 	wp_add_inline_script( 'wp-edit-post', $script );
 }
 add_action( 'enqueue_block_editor_assets', 'rh_hide_search_result_jurisdiction_block_editor_panel' );
+
+function rh_register_search_result_related_categories_metabox() {
+	add_meta_box(
+		'rh_search_result_related_categories',
+		__( 'RELATED CONTENT / Editorial categories', 'recycle-helper' ),
+		'rh_render_search_result_related_categories_metabox',
+		'search_result',
+		'side',
+		'low'
+	);
+}
+add_action( 'add_meta_boxes_search_result', 'rh_register_search_result_related_categories_metabox', 30 );
+
+function rh_search_result_collapsed_postbox_classes( $classes ) {
+	$classes[] = 'closed';
+
+	return array_values( array_unique( $classes ) );
+}
+add_filter( 'postbox_classes_search_result_rh_search_result_related_categories', 'rh_search_result_collapsed_postbox_classes' );
+add_filter( 'postbox_classes_search_result_rh_search_result_action_options', 'rh_search_result_collapsed_postbox_classes' );
+add_filter( 'postbox_classes_search_result_acf-group_search_result_advanced_legacy', 'rh_search_result_collapsed_postbox_classes' );
 
 function rh_get_search_result_admin_jurisdiction_context( $post_id ) {
 	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
@@ -624,8 +655,7 @@ function rh_render_search_result_market_metabox( $post ) {
 	wp_nonce_field( 'rh_save_search_result_market', 'rh_search_result_market_nonce' );
 
 	$jurisdiction_context = rh_get_search_result_admin_jurisdiction_context( $post->ID );
-	$jurisdictions = $jurisdiction_context['effective_slugs'];
-	$selected_jurisdiction = $jurisdictions[0] ?? '';
+	$selected_jurisdiction = $jurisdiction_context['effective_slugs'][0] ?? '';
 	$terms = rh_get_search_result_jurisdiction_terms_for_admin();
 	$language = rh_get_search_result_admin_language_label( $post->ID );
 	?>
@@ -634,7 +664,7 @@ function rh_render_search_result_market_metabox( $post ) {
 	</p>
 	<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
 		<p class="description" style="color:#b32d2e;">
-			<?php echo esc_html( sprintf( __( 'Jurisdiction не сохранён. Сейчас используется legacy fallback: %s.', 'recycle-helper' ), implode( ', ', $jurisdictions ) ) ); ?>
+			<?php echo esc_html( sprintf( __( 'Jurisdiction не сохранён. Сейчас используется legacy fallback: %s.', 'recycle-helper' ), $selected_jurisdiction ) ); ?>
 		</p>
 	<?php endif; ?>
 	<?php if ( $terms ) : ?>
@@ -646,14 +676,6 @@ function rh_render_search_result_market_metabox( $post ) {
 		<p class="description"><?php esc_html_e( 'No jurisdiction terms are available.', 'recycle-helper' ); ?></p>
 	<?php endif; ?>
 	<p>
-		<strong><?php esc_html_e( 'Effective jurisdiction', 'recycle-helper' ); ?></strong><br>
-		<code><?php echo esc_html( implode( ', ', $jurisdictions ) ); ?></code>
-	</p>
-	<p>
-		<strong><?php esc_html_e( 'Saved Jurisdictions taxonomy', 'recycle-helper' ); ?></strong><br>
-		<code><?php echo esc_html( ! empty( $jurisdiction_context['actual_slugs'] ) ? implode( ', ', $jurisdiction_context['actual_slugs'] ) : '—' ); ?></code>
-	</p>
-	<p>
 		<strong><?php esc_html_e( 'Language', 'recycle-helper' ); ?></strong><br>
 		<code><?php echo esc_html( $language ); ?></code>
 	</p>
@@ -663,6 +685,59 @@ function rh_render_search_result_market_metabox( $post ) {
 	</p>
 	<?php
 }
+
+function rh_render_search_result_related_categories_metabox( $post ) {
+	$taxonomy = 'material_category';
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		)
+	);
+	$selected = wp_get_post_terms( $post->ID, $taxonomy, array( 'fields' => 'ids' ) );
+	$selected = is_wp_error( $selected ) ? array() : array_map( 'absint', $selected );
+
+	wp_nonce_field( 'rh_save_search_result_related_categories', 'rh_search_result_related_categories_nonce' );
+	?>
+	<p class="description">
+		<?php esc_html_e( 'Secondary editorial grouping for related content. Does not affect resolver/actions.', 'recycle-helper' ); ?>
+	</p>
+	<?php if ( empty( $terms ) || is_wp_error( $terms ) ) : ?>
+		<p class="description"><?php esc_html_e( 'No editorial categories are available.', 'recycle-helper' ); ?></p>
+	<?php else : ?>
+		<?php foreach ( $terms as $term ) : ?>
+			<label style="display:block;margin:4px 0;">
+				<input type="checkbox" name="rh_search_result_material_category_ids[]" value="<?php echo esc_attr( $term->term_id ); ?>" <?php checked( in_array( (int) $term->term_id, $selected, true ) ); ?>>
+				<?php echo esc_html( $term->name ); ?>
+			</label>
+		<?php endforeach; ?>
+	<?php endif; ?>
+	<?php
+}
+
+function rh_save_search_result_related_categories_meta( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+
+	if ( wp_is_post_revision( $post_id ) || 'search_result' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	if ( ! isset( $_POST['rh_search_result_related_categories_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['rh_search_result_related_categories_nonce'] ) ), 'rh_save_search_result_related_categories' ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$term_ids = array_values( array_filter( array_map( 'absint', (array) ( $_POST['rh_search_result_material_category_ids'] ?? array() ) ) ) );
+	wp_set_object_terms( $post_id, $term_ids, 'material_category', false );
+}
+add_action( 'save_post_search_result', 'rh_save_search_result_related_categories_meta' );
 
 function rh_save_search_result_market_meta( $post_id ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
