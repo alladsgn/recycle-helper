@@ -43,7 +43,7 @@ add_action( 'init', 'rh_register_material_cpt' );
 function rh_register_material_taxonomy() {
 
 	$labels = array(
-		'name'          => __( 'Категории контента / похожих материалов', 'recycle-helper' ),
+		'name'          => __( 'Редакционные категории / похожие материалы', 'recycle-helper' ),
 		'singular_name' => __( 'Категория контента', 'recycle-helper' ),
 		'all_items'     => __( 'Все категории контента', 'recycle-helper' ),
 	);

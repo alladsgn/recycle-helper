@@ -21,7 +21,8 @@ Main fields and relationships:
   hyphens converted to underscores. Examples: `book`, `microwave`,
   `light_bulb`.
 - Categories: taxonomy `rh_item_category`; category codes are stored in term
-  meta as `rh_item_category_code`.
+  meta as `rh_item_category_code`. This is the canonical item/action matching
+  taxonomy.
 - Allowed actions: post meta `rh_item_allowed_actions`, stored as a JSON list
   of action codes such as `GIVE_AWAY`, `SELL`, `RETURN`, `RECYCLE`, `DISPOSE`.
 - Featured image: the canonical item can provide the image for linked
@@ -228,6 +229,8 @@ Current responsibilities:
 
 - Public URL and page template.
 - Language-specific title/content/excerpt.
+- Editorial/content grouping through `material_category`, used for category
+  chips and related content. It does not participate in the action resolver.
 - Editorial warning title/text.
 - Accepts/rejects/tips editorial fields.
 - FAQ rows and FAQ schema output.
@@ -302,6 +305,9 @@ otherwise.
 - `search_result` legacy `disposal_options`.
 - `search_result` legacy `disposal_routes` when no shared local rule set exists.
 - `search_result` legacy `rh_item_category_codes`.
+- `rh_item_category` assignments on `search_result`; in the current
+  architecture they are only a legacy resolver fallback. Canonical item/action
+  matching categories should be edited on `rh_item` and `rh_action_option`.
 - `search_result` action include/exclude overrides.
 - The public `material` CPT and material templates, which are separate from the
   newer canonical `rh_item` model and map material codes.

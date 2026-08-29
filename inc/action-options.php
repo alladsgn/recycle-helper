@@ -272,6 +272,25 @@ function rh_register_action_option_entities() {
 }
 add_action( 'init', 'rh_register_action_option_entities', 11 );
 
+function rh_hide_item_category_taxonomy_from_search_result_admin() {
+	remove_meta_box( 'tagsdiv-rh_item_category', 'search_result', 'side' );
+}
+add_action( 'add_meta_boxes_search_result', 'rh_hide_item_category_taxonomy_from_search_result_admin', 20 );
+
+function rh_remove_item_category_search_result_submenu() {
+	remove_submenu_page( 'edit.php?post_type=search_result', 'edit-tags.php?taxonomy=rh_item_category&post_type=search_result' );
+}
+add_action( 'admin_menu', 'rh_remove_item_category_search_result_submenu', 99 );
+
+function rh_hide_item_category_from_search_result_quick_edit( $show_in_quick_edit, $taxonomy_name, $post_type ) {
+	if ( 'search_result' === $post_type && 'rh_item_category' === $taxonomy_name ) {
+		return false;
+	}
+
+	return $show_in_quick_edit;
+}
+add_filter( 'quick_edit_show_taxonomy', 'rh_hide_item_category_from_search_result_quick_edit', 10, 3 );
+
 function rh_register_action_option_meta() {
 	$provider_fields = array(
 		'provider_key',
