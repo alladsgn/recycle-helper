@@ -511,6 +511,28 @@ function rh_register_search_result_disposal_routes_metabox() {
 }
 add_action( 'add_meta_boxes_search_result', 'rh_register_search_result_disposal_routes_metabox' );
 
+function rh_hide_search_result_jurisdiction_taxonomy_metabox() {
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+
+	remove_meta_box( $taxonomy . 'div', 'search_result', 'side' );
+	remove_meta_box( 'tagsdiv-' . $taxonomy, 'search_result', 'side' );
+}
+add_action( 'add_meta_boxes_search_result', 'rh_hide_search_result_jurisdiction_taxonomy_metabox', 20 );
+
+function rh_hide_search_result_jurisdiction_block_editor_panel() {
+	global $post;
+
+	if ( ! $post || 'search_result' !== get_post_type( $post ) ) {
+		return;
+	}
+
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+	$script = "wp.domReady(function(){if(wp.data&&wp.data.dispatch('core/edit-post')){wp.data.dispatch('core/edit-post').removeEditorPanel('taxonomy-panel-" . esc_js( $taxonomy ) . "');}});";
+
+	wp_add_inline_script( 'wp-edit-post', $script );
+}
+add_action( 'enqueue_block_editor_assets', 'rh_hide_search_result_jurisdiction_block_editor_panel' );
+
 function rh_get_search_result_admin_jurisdiction_context( $post_id ) {
 	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
 	$terms = wp_get_post_terms( (int) $post_id, $taxonomy, array( 'fields' => 'slugs' ) );
@@ -554,6 +576,38 @@ function rh_search_result_matches_effective_jurisdiction( $post_id, $jurisdictio
 	return in_array( $jurisdiction, rh_get_search_result_admin_jurisdiction_slugs( $post_id ), true );
 }
 
+function rh_get_search_result_jurisdiction_terms_for_admin() {
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		)
+	);
+
+	return is_wp_error( $terms ) ? array() : $terms;
+}
+
+function rh_render_search_result_jurisdiction_term_radios( $terms, $selected_slug = '', $parent = 0, $depth = 0 ) {
+	foreach ( $terms as $term ) {
+		if ( (int) $term->parent !== (int) $parent ) {
+			continue;
+		}
+
+		$indent = str_repeat( '&nbsp;&nbsp;&nbsp;', absint( $depth ) );
+		?>
+		<label style="display:block;margin:4px 0;">
+			<?php echo wp_kses_post( $indent ); ?>
+			<input type="radio" name="rh_search_result_jurisdiction_slug" value="<?php echo esc_attr( $term->slug ); ?>" <?php checked( $selected_slug, $term->slug ); ?>>
+			<?php echo esc_html( $term->name . ' (' . $term->slug . ')' ); ?>
+		</label>
+		<?php
+		rh_render_search_result_jurisdiction_term_radios( $terms, $selected_slug, (int) $term->term_id, $depth + 1 );
+	}
+}
+
 function rh_get_search_result_admin_language_label( $post_id ) {
 	if ( function_exists( 'pll_get_post_language' ) ) {
 		$lang = pll_get_post_language( (int) $post_id, 'slug' );
@@ -567,19 +621,33 @@ function rh_get_search_result_admin_language_label( $post_id ) {
 }
 
 function rh_render_search_result_market_metabox( $post ) {
+	wp_nonce_field( 'rh_save_search_result_market', 'rh_search_result_market_nonce' );
+
 	$jurisdiction_context = rh_get_search_result_admin_jurisdiction_context( $post->ID );
 	$jurisdictions = $jurisdiction_context['effective_slugs'];
+	$selected_jurisdiction = $jurisdictions[0] ?? '';
+	$terms = rh_get_search_result_jurisdiction_terms_for_admin();
 	$language = rh_get_search_result_admin_language_label( $post->ID );
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Показывает, для какого рынка и языка подготовлена эта SEO-страница. Изменяйте значения в стандартных блоках WordPress/Polylang.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'Выберите jurisdiction для этой SEO-страницы. Language остаётся независимым и редактируется через Polylang.', 'recycle-helper' ); ?>
 	</p>
+	<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
+		<p class="description" style="color:#b32d2e;">
+			<?php echo esc_html( sprintf( __( 'Jurisdiction не сохранён. Сейчас используется legacy fallback: %s.', 'recycle-helper' ), implode( ', ', $jurisdictions ) ) ); ?>
+		</p>
+	<?php endif; ?>
+	<?php if ( $terms ) : ?>
+		<div>
+			<strong><?php esc_html_e( 'Jurisdiction', 'recycle-helper' ); ?></strong>
+			<?php rh_render_search_result_jurisdiction_term_radios( $terms, $selected_jurisdiction ); ?>
+		</div>
+	<?php else : ?>
+		<p class="description"><?php esc_html_e( 'No jurisdiction terms are available.', 'recycle-helper' ); ?></p>
+	<?php endif; ?>
 	<p>
 		<strong><?php esc_html_e( 'Effective jurisdiction', 'recycle-helper' ); ?></strong><br>
 		<code><?php echo esc_html( implode( ', ', $jurisdictions ) ); ?></code>
-		<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
-			<br><span class="description"><?php esc_html_e( 'Jurisdictions taxonomy is empty; using the current market fallback for legacy compatibility.', 'recycle-helper' ); ?></span>
-		<?php endif; ?>
 	</p>
 	<p>
 		<strong><?php esc_html_e( 'Saved Jurisdictions taxonomy', 'recycle-helper' ); ?></strong><br>
@@ -595,6 +663,35 @@ function rh_render_search_result_market_metabox( $post ) {
 	</p>
 	<?php
 }
+
+function rh_save_search_result_market_meta( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+
+	if ( wp_is_post_revision( $post_id ) || 'search_result' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	if ( ! isset( $_POST['rh_search_result_market_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['rh_search_result_market_nonce'] ) ), 'rh_save_search_result_market' ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+	$jurisdiction = sanitize_title( wp_unslash( $_POST['rh_search_result_jurisdiction_slug'] ?? '' ) );
+	$term = '' !== $jurisdiction ? get_term_by( 'slug', $jurisdiction, $taxonomy ) : false;
+
+	if ( ! $term ) {
+		return;
+	}
+
+	wp_set_object_terms( $post_id, array( (int) $term->term_id ), $taxonomy, false );
+}
+add_action( 'save_post_search_result', 'rh_save_search_result_market_meta' );
 
 function rh_search_result_preview_conditions( $post_id, $jurisdiction = '' ) {
 	$post_id = absint( $post_id );
