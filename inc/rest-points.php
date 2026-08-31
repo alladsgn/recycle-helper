@@ -26,6 +26,7 @@ add_action( 'rest_api_init', 'rh_register_points_route' );
 function rh_handle_points_request( WP_REST_Request $request ) {
 	$category = sanitize_key( $request->get_param( 'category' ) );
 	$lang     = rh_normalize_map_language( $request->get_param( 'lang' ) );
+	$material = rh_normalize_map_material_code( $request->get_param( 'material' ), $lang );
 	$compact  = rest_sanitize_boolean( $request->get_param( 'compact' ) );
 	$ids      = rh_parse_map_point_ids_param( $request->get_param( 'ids' ) );
 	$jurisdiction = function_exists( 'rh_normalize_jurisdiction_slug' )
@@ -48,6 +49,17 @@ function rh_handle_points_request( WP_REST_Request $request ) {
 				$points,
 				static function ( $point ) use ( $category ) {
 					return isset( $point['category'] ) && $point['category'] === $category;
+				}
+			)
+		);
+	}
+
+	if ( $material ) {
+		$points = array_values(
+			array_filter(
+				$points,
+				static function ( $point ) use ( $material ) {
+					return in_array( $material, (array) ( $point['material_codes'] ?? array() ), true );
 				}
 			)
 		);
@@ -440,6 +452,7 @@ function rh_public_point_material_codes( $value ) {
 		'COOKING_OIL - cooking oil'             => 'COOKING_OIL',
 		'CONSTRUCTION - construction waste'     => 'CONSTRUCTION',
 		'METAL - metal waste and items'         => 'METAL',
+		'LAMPS - fluorescent and mercury-containing lamps' => 'LAMPS',
 		'BULKY - bulky waste'                  => 'BULKY',
 		'REUSE - reusable items'                => 'REUSE',
 		'GREEN - garden and green waste'        => 'GREEN',
@@ -458,6 +471,7 @@ function rh_public_point_material_codes( $value ) {
 		'COOKING_OIL'                           => 'COOKING_OIL',
 		'CONSTRUCTION'                          => 'CONSTRUCTION',
 		'METAL'                                 => 'METAL',
+		'LAMPS'                                 => 'LAMPS',
 		'BULKY'                                 => 'BULKY',
 		'REUSE'                                 => 'REUSE',
 		'GREEN'                                 => 'GREEN',
@@ -466,7 +480,7 @@ function rh_public_point_material_codes( $value ) {
 		'HAZARDOUS'                             => 'HAZARDOUS',
 		'TIRES'                                 => 'TIRES',
 	);
-	$allowed_order  = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'METAL', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' );
+	$allowed_order  = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'CONSTRUCTION', 'METAL', 'LAMPS', 'REUSE', 'BULKY', 'ELECTRONICS', 'BATTERIES', 'HAZARDOUS', 'TIRES', 'GREEN' );
 	$found          = array();
 
 	foreach ( rh_parse_point_lines( $value ) as $material ) {
@@ -546,6 +560,8 @@ function rh_public_point_material_label( $material, $lang = '' ) {
 		'CONSTRUCTION'                          => 'CONSTRUCTION',
 		'METAL - metal waste and items'         => 'METAL',
 		'METAL'                                 => 'METAL',
+		'LAMPS - fluorescent and mercury-containing lamps' => 'LAMPS',
+		'LAMPS'                                 => 'LAMPS',
 		'BULKY - bulky waste'                  => 'BULKY',
 		'BULKY'                                 => 'BULKY',
 		'REUSE - reusable items'                => 'REUSE',
@@ -619,6 +635,12 @@ function rh_public_point_material_label( $material, $lang = '' ) {
 			'lt' => 'Metalo atliekos ir gaminiai',
 			'en' => 'Metal waste and items',
 			'uk' => 'Металеві відходи та вироби',
+		),
+		'LAMPS' => array(
+			'ru' => 'Люминесцентные и ртутьсодержащие лампы',
+			'lt' => 'Dienos šviesos ir gyvsidabrio turinčios lempos',
+			'en' => 'Fluorescent and mercury-containing lamps',
+			'uk' => 'Люмінесцентні та ртутьвмісні лампи',
 		),
 		'BULKY' => array(
 			'ru' => 'Крупногабаритные отходы',

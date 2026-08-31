@@ -45,6 +45,7 @@ function rh_points_import_page() {
 	$bulky_preflight   = rh_read_vilnius_gis_bulky_source();
 	$green_preflight   = rh_read_atvr_vaatc_green_snapshot();
 	$electronics_preflight = rh_read_atvr_vaatc_electronics_snapshot();
+	$lamps_preflight = rh_read_atvr_vaatc_lamps_snapshot();
 	$batteries_preflight = rh_read_atvr_vaatc_batteries_snapshot();
 	$hazardous_preflight = rh_read_atvr_vaatc_hazardous_snapshot();
 	$tires_preflight = rh_read_atvr_vaatc_tires_snapshot();
@@ -285,6 +286,37 @@ function rh_points_import_page() {
 				<input type="hidden" name="mode" value="import">
 				<?php wp_nonce_field( 'rh_import_atvr_vaatc_electronics' ); ?>
 				<?php submit_button( 'Import / update ELECTRONICS', 'primary', 'submit', false ); ?>
+			</form>
+		</div>
+		<div class="card" style="max-width: 760px;">
+			<h2>ATVR / VAATC — лампы</h2>
+			<?php if ( is_wp_error( $lamps_preflight ) ) : ?>
+				<p><?php echo esc_html( $lamps_preflight->get_error_message() ); ?></p>
+			<?php else : ?>
+				<ul>
+					<li><?php echo esc_html( sprintf( 'Source CSV: %s', ! empty( $lamps_preflight['file_exists'] ) ? 'найден' : 'не найден' ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Records: %d', (int) $lamps_preflight['records'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Whitelisted PUBLIC DGAS: %d', (int) $lamps_preflight['whitelisted_public_dgas'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Valid: %d', (int) $lamps_preflight['valid'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Invalid: %d', (int) $lamps_preflight['invalid'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Matched existing points: %d', (int) $lamps_preflight['matched_existing_points'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'New physical points: %d', (int) $lamps_preflight['new_physical_points'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Skipped not-whitelisted: %d', (int) $lamps_preflight['skipped_not_whitelisted'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Дата изменения файла: %s', $lamps_preflight['file_mtime_label'] ) ); ?></li>
+					<li><?php echo esc_html( sprintf( 'Последний успешный импорт: %s', get_option( 'rh_atvr_vaatc_lamps_last_import_date', '—' ) ?: '—' ) ); ?></li>
+				</ul>
+			<?php endif; ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline-block; margin-right: 8px;">
+				<input type="hidden" name="action" value="rh_import_atvr_vaatc_lamps">
+				<input type="hidden" name="mode" value="dry_run">
+				<?php wp_nonce_field( 'rh_import_atvr_vaatc_lamps' ); ?>
+				<?php submit_button( 'Dry-run', 'secondary', 'submit', false ); ?>
+			</form>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display: inline-block;">
+				<input type="hidden" name="action" value="rh_import_atvr_vaatc_lamps">
+				<input type="hidden" name="mode" value="import">
+				<?php wp_nonce_field( 'rh_import_atvr_vaatc_lamps' ); ?>
+				<?php submit_button( 'Import / update LAMPS', 'primary', 'submit', false ); ?>
 			</form>
 		</div>
 		<div class="card" style="max-width: 760px;">
@@ -760,6 +792,56 @@ function rh_handle_atvr_vaatc_electronics_import() {
 	exit;
 }
 add_action( 'admin_post_rh_import_atvr_vaatc_electronics', 'rh_handle_atvr_vaatc_electronics_import' );
+
+function rh_handle_atvr_vaatc_lamps_import() {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+	}
+
+	check_admin_referer( 'rh_import_atvr_vaatc_lamps' );
+
+	$mode    = sanitize_key( $_POST['mode'] ?? 'dry_run' );
+	$dry_run = 'import' !== $mode;
+	$result  = rh_import_atvr_vaatc_lamps_points( $dry_run );
+
+	if ( is_wp_error( $result ) ) {
+		$message = $result->get_error_message();
+		$errors  = array( $message );
+	} else {
+		$mode_label = $dry_run ? 'dry-run' : 'import';
+		$message = sprintf(
+			'ATVR / VAATC lamps %1$s: records %2$d, whitelisted PUBLIC DGAS %3$d, valid %4$d, matched existing %5$d, new physical points %6$d, enriched existing %7$d, new assignments %8$d, unchanged assignments %9$d, skipped not-whitelisted %10$d, source refs created %11$d, updated %12$d, unchanged %13$d, errors %14$d.',
+			$mode_label,
+			(int) $result['records'],
+			(int) $result['whitelisted_public_dgas'],
+			(int) $result['valid'],
+			(int) $result['matched_existing_points'],
+			(int) $result['new_physical_points'],
+			(int) $result['enriched_existing'],
+			(int) $result['new_assignments'],
+			(int) $result['unchanged_assignments'],
+			(int) $result['skipped_not_whitelisted'],
+			(int) $result['source_refs_created'],
+			(int) $result['source_refs_updated'],
+			(int) $result['source_refs_unchanged'],
+			count( $result['errors'] )
+		);
+		$errors = array_slice( array_merge( $result['errors'], $result['warnings'] ), 0, 20 );
+	}
+
+	set_transient(
+		'rh_points_import_result_' . get_current_user_id(),
+		array(
+			'message' => $message,
+			'errors'  => $errors,
+		),
+		60
+	);
+
+	wp_safe_redirect( admin_url( 'edit.php?post_type=rh_point&page=rh-points-import' ) );
+	exit;
+}
+add_action( 'admin_post_rh_import_atvr_vaatc_lamps', 'rh_handle_atvr_vaatc_lamps_import' );
 
 function rh_handle_atvr_vaatc_batteries_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
@@ -3603,6 +3685,14 @@ function rh_atvr_vaatc_electronics_source_url() {
 	return 'https://data.gov.lt/datasets/3840/';
 }
 
+function rh_atvr_vaatc_lamps_source_csv_file_path() {
+	return rh_atvr_vaatc_paper_source_csv_file_path();
+}
+
+function rh_atvr_vaatc_lamps_source_url() {
+	return 'https://data.gov.lt/datasets/3840/';
+}
+
 function rh_point_material_lines_include( $materials, $needle ) {
 	$needle = strtoupper( trim( (string) $needle ) );
 
@@ -3632,6 +3722,10 @@ function rh_atvr_vaatc_construction_matched_metal_codes( $codes ) {
 	$metal_codes = rh_atvr_vaatc_construction_metal_waste_codes();
 
 	return array_values( array_intersect( $codes, $metal_codes ) );
+}
+
+function rh_atvr_vaatc_lamp_waste_codes() {
+	return array( '20 01 21' );
 }
 
 function rh_atvr_vaatc_public_dgas_is_vilnius_city_facility( $item, $public_facility = array() ) {
@@ -3917,6 +4011,7 @@ function rh_find_atvr_public_dgas_point_id( $facility_id, $public_address = '' )
 				array( 'key' => 'point_import_id', 'value' => 'atvr:' . $facility_id ),
 				array( 'key' => 'point_atvr_facility_id', 'value' => $facility_id ),
 				array( 'key' => 'point_atvr_electronics_facility_id', 'value' => $facility_id ),
+				array( 'key' => 'point_atvr_lamps_facility_id', 'value' => $facility_id ),
 				array( 'key' => 'point_atvr_batteries_facility_id', 'value' => $facility_id ),
 				array( 'key' => 'point_atvr_hazardous_facility_id', 'value' => $facility_id ),
 				array( 'key' => 'point_atvr_tires_facility_id', 'value' => $facility_id ),
@@ -4109,6 +4204,41 @@ function rh_prepare_atvr_vaatc_public_dgas_service_item( $item, $index, $categor
 			'point_atvr_electronics_lng' => (string) (float) $lng,
 			'point_atvr_electronics_source_dataset' => 'ATVR dataset 3840',
 			'point_atvr_electronics_license' => 'CC BY 4.0',
+		);
+	} elseif ( 'LAMPS' === $category ) {
+		$codes = rh_atvr_vaatc_snapshot_string_list( $item['lamp_codes'] ?? array() );
+
+		if ( empty( $codes ) || array_diff( $codes, rh_atvr_vaatc_lamp_waste_codes() ) ) {
+			return new WP_Error( 'rh_atvr_public_dgas_lamp_codes', sprintf( 'Facility %s has unexpected lamp waste codes.', $facility_id ) );
+		}
+
+		$service_ref = array(
+			'lamp_codes' => $codes,
+			'waste_names' => $waste_names,
+			'valid_from' => $valid_from,
+			'valid_until' => $valid_until,
+			'operator' => trim( (string) ( $item['operator'] ?? 'VAATC' ) ),
+			'operator_legal_code' => trim( (string) ( $item['operator_legal_code'] ?? '' ) ),
+			'source_dataset' => 'ATVR dataset 3840',
+			'license' => 'CC BY 4.0',
+			'semantic_note' => 'ATVR code 20 01 21 confirms fluorescent and mercury-containing lamps; it does not by itself confirm LED, incandescent, or halogen lamp acceptance.',
+		);
+		$private_meta = array(
+			'point_atvr_lamps_facility_id' => $facility_id,
+			'point_atvr_lamps_codes' => implode( "\n", $codes ),
+			'point_atvr_lamps_waste_names' => wp_json_encode( $waste_names, JSON_UNESCAPED_UNICODE ),
+			'point_atvr_lamps_valid_from' => wp_json_encode( $valid_from, JSON_UNESCAPED_UNICODE ),
+			'point_atvr_lamps_valid_until' => wp_json_encode( $valid_until, JSON_UNESCAPED_UNICODE ),
+			'point_atvr_lamps_operator' => trim( (string) ( $item['operator'] ?? 'VAATC' ) ),
+			'point_atvr_lamps_operator_legal_code' => trim( (string) ( $item['operator_legal_code'] ?? '' ) ),
+			'point_atvr_lamps_status' => implode( "\n", $statuses ),
+			'point_atvr_lamps_raw_address' => trim( (string) ( $item['address'] ?? ( $item['atvr_address'] ?? '' ) ) ),
+			'point_atvr_lamps_lat' => (string) (float) $lat,
+			'point_atvr_lamps_lng' => (string) (float) $lng,
+			'point_atvr_lamps_source_file' => trim( (string) ( $item['source_file'] ?? 'atvr-patvirtinta-atlieka.csv' ) ),
+			'point_atvr_lamps_source_dataset' => 'ATVR dataset 3840',
+			'point_atvr_lamps_license' => 'CC BY 4.0',
+			'point_atvr_lamps_semantic_note' => '20 01 21 confirms fluorescent and mercury-containing lamps only.',
 		);
 	} elseif ( 'HAZARDOUS' === $category ) {
 		$codes            = rh_atvr_vaatc_snapshot_string_list( $item['hazardous_codes'] ?? array() );
@@ -4379,6 +4509,10 @@ function rh_read_atvr_vaatc_public_dgas_service_snapshot( $category, $file_path 
 		return rh_read_atvr_vaatc_paper_snapshot();
 	}
 
+	if ( 'LAMPS' === $category && ! $file_path ) {
+		return rh_read_atvr_vaatc_lamps_snapshot();
+	}
+
 	if ( ! $file_path ) {
 		if ( 'BATTERIES' === $category ) {
 			$file_path = rh_atvr_vaatc_batteries_snapshot_file_path();
@@ -4545,6 +4679,225 @@ function rh_atvr_snapshot_add_value( &$target, $key, $value ) {
 		$target[ $key ][] = $value;
 		sort( $target[ $key ] );
 	}
+}
+
+function rh_read_atvr_vaatc_lamps_snapshot( $file_path = '' ) {
+	if ( $file_path ) {
+		return rh_read_atvr_vaatc_public_dgas_service_snapshot( 'LAMPS', $file_path );
+	}
+
+	$csv_path = rh_atvr_vaatc_lamps_source_csv_file_path();
+
+	if ( '' === $csv_path || ! file_exists( $csv_path ) || ! is_readable( $csv_path ) ) {
+		return new WP_Error( 'rh_atvr_public_dgas_lamps_csv_missing', 'Файл wp-content/uploads/imports/atvr-patvirtinta-atlieka.csv не найден или не читается.' );
+	}
+
+	$whitelist = rh_read_atvr_vaatc_public_dgas_whitelist();
+
+	if ( is_wp_error( $whitelist ) ) {
+		return $whitelist;
+	}
+
+	$handle = fopen( $csv_path, 'rb' );
+
+	if ( ! $handle ) {
+		return new WP_Error( 'rh_atvr_public_dgas_lamps_csv_open', 'Не удалось открыть atvr-patvirtinta-atlieka.csv.' );
+	}
+
+	$headers = fgetcsv( $handle );
+
+	if ( ! is_array( $headers ) || empty( $headers ) ) {
+		fclose( $handle );
+		return new WP_Error( 'rh_atvr_public_dgas_lamps_csv_headers', 'Не удалось прочитать заголовки atvr-patvirtinta-atlieka.csv.' );
+	}
+
+	$headers    = array_map( 'trim', $headers );
+	$headers[0] = preg_replace( '/^\xEF\xBB\xBF/', '', $headers[0] );
+	$lamp_codes = rh_atvr_vaatc_lamp_waste_codes();
+	$items      = array();
+	$errors     = array();
+
+	while ( false !== ( $values = fgetcsv( $handle ) ) ) {
+		if ( count( $values ) === 1 && '' === trim( (string) $values[0] ) ) {
+			continue;
+		}
+
+		$row = array();
+
+		foreach ( $headers as $index => $header ) {
+			$row[ $header ] = isset( $values[ $index ] ) ? trim( (string) $values[ $index ] ) : '';
+		}
+
+		$facility_id = trim( (string) ( $row['tvarkymo_vietos_numeris_atvr_sistemoje'] ?? '' ) );
+		$code        = rh_normalize_waste_code( $row['atliekos_kodas'] ?? '' );
+
+		if ( '' === $facility_id || ! isset( $whitelist['items'][ $facility_id ] ) || ! in_array( $code, $lamp_codes, true ) ) {
+			continue;
+		}
+
+		if ( '181705485' !== trim( (string) ( $row['tvarkytojo_juridinio_asmens_kodas'] ?? '' ) ) ) {
+			continue;
+		}
+
+		if ( 'Patvirtinta' !== trim( (string) ( $row['tvarkymo_vietos_busena'] ?? '' ) ) ) {
+			continue;
+		}
+
+		$valid_until = trim( (string) ( $row['iki_kada_atliekos_patvirtintos'] ?? '' ) );
+
+		if ( '' !== $valid_until ) {
+			$valid_until_ts = strtotime( $valid_until );
+
+			if ( ! $valid_until_ts || $valid_until_ts < current_time( 'timestamp' ) ) {
+				continue;
+			}
+		}
+
+		$public_facility = $whitelist['items'][ $facility_id ];
+		$existing_id     = rh_find_atvr_public_dgas_point_id( $facility_id, $public_facility['public_address'] );
+
+		if ( is_wp_error( $existing_id ) ) {
+			$errors[] = $existing_id->get_error_message();
+			continue;
+		}
+
+		if ( ! isset( $items[ $facility_id ] ) ) {
+			$coords = rh_atvr_lks_point_to_wgs84( $row['tvarkymo_vietos_koordinates_lks'] ?? '' );
+			$lat    = isset( $public_facility['lat'] ) ? (float) $public_facility['lat'] : null;
+			$lng    = isset( $public_facility['lng'] ) ? (float) $public_facility['lng'] : null;
+
+			if ( ! is_wp_error( $coords ) && rh_is_lithuania_wgs84( $coords['lat'], $coords['lng'] ) ) {
+				$lat = (float) $coords['lat'];
+				$lng = (float) $coords['lng'];
+			}
+
+			$items[ $facility_id ] = array(
+				'atvr_facility_id' => $facility_id,
+				'atvr_name' => trim( (string) ( $row['tvarkymo_vietos_pavadinimas'] ?? ( $public_facility['atvr_name'] ?? '' ) ) ),
+				'address' => trim( (string) ( $row['tvarkymo_vietos_adresas'] ?? ( $public_facility['atvr_address'] ?? '' ) ) ),
+				'atvr_address' => trim( (string) ( $row['tvarkymo_vietos_adresas'] ?? ( $public_facility['atvr_address'] ?? '' ) ) ),
+				'public_address' => trim( (string) $public_facility['public_address'] ),
+				'lat' => $lat,
+				'lng' => $lng,
+				'category' => 'LAMPS',
+				'operator' => 'VAATC',
+				'operator_legal_code' => '181705485',
+				'source' => 'atvr',
+				'source_dataset' => 'ATVR dataset 3840',
+				'source_file' => 'atvr-patvirtinta-atlieka.csv',
+				'provider' => 'Aplinkos apsaugos agentūra',
+				'license' => 'CC BY 4.0',
+				'public_facility_whitelist' => 'vaatc-public-dgas.json',
+				'status' => array(),
+				'original_lks' => trim( (string) ( $row['tvarkymo_vietos_koordinates_lks'] ?? '' ) ),
+				'coordinate_accuracy' => trim( (string) ( $row['tvarkymo_vietos_tikslumas_balais'] ?? '' ) ),
+				'waste_names' => array(),
+				'valid_from' => array(),
+				'valid_until' => array(),
+				'lamp_codes' => array(),
+			);
+		}
+
+		if ( ! in_array( 'Patvirtinta', $items[ $facility_id ]['status'], true ) ) {
+			$items[ $facility_id ]['status'][] = 'Patvirtinta';
+		}
+
+		if ( ! in_array( $code, $items[ $facility_id ]['lamp_codes'], true ) ) {
+			$items[ $facility_id ]['lamp_codes'][] = $code;
+			sort( $items[ $facility_id ]['lamp_codes'] );
+		}
+
+		$items[ $facility_id ]['waste_names'][ $code ] = trim( (string) ( $row['atliekos_pavadinimas'] ?? '' ) );
+		rh_atvr_snapshot_add_value( $items[ $facility_id ]['valid_from'], $code, $row['nuo_kada_atliekos_patvirtintos'] ?? '' );
+		rh_atvr_snapshot_add_value( $items[ $facility_id ]['valid_until'], $code, $valid_until );
+	}
+
+	fclose( $handle );
+
+	if ( $errors ) {
+		return new WP_Error( 'rh_atvr_public_dgas_lamps_preflight_failed', implode( ' ', array_slice( $errors, 0, 8 ) ) );
+	}
+
+	ksort( $items );
+
+	$data = array(
+		'metadata' => array(
+			'source' => 'atvr',
+			'source_dataset' => 'ATVR dataset 3840',
+			'source_file' => 'atvr-patvirtinta-atlieka.csv',
+			'provider' => 'Aplinkos apsaugos agentūra',
+			'license' => 'CC BY 4.0',
+			'operator' => 'VAATC',
+			'operator_legal_code' => '181705485',
+			'public_facility_whitelist' => 'vaatc-public-dgas.json',
+			'public_dgas_whitelist_count' => (int) $whitelist['count'],
+			'category' => 'LAMPS',
+			'count' => count( $items ),
+			'lamp_codes' => $lamp_codes,
+			'semantic_note' => '20 01 21 confirms fluorescent and mercury-containing lamps only.',
+		),
+		'items' => array_values( $items ),
+	);
+
+	$stats = array(
+		'file_exists' => true,
+		'file_path' => $csv_path,
+		'file_mtime' => filemtime( $csv_path ),
+		'file_mtime_label' => date_i18n( get_option( 'date_format' ) . ' H:i', filemtime( $csv_path ) ),
+		'records' => count( $data['items'] ),
+		'whitelisted_public_dgas' => (int) $whitelist['count'],
+		'valid' => 0,
+		'invalid' => 0,
+		'matched_existing_points' => 0,
+		'new_physical_points' => 0,
+		'skipped_not_whitelisted' => 0,
+		'skipped' => 0,
+		'errors' => array(),
+		'warnings' => array(),
+		'points_data' => array(),
+		'metadata' => $data['metadata'],
+		'whitelist_metadata' => $whitelist['metadata'],
+	);
+	$seen = array();
+
+	foreach ( $data['items'] as $index => $item ) {
+		$prepared = rh_prepare_atvr_vaatc_public_dgas_service_item( $item, $index, 'LAMPS', $whitelist['items'] );
+
+		if ( is_wp_error( $prepared ) ) {
+			$stats['invalid']++;
+			$stats['skipped']++;
+			$stats['errors'][] = $prepared->get_error_message();
+			continue;
+		}
+
+		if ( isset( $seen[ $prepared['facility_id'] ] ) ) {
+			$stats['invalid']++;
+			$stats['skipped']++;
+			$stats['errors'][] = sprintf( 'Snapshot has duplicate facility ID: %s.', $prepared['facility_id'] );
+			continue;
+		}
+
+		$seen[ $prepared['facility_id'] ] = true;
+		$stats['valid']++;
+
+		if ( $prepared['post_id'] ) {
+			$stats['matched_existing_points']++;
+		} else {
+			$stats['new_physical_points']++;
+		}
+
+		foreach ( $prepared['warnings'] as $warning ) {
+			$stats['warnings'][] = $warning;
+		}
+
+		$stats['points_data'][] = $prepared;
+	}
+
+	if ( $stats['errors'] ) {
+		return new WP_Error( 'rh_atvr_public_dgas_snapshot_preflight_failed', sprintf( 'Preflight ATVR / VAATC lamps не пройден: %s', implode( ' ', array_slice( $stats['errors'], 0, 8 ) ) ) );
+	}
+
+	return $stats;
 }
 
 function rh_read_atvr_vaatc_paper_snapshot( $file_path = '' ) {
@@ -4879,7 +5232,7 @@ function rh_import_atvr_vaatc_public_dgas_service_points( $category, $dry_run = 
 		return $source;
 	}
 
-	if ( in_array( $category, array( 'HAZARDOUS', 'TIRES', 'CONSTRUCTION', 'COOKING_OIL', 'PAPER' ), true ) && ! $dry_run && ! empty( $source['new_physical_points'] ) ) {
+	if ( in_array( $category, array( 'HAZARDOUS', 'TIRES', 'CONSTRUCTION', 'COOKING_OIL', 'PAPER', 'LAMPS' ), true ) && ! $dry_run && ! empty( $source['new_physical_points'] ) ) {
 		$missing = array();
 
 		foreach ( $source['points_data'] as $point ) {
@@ -4995,6 +5348,9 @@ function rh_import_atvr_vaatc_public_dgas_service_points( $category, $dry_run = 
 		} elseif ( 'ELECTRONICS' === $category ) {
 			update_option( 'rh_atvr_vaatc_electronics_last_import_date', current_time( 'Y-m-d' ), false );
 			update_option( 'rh_atvr_vaatc_electronics_last_source_file_mtime', (string) $source['file_mtime'], false );
+		} elseif ( 'LAMPS' === $category ) {
+			update_option( 'rh_atvr_vaatc_lamps_last_import_date', current_time( 'Y-m-d' ), false );
+			update_option( 'rh_atvr_vaatc_lamps_last_source_file_mtime', (string) $source['file_mtime'], false );
 		} elseif ( 'HAZARDOUS' === $category ) {
 			update_option( 'rh_atvr_vaatc_hazardous_last_import_date', current_time( 'Y-m-d' ), false );
 			update_option( 'rh_atvr_vaatc_hazardous_last_source_file_mtime', (string) $source['file_mtime'], false );
@@ -5020,6 +5376,10 @@ function rh_import_atvr_vaatc_public_dgas_service_points( $category, $dry_run = 
 
 function rh_import_atvr_vaatc_electronics_points( $dry_run = true, $file_path = '' ) {
 	return rh_import_atvr_vaatc_public_dgas_service_points( 'ELECTRONICS', $dry_run, $file_path );
+}
+
+function rh_import_atvr_vaatc_lamps_points( $dry_run = true, $file_path = '' ) {
+	return rh_import_atvr_vaatc_public_dgas_service_points( 'LAMPS', $dry_run, $file_path );
 }
 
 function rh_import_atvr_vaatc_batteries_points( $dry_run = true, $file_path = '' ) {

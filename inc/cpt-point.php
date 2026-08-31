@@ -245,6 +245,10 @@ function rh_point_material_tokens( $materials ) {
 		$tokens[] = 'METAL';
 	}
 
+	if ( false !== stripos( $materials, 'LAMPS' ) ) {
+		$tokens[] = 'LAMPS';
+	}
+
 	if ( false !== stripos( $materials, 'BULKY' ) ) {
 		$tokens[] = 'BULKY';
 	}
@@ -314,7 +318,7 @@ function rh_point_material_meta_query_for_filter( $filter ) {
 					'compare' => 'LIKE',
 				),
 			),
-				rh_point_material_meta_not_contains_any( array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'METAL', 'BULKY', 'REUSE', 'GREEN', 'ELECTRONICS', 'BATTERIES' ) )
+				rh_point_material_meta_not_contains_any( array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL', 'FOOD', 'TEXTILE', 'COOKING_OIL', 'METAL', 'LAMPS', 'BULKY', 'REUSE', 'GREEN', 'ELECTRONICS', 'BATTERIES' ) )
 		);
 	}
 
@@ -327,6 +331,7 @@ function rh_point_material_meta_query_for_filter( $filter ) {
 		'sorting' => array( 'PAPER', 'PACKAGING', 'PLASTIC', 'POP-PET', 'STIKL' ),
 		'textile' => array( 'TEXTILE' ),
 		'metal'   => array( 'METAL' ),
+		'lamps'   => array( 'LAMPS' ),
 		'bulky'   => array( 'BULKY' ),
 		'reuse'   => array( 'REUSE' ),
 		'green'   => array( 'GREEN' ),
@@ -358,6 +363,7 @@ function rh_get_points_last_import_date_label() {
 			get_option( 'rh_vilnius_gis_bulky_last_import_date', '' ),
 			get_option( 'rh_atvr_vaatc_green_last_import_date', '' ),
 			get_option( 'rh_atvr_vaatc_electronics_last_import_date', '' ),
+			get_option( 'rh_atvr_vaatc_lamps_last_import_date', '' ),
 			get_option( 'rh_atvr_vaatc_batteries_last_import_date', '' ),
 		),
 		static function ( $date ) {
