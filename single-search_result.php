@@ -582,10 +582,6 @@ if ( ! function_exists( 'rh_search_result_render_action_state' ) ) {
 									aria-labelledby="<?php echo esc_attr( $tab_id ); ?>"
 								<?php endif; ?>
 							>
-								<?php if ( ! $use_action_tabs ) : ?>
-									<h2><?php echo esc_html( $section['label'] ); ?></h2>
-								<?php endif; ?>
-
 								<?php if ( 'disposal' === $section['type'] ) : ?>
 									<div class="rh-disposal-options rh-disposal-options--routes">
 										<?php foreach ( $disposal_cards as $route ) : ?>
