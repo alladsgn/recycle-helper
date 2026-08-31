@@ -104,6 +104,75 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
+	function initSearchVariantSelector() {
+		document.querySelectorAll('[data-search-variant-selector]').forEach(function (selector) {
+			var buttons = Array.prototype.slice.call(selector.querySelectorAll('[data-search-variant-button]'));
+			var template = selector.closest('.rh-search-template');
+			var results = template ? template.querySelector('[data-search-variant-results]') : null;
+			var panels = results ? Array.prototype.slice.call(results.querySelectorAll('[data-search-variant-panel]')) : [];
+
+			if (buttons.length < 2 || !results || panels.length < 2) {
+				return;
+			}
+
+			function activateVariant(nextButton, shouldFocus) {
+				var variant = nextButton.getAttribute('data-variant') || '';
+
+				buttons.forEach(function (button) {
+					var isActive = button === nextButton;
+					button.classList.toggle('is-active', isActive);
+					button.setAttribute('aria-checked', isActive ? 'true' : 'false');
+					button.setAttribute('tabindex', isActive ? '0' : '-1');
+				});
+
+				panels.forEach(function (panel) {
+					var isActive = panel.getAttribute('data-search-variant-panel') === variant;
+					panel.classList.toggle('is-active', isActive);
+					panel.hidden = !isActive;
+				});
+
+				results.setAttribute('data-selected-variant', variant);
+
+				if (shouldFocus) {
+					nextButton.focus();
+				}
+
+				window.setTimeout(function () {
+					window.dispatchEvent(new Event('resize'));
+				}, 0);
+			}
+
+			buttons.forEach(function (button, index) {
+				button.addEventListener('click', function () {
+					activateVariant(button, false);
+				});
+
+				button.addEventListener('keydown', function (event) {
+					var nextIndex = index;
+
+					if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+						nextIndex = (index + 1) % buttons.length;
+					} else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+						nextIndex = (index - 1 + buttons.length) % buttons.length;
+					} else if (event.key === 'Home') {
+						nextIndex = 0;
+					} else if (event.key === 'End') {
+						nextIndex = buttons.length - 1;
+					} else {
+						return;
+					}
+
+					event.preventDefault();
+					activateVariant(buttons[nextIndex], true);
+				});
+			});
+
+			activateVariant(buttons.find(function (button) {
+				return button.classList.contains('is-active');
+			}) || buttons[0], false);
+		});
+	}
+
 	function getHeroWordWidth(word) {
 		var styles = window.getComputedStyle(heroWord);
 		heroWordMeasure.textContent = word;
@@ -167,6 +236,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 
 	initActionTabs();
+	initSearchVariantSelector();
 	initMapAnchorScroll();
 
 	function updateCategoryRail() {
