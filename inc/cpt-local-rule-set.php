@@ -346,6 +346,28 @@ function rh_register_local_rule_set_metaboxes() {
 }
 add_action( 'add_meta_boxes_' . 'rh_local_rule_set', 'rh_register_local_rule_set_metaboxes' );
 
+function rh_hide_local_rule_set_jurisdiction_taxonomy_metabox() {
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+
+	remove_meta_box( $taxonomy . 'div', rh_local_rule_set_post_type(), 'side' );
+	remove_meta_box( 'tagsdiv-' . $taxonomy, rh_local_rule_set_post_type(), 'side' );
+}
+add_action( 'add_meta_boxes_' . 'rh_local_rule_set', 'rh_hide_local_rule_set_jurisdiction_taxonomy_metabox', 20 );
+
+function rh_hide_local_rule_set_jurisdiction_block_editor_panel() {
+	global $post;
+
+	if ( ! $post || rh_local_rule_set_post_type() !== get_post_type( $post ) ) {
+		return;
+	}
+
+	$taxonomy = function_exists( 'rh_jurisdiction_taxonomy' ) ? rh_jurisdiction_taxonomy() : 'rh_jurisdiction';
+	$script = 'wp.domReady(function(){if(wp.data&&wp.data.dispatch("core/edit-post")){wp.data.dispatch("core/edit-post").removeEditorPanel("taxonomy-panel-' . esc_js( $taxonomy ) . '");}});';
+
+	wp_add_inline_script( 'wp-edit-post', $script );
+}
+add_action( 'enqueue_block_editor_assets', 'rh_hide_local_rule_set_jurisdiction_block_editor_panel' );
+
 function rh_render_local_rule_set_details_metabox( $post ) {
 	wp_nonce_field( 'rh_save_local_rule_set_meta', 'rh_local_rule_set_meta_nonce' );
 
