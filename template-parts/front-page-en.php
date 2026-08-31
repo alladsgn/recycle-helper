@@ -140,50 +140,20 @@ $deposit_url   = rh_localized_url( '/bottle-deposit/' );
 			<h4>Explore containers, bulky waste sites, electronics points, textile containers, battery points and return machines in Vilnius.</h4>
 		</header>
 
-		<div class="rh-map-preview__filters" aria-label="Map categories">
-			<span>Batteries</span>
-			<span>Textiles</span>
-			<span>Electronics</span>
-			<span>Bulky waste</span>
-			<span>Deposit</span>
-			<span>Containers</span>
-		</div>
-
-		<div class="rh-map-preview__body">
-			<div class="rh-map-preview__visual" aria-label="Collection point map preview">
-				<span class="rh-map-pin rh-map-pin--lg" aria-hidden="true"></span>
-				<span class="rh-map-pin rh-map-pin--sm rh-map-pin--one" aria-hidden="true"></span>
-				<span class="rh-map-pin rh-map-pin--sm rh-map-pin--two" aria-hidden="true"></span>
-				<span class="rh-map-pin rh-map-pin--sm rh-map-pin--three" aria-hidden="true"></span>
-				<span class="rh-map-preview__caption">Interactive collection point map</span>
-			</div>
-
-			<aside class="rh-nearby">
-				<h4>Near you</h4>
-				<div class="rh-nearby__item">
-					<span>
-						<strong>Electronics drop-off point</strong>
-						<small>EMP</small>
-					</span>
-					<em>1.2 km</em>
-				</div>
-				<div class="rh-nearby__item">
-					<span>
-						<strong>Textile container</strong>
-						<small>Humana</small>
-					</span>
-					<em>850 m</em>
-				</div>
-				<div class="rh-nearby__item">
-					<span>
-						<strong>Deposit return machine</strong>
-						<small>Deposit</small>
-					</span>
-					<em>400 m</em>
-				</div>
-				<a href="<?php echo esc_url( $map_url ); ?>">Show all →</a>
-			</aside>
-		</div>
+		<?php
+		get_template_part(
+			'template-parts/map/map-component',
+			null,
+			array(
+				'mode'                   => 'home',
+				'default_material'       => 'all',
+				'default_category'       => 'all',
+				'show_material_filters'  => true,
+				'show_point_type_filter' => false,
+				'lock_material'          => false,
+			)
+		);
+		?>
 
 		<a href="<?php echo esc_url( $map_url ); ?>" class="rh-map-preview__button">
 			<span>Open the map</span>

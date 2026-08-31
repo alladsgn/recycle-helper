@@ -80,6 +80,7 @@ if ( 'search_result' === get_post_type( $material_id ) && function_exists( 'rh_g
 			echo wp_get_attachment_image(
 				$thumbnail_id,
 				'medium_large',
+				false,
 				array(
 					'class'   => 'rh-material-card__image',
 					'loading' => 'lazy',

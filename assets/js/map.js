@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		function setCurrentMaterial(material, options) {
 			var nextMaterial = normalizeMaterial(material || 'all');
 			if (lockMaterial && nextMaterial !== currentMaterial) return;
+			var shouldLoadAllPointTypes = !pointTypeSelect && currentCategory !== 'all' && nextMaterial !== currentMaterial;
 
 			currentMaterial = nextMaterial;
 			updateActiveMaterialButtons();
@@ -197,6 +198,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			if (!options || !options.keepMenuOpen) {
 				setMoreMenuOpen(false);
+			}
+
+			if (shouldLoadAllPointTypes) {
+				loadPoints('all');
+				return;
 			}
 
 			applyFilters({ fitToResults: currentMaterial !== 'all' });

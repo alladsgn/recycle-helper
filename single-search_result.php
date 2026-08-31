@@ -64,12 +64,6 @@ if ( ! function_exists( 'rh_search_result_text' ) ) {
 				'en' => 'Where to drop off or dispose',
 				'uk' => 'Куди здати або викинути',
 			),
-			'map_section_title' => array(
-				'ru' => 'Что можно сдать',
-				'lt' => 'Ką galima priduoti',
-				'en' => 'What you can drop off',
-				'uk' => 'Що можна здати',
-			),
 			'map_cta' => array(
 				'ru' => 'Показать на карте',
 				'lt' => 'Rodyti žemėlapyje',
@@ -612,19 +606,21 @@ while ( have_posts() ) :
 											$route_description = ! empty( $route['is_legacy'] ) ? ( $route['description'] ?? '' ) : '';
 											?>
 											<article class="rh-disposal-card rh-disposal-card--route<?php echo 'recommended' === $route_status ? ' is-recommended' : ''; ?>">
-												<div class="rh-disposal-card__top">
-													<?php if ( $route_material ) : ?>
-														<span class="rh-disposal-card__material" style="--rh-material-color: <?php echo esc_attr( $route_material['color'] ?? '' ); ?>; --rh-material-bg: <?php echo esc_attr( $route_material['background'] ?? '' ); ?>;">
-															<?php if ( ! empty( $route_material['icon_url'] ) ) : ?>
-																<img src="<?php echo esc_url( $route_material['icon_url'] ); ?>" alt="" aria-hidden="true">
-															<?php else : ?>
-																<span aria-hidden="true"></span>
-															<?php endif; ?>
-															<span><?php echo esc_html( $route_material['label'] ?? $route_material_code ); ?></span>
-														</span>
-													<?php endif; ?>
-													<span class="rh-disposal-card__label"><?php echo esc_html( $route_label ); ?></span>
-												</div>
+												<?php if ( 'recommended' !== $route_status ) : ?>
+													<div class="rh-disposal-card__top">
+														<?php if ( $route_material ) : ?>
+															<span class="rh-disposal-card__material" style="--rh-material-color: <?php echo esc_attr( $route_material['color'] ?? '' ); ?>; --rh-material-bg: <?php echo esc_attr( $route_material['background'] ?? '' ); ?>;">
+																<?php if ( ! empty( $route_material['icon_url'] ) ) : ?>
+																	<img src="<?php echo esc_url( $route_material['icon_url'] ); ?>" alt="" aria-hidden="true">
+																<?php else : ?>
+																	<span aria-hidden="true"></span>
+																<?php endif; ?>
+																<span><?php echo esc_html( $route_material['label'] ?? $route_material_code ); ?></span>
+															</span>
+														<?php endif; ?>
+														<span class="rh-disposal-card__label"><?php echo esc_html( $route_label ); ?></span>
+													</div>
+												<?php endif; ?>
 												<h3><?php echo esc_html( $route_title ); ?></h3>
 												<?php if ( '' !== $route_description ) : ?>
 													<p><?php echo nl2br( esc_html( $route_description ) ); ?></p>
@@ -686,45 +682,49 @@ while ( have_posts() ) :
 		<?php endif; ?>
 
 		<?php if ( $show_action_map ) : ?>
-			<section id="rh-action-options-map" class="rh-search-template__map" aria-label="<?php esc_attr_e( 'Карта вариантов действий', 'recycle-helper' ); ?>" tabindex="-1">
-				<h2><?php echo esc_html( rh_search_result_text( 'map_section_title', $current_lang ) ); ?></h2>
-				<?php
-				get_template_part(
-					'template-parts/map/map-component',
-					null,
-					array(
-						'mode'                   => 'map',
-						'default_material'       => 'all',
-						'default_category'       => 'all',
-						'show_material_filters'  => false,
-						'show_point_type_filter' => false,
-						'lock_material'          => false,
-						'explicit_point_ids'     => $action_map_point_ids,
-					)
-				);
-				?>
-			</section>
+			<?php
+			get_template_part(
+				'template-parts/map/map-component',
+				null,
+				array(
+					'component_id'           => 'rh-action-options-map',
+					'component_aria_label'   => __( 'Карта вариантов действий', 'recycle-helper' ),
+					'component_heading'      => __( 'Карта вариантов действий', 'recycle-helper' ),
+					'focus_target'           => true,
+					'mode'                   => 'map',
+					'default_material'       => 'all',
+					'default_category'       => 'all',
+					'show_material_filters'  => false,
+					'show_material_filter_label' => false,
+					'show_point_type_filter' => false,
+					'lock_material'          => false,
+					'explicit_point_ids'     => $action_map_point_ids,
+				)
+			);
+			?>
 		<?php endif; ?>
 
 		<?php if ( $has_disposal_map ) : ?>
-			<section id="rh-search-disposal-map" class="rh-search-template__map" aria-label="<?php esc_attr_e( 'Карта пунктов приёма', 'recycle-helper' ); ?>" tabindex="-1">
-				<h2><?php echo esc_html( rh_search_result_text( 'map_section_title', $current_lang ) ); ?></h2>
-				<?php
-				get_template_part(
-					'template-parts/map/map-component',
-					null,
-					array(
-						'mode'                   => 'map',
-						'default_material'       => $disposal_map_material_code ?: 'all',
-						'default_category'       => $disposal_map_point_type ?: 'all',
-						'show_material_filters'  => empty( $disposal_map_point_ids ),
-						'show_point_type_filter' => false,
-						'lock_material'          => false,
-						'explicit_point_ids'     => $disposal_map_point_ids,
-					)
-				);
-				?>
-			</section>
+			<?php
+			get_template_part(
+				'template-parts/map/map-component',
+				null,
+				array(
+					'component_id'           => 'rh-search-disposal-map',
+					'component_aria_label'   => __( 'Карта пунктов приёма', 'recycle-helper' ),
+					'component_heading'      => __( 'Карта пунктов приёма', 'recycle-helper' ),
+					'focus_target'           => true,
+					'mode'                   => 'map',
+					'default_material'       => $disposal_map_material_code ?: 'all',
+					'default_category'       => $disposal_map_point_type ?: 'all',
+					'show_material_filters'  => empty( $disposal_map_point_ids ),
+					'show_material_filter_label' => false,
+					'show_point_type_filter' => false,
+					'lock_material'          => false,
+					'explicit_point_ids'     => $disposal_map_point_ids,
+				)
+			);
+			?>
 		<?php endif; ?>
 
 		<?php if ( $accepts || $rejects || $tips ) : ?>

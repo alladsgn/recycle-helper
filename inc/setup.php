@@ -1066,7 +1066,7 @@ function rh_is_map_page() {
 }
 
 function rh_should_enqueue_map_assets() {
-	if ( rh_is_map_page() ) {
+	if ( rh_is_map_page() || is_front_page() ) {
 		return true;
 	}
 

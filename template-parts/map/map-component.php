@@ -7,6 +7,7 @@
  * - default_material: all or an existing material code
  * - default_category: all or an existing point_type
  * - show_material_filters: bool
+ * - show_material_filter_label: bool
  * - show_point_type_filter: bool
  * - lock_material: bool
  * - explicit_point_ids: int[]
@@ -19,10 +20,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 $args = wp_parse_args(
 	is_array( $args ?? null ) ? $args : array(),
 	array(
+		'component_id'           => '',
+		'component_aria_label'   => '',
+		'component_heading'      => '',
+		'focus_target'           => false,
 		'mode'                   => 'map',
 		'default_material'       => 'all',
 		'default_category'       => 'all',
 		'show_material_filters'  => true,
+		'show_material_filter_label' => true,
 		'show_point_type_filter' => true,
 		'lock_material'          => false,
 		'explicit_point_ids'     => array(),
@@ -47,9 +53,14 @@ if ( 'all' === $args['default_material'] ) {
 
 $default_category = in_array( $args['default_category'], $allowed_categories, true ) ? $args['default_category'] : 'all';
 $show_material_filters = (bool) $args['show_material_filters'];
+$show_material_filter_label = (bool) $args['show_material_filter_label'];
 $show_point_type_filter = (bool) $args['show_point_type_filter'];
 $lock_material = (bool) $args['lock_material'];
 $explicit_point_ids = array_values( array_filter( array_unique( array_map( 'absint', (array) $args['explicit_point_ids'] ) ) ) );
+$component_id = sanitize_html_class( (string) $args['component_id'] );
+$component_aria_label = sanitize_text_field( (string) $args['component_aria_label'] );
+$component_heading = sanitize_text_field( (string) $args['component_heading'] );
+$focus_target = (bool) $args['focus_target'];
 $point_type_select_id = wp_unique_id( 'rh-point-type-filter-' );
 $type_options = array( 'all' => $map_ui_texts['pointTypeAll'] ) + $point_types;
 $primary_material_filter_codes = array( 'MKA', 'PAPER', 'PACKAGING', 'STIKL', 'TEXTILE' );
@@ -78,7 +89,17 @@ foreach ( $map_materials as $material ) {
 ?>
 
 <div
+	<?php if ( $component_id ) : ?>
+		id="<?php echo esc_attr( $component_id ); ?>"
+	<?php endif; ?>
 	class="rh-map-component rh-map-component--<?php echo esc_attr( $mode ); ?>"
+	<?php if ( $component_aria_label ) : ?>
+		role="region"
+		aria-label="<?php echo esc_attr( $component_aria_label ); ?>"
+	<?php endif; ?>
+	<?php if ( $focus_target ) : ?>
+		tabindex="-1"
+	<?php endif; ?>
 	data-map-component
 	data-map-mode="<?php echo esc_attr( $mode ); ?>"
 	data-default-material="<?php echo esc_attr( $default_material ); ?>"
@@ -86,10 +107,16 @@ foreach ( $map_materials as $material ) {
 	data-lock-material="<?php echo esc_attr( $lock_material ? 'true' : 'false' ); ?>"
 	data-explicit-point-ids="<?php echo esc_attr( implode( ',', $explicit_point_ids ) ); ?>"
 >
+	<?php if ( $component_heading ) : ?>
+		<h2 class="rh-map-component__heading"><?php echo esc_html( $component_heading ); ?></h2>
+	<?php endif; ?>
+
 	<div class="rh-map-controls">
 		<?php if ( $show_material_filters ) : ?>
 			<div class="rh-map-control-row rh-material-map-filter" data-material-filters>
-				<span class="rh-material-map-filter__label"><?php echo esc_html( $map_ui_texts['materialsFilterLabel'] ); ?></span>
+				<?php if ( $show_material_filter_label ) : ?>
+					<span class="rh-material-map-filter__label"><?php echo esc_html( $map_ui_texts['materialsFilterLabel'] ); ?></span>
+				<?php endif; ?>
 				<div class="rh-material-map-filter__main">
 					<div class="rh-map-location-pill">
 						<button class="rh-map-location-switch" type="button" role="switch" aria-checked="false" aria-label="<?php echo esc_attr( $map_ui_texts['locateButton'] ); ?>" data-locate-button>

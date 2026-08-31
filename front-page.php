@@ -158,45 +158,20 @@ $region_in                    = rh_get_region_value( 'region_in' );
 			<h4><?php echo esc_html( sprintf( __( 'Покажем контейнеры, площадки крупногабаритных отходов, пункты приёма электроники, одежды, батареек и тароматы %s.', 'recycle-helper' ), $region_in ) ); ?></h4>
 		</header>
 
-		<div class="rh-map-preview__filters" aria-label="<?php esc_attr_e( 'Категории на карте', 'recycle-helper' ); ?>">
-			<span><?php esc_html_e( 'Батарейки', 'recycle-helper' ); ?></span>
-			<span><?php esc_html_e( 'Одежда', 'recycle-helper' ); ?></span>
-			<span><?php esc_html_e( 'Электроника', 'recycle-helper' ); ?></span>
-			<span><?php esc_html_e( 'Крупные вещи', 'recycle-helper' ); ?></span>
-			<span><?php esc_html_e( 'Тароматы', 'recycle-helper' ); ?></span>
-			<span><?php esc_html_e( 'Контейнеры', 'recycle-helper' ); ?></span>
-		</div>
-
-		<div class="rh-map-preview__body">
-			<div class="rh-map-preview__visual" aria-label="<?php esc_attr_e( 'Превью карты пунктов приёма', 'recycle-helper' ); ?>">
-				<span class="rh-map-pin rh-map-pin--lg" aria-hidden="true"></span>
-				<span class="rh-map-pin rh-map-pin--sm rh-map-pin--one" aria-hidden="true"></span>
-				<span class="rh-map-pin rh-map-pin--sm rh-map-pin--two" aria-hidden="true"></span>
-				<span class="rh-map-pin rh-map-pin--sm rh-map-pin--three" aria-hidden="true"></span>
-				<span class="rh-map-preview__caption"><?php esc_html_e( 'Интерактивная карта пунктов приёма', 'recycle-helper' ); ?></span>
-			</div>
-
-			<aside class="rh-nearby">
-				<h4><?php esc_html_e( 'Рядом с вами', 'recycle-helper' ); ?></h4>
-				<?php
-				$nearby_points = array(
-					array( 'title' => 'Пункт приёма электроники', 'type' => 'EMP', 'distance' => '1,2 км' ),
-					array( 'title' => 'Контейнер для одежды', 'type' => 'Humana', 'distance' => '850 м' ),
-					array( 'title' => 'Таромат', 'type' => 'Deposit', 'distance' => '400 м' ),
-				);
-				foreach ( $nearby_points as $point ) :
-					?>
-					<div class="rh-nearby__item">
-						<span>
-							<strong><?php echo esc_html( $point['title'] ); ?></strong>
-							<small><?php echo esc_html( $point['type'] ); ?></small>
-						</span>
-						<em><?php echo esc_html( $point['distance'] ); ?></em>
-					</div>
-				<?php endforeach; ?>
-				<a href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>"><?php esc_html_e( 'Показать всё', 'recycle-helper' ); ?> →</a>
-			</aside>
-		</div>
+		<?php
+		get_template_part(
+			'template-parts/map/map-component',
+			null,
+			array(
+				'mode'                   => 'home',
+				'default_material'       => 'all',
+				'default_category'       => 'all',
+				'show_material_filters'  => true,
+				'show_point_type_filter' => false,
+				'lock_material'          => false,
+			)
+		);
+		?>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>" class="rh-map-preview__button">
 			<span><?php esc_html_e( 'Открыть карту', 'recycle-helper' ); ?></span>
