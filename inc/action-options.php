@@ -74,6 +74,99 @@ function rh_parse_item_condition_codes( $value ) {
 	return rh_parse_code_list_meta( $value, 'rh_normalize_item_condition_code' );
 }
 
+function rh_get_item_variant_config( $lang = '' ) {
+	$lang = function_exists( 'rh_normalize_map_language' ) ? rh_normalize_map_language( $lang ) : ( $lang ?: 'ru' );
+
+	$config = array(
+		'led'          => array(
+			'ru' => 'LED',
+			'lt' => 'LED',
+			'en' => 'LED',
+			'uk' => 'LED',
+		),
+		'fluorescent'  => array(
+			'ru' => 'Люминесцентная / энергосберегающая',
+			'lt' => 'Liuminescencinė / taupioji',
+			'en' => 'Fluorescent / energy-saving',
+			'uk' => 'Люмінесцентна / енергоощадна',
+		),
+		'incandescent' => array(
+			'ru' => 'Лампа накаливания',
+			'lt' => 'Kaitrinė lemputė',
+			'en' => 'Incandescent',
+			'uk' => 'Лампа розжарювання',
+		),
+		'halogen'      => array(
+			'ru' => 'Галогенная',
+			'lt' => 'Halogeninė',
+			'en' => 'Halogen',
+			'uk' => 'Галогенна',
+		),
+	);
+
+	foreach ( $config as $code => $labels ) {
+		$config[ $code ] = array(
+			'code'   => $code,
+			'label'  => $labels[ $lang ] ?? $labels['ru'],
+			'labels' => $labels,
+		);
+	}
+
+	return $config;
+}
+
+function rh_normalize_item_variant_code( $code ) {
+	$code = strtolower( sanitize_key( (string) $code ) );
+	$code = str_replace( '-', '_', $code );
+	$aliases = array(
+		'led'            => 'led',
+		'fluorescent'    => 'fluorescent',
+		'cfl'            => 'fluorescent',
+		'energy_saving'  => 'fluorescent',
+		'energysaving'   => 'fluorescent',
+		'incandescent'   => 'incandescent',
+		'filament'       => 'incandescent',
+		'halogen'        => 'halogen',
+	);
+
+	return $aliases[ $code ] ?? '';
+}
+
+function rh_parse_item_variant_codes( $value ) {
+	return rh_parse_code_list_meta( $value, 'rh_normalize_item_variant_code' );
+}
+
+function rh_normalize_local_rule_qualifiers( $qualifiers ) {
+	if ( ! is_array( $qualifiers ) ) {
+		return array();
+	}
+
+	$normalized = array();
+	$variants = array();
+
+	if ( isset( $qualifiers['variant'] ) ) {
+		$variants = rh_parse_item_variant_codes( $qualifiers['variant'] );
+	} elseif ( isset( $qualifiers['variants'] ) ) {
+		$variants = rh_parse_item_variant_codes( $qualifiers['variants'] );
+	}
+
+	if ( ! empty( $variants ) ) {
+		$normalized['variant'] = $variants;
+	}
+
+	return $normalized;
+}
+
+function rh_get_route_variant_codes( $route ) {
+	if ( ! is_array( $route ) ) {
+		return array();
+	}
+
+	$qualifiers = rh_normalize_local_rule_qualifiers( $route['qualifiers'] ?? array() );
+
+	return $qualifiers['variant'] ?? rh_parse_item_variant_codes( $route['variants'] ?? array() );
+}
+
 function rh_get_allowed_action_mode_pairs() {
 	return array(
 		'GIVE_AWAY:DROP_OFF' => true,
@@ -1015,6 +1108,8 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			'lang'             => '',
 			'jurisdiction'     => '',
 			'condition'        => '',
+			'variant'          => '',
+			'qualifiers'       => array(),
 		)
 	);
 
@@ -1025,6 +1120,16 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 		? rh_normalize_jurisdiction_slug( $args['jurisdiction'] )
 		: sanitize_key( (string) $args['jurisdiction'] );
 	$condition = rh_normalize_item_condition_code( $args['condition'] );
+	$variant = rh_normalize_item_variant_code( $args['variant'] );
+	$qualifiers = rh_normalize_local_rule_qualifiers( (array) $args['qualifiers'] );
+
+	if ( '' === $variant && ! empty( $qualifiers['variant'] ) ) {
+		$variant = $qualifiers['variant'][0];
+	}
+
+	if ( '' !== $variant ) {
+		$qualifiers['variant'] = array( $variant );
+	}
 
 	if ( ! $item_id && '' !== $item_code && function_exists( 'rh_get_item_by_code' ) ) {
 		$item_id = rh_get_item_by_code( $item_code );
@@ -1120,7 +1225,11 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			continue;
 		}
 
-		$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction, $condition );
+		if ( ! rh_local_action_model_route_matches_qualifiers( $route, $qualifiers ) ) {
+			continue;
+		}
+
+		$actions[] = rh_prepare_local_action_model_disposal_route_entry( $route, $args['lang'], $jurisdiction, $condition, $qualifiers );
 	}
 
 	return array(
@@ -1146,6 +1255,8 @@ function rh_get_local_action_model_for_item( $args = array() ) {
 			'slug' => $jurisdiction,
 		),
 		'condition'    => $condition,
+		'variant'      => $variant,
+		'qualifiers'   => $qualifiers,
 		'actions'      => $actions,
 	);
 }
@@ -1178,6 +1289,36 @@ function rh_local_action_model_route_matches_condition( $route, $condition = '' 
 	$route_conditions = rh_parse_item_condition_codes( $route['conditions'] ?? array() );
 
 	return empty( $route_conditions ) || in_array( $condition, $route_conditions, true );
+}
+
+function rh_local_action_model_route_matches_qualifiers( $route, $qualifiers = array() ) {
+	$qualifiers = rh_normalize_local_rule_qualifiers( (array) $qualifiers );
+
+	if ( empty( $qualifiers ) ) {
+		return true;
+	}
+
+	$route_qualifiers = rh_normalize_local_rule_qualifiers( $route['qualifiers'] ?? array() );
+
+	foreach ( $qualifiers as $key => $values ) {
+		$values = array_values( array_filter( (array) $values ) );
+
+		if ( empty( $values ) ) {
+			continue;
+		}
+
+		$route_values = array_values( array_filter( (array) ( $route_qualifiers[ $key ] ?? array() ) ) );
+
+		if ( empty( $route_values ) ) {
+			continue;
+		}
+
+		if ( empty( array_intersect( $values, $route_values ) ) ) {
+			return false;
+		}
+	}
+
+	return true;
 }
 
 function rh_default_item_conditions_for_action( $action ) {
@@ -1224,7 +1365,9 @@ function rh_prepare_local_action_model_option_entry( $option, $jurisdiction = ''
 	);
 }
 
-function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '', $jurisdiction = '', $condition = '' ) {
+function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '', $jurisdiction = '', $condition = '', $qualifiers = array() ) {
+	$route_qualifiers = rh_normalize_local_rule_qualifiers( $route['qualifiers'] ?? array() );
+
 	return array(
 		'source'       => 'disposal_route',
 		'action'       => 'RECYCLE',
@@ -1238,6 +1381,7 @@ function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '',
 			'status'      => $route['status'] ?? '',
 			'description' => $route['description'] ?? '',
 			'has_map'     => ! empty( $route['has_map'] ),
+			'qualifiers'  => $route_qualifiers,
 		),
 		'source_metadata' => array(
 			'url' => $route['source_url'] ?? '',
@@ -1256,6 +1400,8 @@ function rh_prepare_local_action_model_disposal_route_entry( $route, $lang = '',
 		'rule'         => array(
 			'item_category_codes' => array(),
 			'condition_codes'     => rh_parse_item_condition_codes( $route['conditions'] ?? array() ),
+			'qualifiers'          => $route_qualifiers,
+			'selected_qualifiers' => rh_normalize_local_rule_qualifiers( (array) $qualifiers ),
 			'material_code'       => $route['map_material_code'] ?? '',
 			'point_type'          => $route['map_point_type'] ?? '',
 			'has_map'             => ! empty( $route['has_map'] ),

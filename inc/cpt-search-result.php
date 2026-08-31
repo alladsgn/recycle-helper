@@ -165,6 +165,11 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 	$map_point_type = rh_normalize_search_result_map_point_type( $route['map_point_type'] ?? '' );
 	$point_ids = rh_parse_disposal_route_point_ids( $route['explicit_point_ids'] ?? array(), $validate_point_ids );
 	$conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ?? array() ) : array();
+	$raw_qualifiers = $route['qualifiers'] ?? array();
+	if ( isset( $route['variants'] ) && is_array( $raw_qualifiers ) && ! isset( $raw_qualifiers['variant'] ) ) {
+		$raw_qualifiers['variant'] = $route['variants'];
+	}
+	$qualifiers = function_exists( 'rh_normalize_local_rule_qualifiers' ) ? rh_normalize_local_rule_qualifiers( $raw_qualifiers ) : array();
 	$source_url = esc_url_raw( $route['source_url'] ?? '' );
 	$verified_at = rh_sanitize_disposal_route_date( $route['verified_at'] ?? ( $route['checked_at'] ?? '' ) );
 	$verification_status = rh_sanitize_disposal_route_verification_status( $route['verification_status'] ?? '' );
@@ -175,6 +180,7 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 		|| '' !== $title
 		|| '' !== $description
 		|| ! empty( $conditions )
+		|| ! empty( $qualifiers )
 		|| '' !== $source_url
 		|| '' !== $verified_at
 		|| '' !== $valid_from
@@ -196,6 +202,7 @@ function rh_normalize_search_result_disposal_route( $route, $validate_point_ids 
 		'map_point_type'     => $map_point_type,
 		'explicit_point_ids' => $point_ids,
 		'conditions'         => $conditions,
+		'qualifiers'         => $qualifiers,
 		'source_url'         => $source_url,
 		'verified_at'        => $verified_at,
 		'verification_status' => $verification_status,
@@ -836,6 +843,50 @@ function rh_search_result_preview_condition_label( $condition ) {
 	return isset( $config[ $condition ] ) ? $config[ $condition ]['label'] . ' (' . $condition . ')' : $condition;
 }
 
+function rh_search_result_preview_variants( $post_id, $jurisdiction = '' ) {
+	$post_id = absint( $post_id );
+	$has_variant_specific_rules = false;
+	$variant_codes = array( '' );
+	$route_lookup = function_exists( 'rh_get_local_rule_set_route_lookup' )
+		? rh_get_local_rule_set_route_lookup(
+			array(
+				'search_result_id' => $post_id,
+				'jurisdiction'     => $jurisdiction,
+			)
+		)
+		: array();
+	$routes = $route_lookup['routes'] ?? rh_get_search_result_disposal_routes( $post_id );
+
+	foreach ( $routes as $route ) {
+		$route_variants = function_exists( 'rh_get_route_variant_codes' ) ? rh_get_route_variant_codes( $route ) : array();
+
+		if ( empty( $route_variants ) ) {
+			continue;
+		}
+
+		$has_variant_specific_rules = true;
+		$variant_codes = array_merge( $variant_codes, $route_variants );
+	}
+
+	if ( $has_variant_specific_rules && function_exists( 'rh_get_item_variant_config' ) ) {
+		$variant_codes = array_merge( $variant_codes, array_keys( rh_get_item_variant_config( 'ru' ) ) );
+	}
+
+	return array_values( array_unique( array_filter( $variant_codes, static function ( $code ) {
+		return '' === $code || ( function_exists( 'rh_normalize_item_variant_code' ) && '' !== rh_normalize_item_variant_code( $code ) );
+	} ) ) );
+}
+
+function rh_search_result_preview_variant_label( $variant ) {
+	if ( '' === $variant ) {
+		return __( 'All / no variant selected', 'recycle-helper' );
+	}
+
+	$config = function_exists( 'rh_get_item_variant_config' ) ? rh_get_item_variant_config( 'ru' ) : array();
+
+	return isset( $config[ $variant ] ) ? $config[ $variant ]['label'] . ' (' . $variant . ')' : $variant;
+}
+
 function rh_search_result_preview_action_label( $action ) {
 	$actions = function_exists( 'rh_get_action_codes' ) ? rh_get_action_codes() : array();
 
@@ -854,6 +905,7 @@ function rh_render_search_result_preview_action( $action ) {
 	$points_count = (int) ( $action['points']['count'] ?? 0 );
 	$material_code = $action['rule']['material_code'] ?? '';
 	$point_type = $action['rule']['point_type'] ?? '';
+	$route_variants = $action['rule']['qualifiers']['variant'] ?? array();
 	?>
 	<li>
 		<strong><?php echo esc_html( rh_search_result_preview_action_label( $action['action'] ?? '' ) ); ?></strong>
@@ -865,6 +917,9 @@ function rh_render_search_result_preview_action( $action ) {
 		<?php endif; ?>
 		<?php if ( $material_code || $point_type ) : ?>
 			<br><code><?php echo esc_html( trim( $material_code . ( $point_type ? ' + ' . $point_type : '' ) ) ); ?></code>
+		<?php endif; ?>
+		<?php if ( ! empty( $route_variants ) ) : ?>
+			<br><code><?php echo esc_html( 'variant: ' . implode( ', ', array_map( 'sanitize_key', (array) $route_variants ) ) ); ?></code>
 		<?php endif; ?>
 		<br><span><?php echo esc_html( sprintf( _n( '→ %d point', '→ %d points', $points_count, 'recycle-helper' ), $points_count ) ); ?></span>
 	</li>
@@ -880,6 +935,7 @@ function rh_render_search_result_resolver_preview_metabox( $post ) {
 	$jurisdiction_context = rh_get_search_result_admin_jurisdiction_context( $post->ID );
 	$jurisdiction = $jurisdiction_context['effective_slugs'][0] ?? ( function_exists( 'rh_get_current_jurisdiction_slug' ) ? rh_get_current_jurisdiction_slug() : 'vilnius' );
 	$conditions = rh_search_result_preview_conditions( $post->ID, $jurisdiction );
+	$variants = rh_search_result_preview_variants( $post->ID, $jurisdiction );
 	?>
 	<style>
 		.rh-result-preview { display: grid; gap: 12px; }
@@ -890,43 +946,54 @@ function rh_render_search_result_resolver_preview_metabox( $post ) {
 		.rh-result-preview code { font-size: 12px; }
 	</style>
 	<p class="description">
-		<?php esc_html_e( 'Read-only preview of item + jurisdiction + condition. It does not save anything to the database.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'Read-only preview of item + jurisdiction + condition + optional variant. It does not save anything to the database.', 'recycle-helper' ); ?>
 	</p>
 	<div class="rh-result-preview">
 		<?php foreach ( $conditions as $condition ) : ?>
-			<?php
-			$model = rh_get_local_action_model_for_item(
-				array(
-					'search_result_id' => $post->ID,
-					'jurisdiction'     => $jurisdiction,
-					'condition'        => $condition,
-				)
-			);
-			$actions = $model['actions'] ?? array();
-			$item = $model['item'] ?? array();
-			?>
-			<div class="rh-result-preview__panel">
-				<h4><?php echo esc_html( rh_search_result_preview_condition_label( $condition ) ); ?></h4>
-				<p>
-					<strong><?php echo esc_html( $item['title'] ?? get_the_title( $post ) ); ?></strong>
-					<?php if ( ! empty( $item['item_code'] ) ) : ?>
-						<code><?php echo esc_html( $item['item_code'] ); ?></code>
+			<?php foreach ( $variants as $variant ) : ?>
+				<?php
+				$model = rh_get_local_action_model_for_item(
+					array(
+						'search_result_id' => $post->ID,
+						'jurisdiction'     => $jurisdiction,
+						'condition'        => $condition,
+						'variant'          => $variant,
+					)
+				);
+				$actions = $model['actions'] ?? array();
+				$item = $model['item'] ?? array();
+				?>
+				<div class="rh-result-preview__panel">
+					<h4>
+						<?php echo esc_html( rh_search_result_preview_condition_label( $condition ) ); ?>
+						<?php if ( '' !== $variant ) : ?>
+							<br><span><?php echo esc_html( rh_search_result_preview_variant_label( $variant ) ); ?></span>
+						<?php endif; ?>
+					</h4>
+					<p>
+						<strong><?php echo esc_html( $item['title'] ?? get_the_title( $post ) ); ?></strong>
+						<?php if ( ! empty( $item['item_code'] ) ) : ?>
+							<code><?php echo esc_html( $item['item_code'] ); ?></code>
+						<?php endif; ?>
+						<br><span><?php echo esc_html( sprintf( 'Jurisdiction: %s', $jurisdiction ) ); ?></span>
+						<?php if ( '' !== $variant ) : ?>
+							<br><span><?php echo esc_html( sprintf( 'Variant: %s', $variant ) ); ?></span>
+						<?php endif; ?>
+						<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
+							<br><span class="description"><?php esc_html_e( 'Using current market fallback; no Jurisdictions taxonomy term is saved on this search_result.', 'recycle-helper' ); ?></span>
+						<?php endif; ?>
+					</p>
+					<?php if ( $actions ) : ?>
+						<ul>
+							<?php foreach ( $actions as $action ) : ?>
+								<?php rh_render_search_result_preview_action( $action ); ?>
+							<?php endforeach; ?>
+						</ul>
+					<?php else : ?>
+						<p class="description"><?php esc_html_e( 'No actions matched for this state.', 'recycle-helper' ); ?></p>
 					<?php endif; ?>
-					<br><span><?php echo esc_html( sprintf( 'Jurisdiction: %s', $jurisdiction ) ); ?></span>
-					<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
-						<br><span class="description"><?php esc_html_e( 'Using current market fallback; no Jurisdictions taxonomy term is saved on this search_result.', 'recycle-helper' ); ?></span>
-					<?php endif; ?>
-				</p>
-				<?php if ( $actions ) : ?>
-					<ul>
-						<?php foreach ( $actions as $action ) : ?>
-							<?php rh_render_search_result_preview_action( $action ); ?>
-						<?php endforeach; ?>
-					</ul>
-				<?php else : ?>
-					<p class="description"><?php esc_html_e( 'No actions matched for this state.', 'recycle-helper' ); ?></p>
-				<?php endif; ?>
-			</div>
+				</div>
+			<?php endforeach; ?>
 		<?php endforeach; ?>
 	</div>
 	<?php
@@ -944,6 +1011,7 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			'map_point_type'     => '',
 			'explicit_point_ids' => array(),
 			'conditions'         => array(),
+			'qualifiers'         => array(),
 			'source_url'         => '',
 			'verified_at'        => '',
 			'verification_status' => 'unreviewed',
@@ -957,9 +1025,11 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 	$materials = function_exists( 'rh_get_map_material_config' ) ? rh_get_map_material_config( 'ru' ) : array();
 	$point_types = function_exists( 'rh_get_point_types' ) ? rh_get_point_types() : array();
 	$conditions = function_exists( 'rh_get_item_condition_config' ) ? rh_get_item_condition_config( 'ru' ) : array();
+	$variants = function_exists( 'rh_get_item_variant_config' ) ? rh_get_item_variant_config( 'ru' ) : array();
 	$field_prefix = 'rh_disposal_routes[' . $index . ']';
 	$point_ids = implode( ', ', rh_parse_disposal_route_point_ids( $route['explicit_point_ids'] ) );
 	$route_conditions = function_exists( 'rh_parse_item_condition_codes' ) ? rh_parse_item_condition_codes( $route['conditions'] ) : array();
+	$route_variants = function_exists( 'rh_get_route_variant_codes' ) ? rh_get_route_variant_codes( $route ) : array();
 	?>
 	<div class="rh-disposal-route-admin-row" data-disposal-route-row>
 		<p>
@@ -986,6 +1056,18 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 				<label style="display:block;margin:4px 0;">
 					<input type="checkbox" name="<?php echo esc_attr( $field_prefix ); ?>[conditions][]" value="<?php echo esc_attr( $condition['code'] ); ?>" <?php checked( in_array( $condition['code'], $route_conditions, true ) ); ?>>
 					<?php echo esc_html( $condition['label'] . ' (' . $condition['code'] . ')' ); ?>
+				</label>
+			<?php endforeach; ?>
+		<?php endif; ?>
+		<?php if ( $variants ) : ?>
+			<p>
+				<strong><?php esc_html_e( 'Вариант предмета', 'recycle-helper' ); ?></strong><br>
+				<span class="description"><?php esc_html_e( 'Оставьте пустым, если route применим ко всем вариантам. Это qualifier variant, а не отдельный rh_item.', 'recycle-helper' ); ?></span>
+			</p>
+			<?php foreach ( $variants as $variant ) : ?>
+				<label style="display:block;margin:4px 0;">
+					<input type="checkbox" name="<?php echo esc_attr( $field_prefix ); ?>[qualifiers][variant][]" value="<?php echo esc_attr( $variant['code'] ); ?>" <?php checked( in_array( $variant['code'], $route_variants, true ) ); ?>>
+					<?php echo esc_html( $variant['label'] . ' (' . $variant['code'] . ')' ); ?>
 				</label>
 			<?php endforeach; ?>
 		<?php endif; ?>

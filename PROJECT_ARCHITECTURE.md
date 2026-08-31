@@ -57,6 +57,7 @@ A disposal route can store:
 - `status`
 - `description`
 - `conditions`
+- `qualifiers`, currently with `variant` for item type/variant matching
 - `source_url`
 - `verified_at`
 - `verification_status`
@@ -68,6 +69,9 @@ A disposal route can store:
 The current save logic treats `route_key` and `title` as the minimal required
 fields for a non-empty route. Map selector fields are optional. A route may
 exist and produce a factual action even when no map points are linked yet.
+Route qualifiers are also factual matching data. For example, `variant` can
+distinguish one canonical item such as `light_bulb` by lamp type without
+creating separate canonical items.
 
 Responsible files:
 
@@ -112,7 +116,7 @@ Resolution rules:
 - `GIVE_AWAY` and `SELL` default to the `usable` condition when an option does
   not explicitly set accepted conditions.
 - Local disposal routes currently resolve into `RECYCLE` actions when `RECYCLE`
-  is allowed for the item and the condition matches.
+  is allowed for the item and the condition and route qualifiers match.
 
 The main resolver is:
 
@@ -332,7 +336,7 @@ result page, action cards, and map only when relevant points/selectors exist.
 | Local disposal rule for item + jurisdiction | `inc/cpt-local-rule-set.php`, `inc/cpt-search-result.php` |
 | Route source / verification metadata | `inc/cpt-search-result.php`, `single-search_result.php` |
 | Actions and providers | `inc/action-options.php` |
-| Condition handling | `inc/action-options.php`, `inc/cpt-search-result.php` |
+| Condition or variant/qualifier handling | `inc/action-options.php`, `inc/cpt-search-result.php` |
 | Map points and point types | `inc/cpt-point.php`, `inc/rest-points.php` |
 | Map frontend behavior | `template-parts/map/map-component.php`, `assets/js/map.js`, `assets/css/main.css` |
 | PMTiles / map assets | `inc/setup.php`, `assets/maps/`, `assets/lib/map/` |
