@@ -1,0 +1,21 @@
+Copyright (c) 2026 Alla Grigoreva. All rights reserved.
+
+This repository is published for portfolio and review purposes only.
+
+The source code, design, texts, illustrations and other materials authored by
+Alla Grigoreva in this repository may be viewed, but may not be copied,
+modified, distributed, sublicensed or used, in whole or in part, without prior
+written permission from the author.
+
+Third-party components are not covered by this notice and remain under their
+own licences:
+
+- Libraries in assets/lib/map/ — see assets/lib/map/THIRD_PARTY_LICENSES.md
+- Map data in assets/maps/lithuania.pmtiles — © OpenStreetMap contributors,
+  available under the Open Database License (ODbL) 1.0:
+  https://opendatacommons.org/licenses/odbl/1-0/
+  See https://www.openstreetmap.org/copyright
+
+Collection point data used by the running application is imported from
+external public sources (VASA, Vilnius GIS, ATVR / VAATC) and is not included
+in this repository.
