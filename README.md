@@ -113,8 +113,10 @@ assets/maps/         vector map of Lithuania (Git LFS)
 
 ## Author
 
-Product, UX, information architecture and data model — **Alla Grigoreva**, product designer.
-Implementation was done together with an AI coding agent, directed and reviewed by the author.
+Product, UX, information architecture, data model and content — **Alla Grigoreva**, product designer.
+
+The code was written by AI coding agents (OpenAI Codex and Claude) from my specifications.
+I defined the product logic, data rules and architecture, tested the results and made all product decisions.
 
 ## Credits and licences
 
