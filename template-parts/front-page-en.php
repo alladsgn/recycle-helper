@@ -29,7 +29,7 @@ $deposit_url   = rh_localized_url( '/bottle-deposit/' );
 			</p>
 		</div>
 		<div class="rh-hero__visual" aria-hidden="true">
-			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/hero.png' ) ); ?>" alt="" decoding="async" fetchpriority="high">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/hero-helper.webp' ) ); ?>" alt="" width="1328" height="910" decoding="async" fetchpriority="high">
 		</div>
 	</div>
 

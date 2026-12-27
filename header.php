@@ -78,7 +78,7 @@ if ( 'en' === $rh_current_language ) {
 <header class="rh-header">
 	<div class="rh-header__row-1">
 		<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>" class="rh-header__logo">
-			<img src="<?php echo esc_url( RH_THEME_URI . '/assets/img/menu-logo-ru.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="rh-header__logo-icon">
+			<img src="<?php echo esc_url( RH_THEME_URI . '/assets/img/logo-goeswhere.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="rh-header__logo-icon">
 		</a>
 
 		<div class="rh-header__search-group">
@@ -152,7 +152,7 @@ if ( 'en' === $rh_current_language ) {
 			if ( ! is_wp_error( $categories ) ) :
 				foreach ( $categories as $cat ) :
 					$category_key = function_exists( 'rh_get_material_category_key' ) ? rh_get_material_category_key( $cat ) : $cat->slug;
-					$category_url = 'deposit' === $category_key ? rh_localized_url( '/bottle-deposit/' ) : add_query_arg( 'category', $category_key, get_post_type_archive_link( 'material' ) );
+					$category_url = 'deposit' === $category_key ? rh_localized_url( '/bottle-deposit/' ) : add_query_arg( 'category', $category_key, rh_localized_url( '/materials/' ) );
 					$category_label = 'en' === $rh_current_language && isset( $rh_category_labels_en[ $cat->slug ] ) ? $rh_category_labels_en[ $cat->slug ] : $cat->name;
 					?>
 					<a href="<?php echo esc_url( $category_url ); ?>" class="rh-chip">

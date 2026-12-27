@@ -14,6 +14,7 @@ define( 'RH_THEME_DIR', get_template_directory() );
 define( 'RH_THEME_URI', get_template_directory_uri() );
 
 require_once RH_THEME_DIR . '/inc/setup.php';
+require_once RH_THEME_DIR . '/inc/i18n.php';
 require_once RH_THEME_DIR . '/inc/region.php';
 require_once RH_THEME_DIR . '/inc/jurisdiction.php';
 require_once RH_THEME_DIR . '/inc/consent.php';

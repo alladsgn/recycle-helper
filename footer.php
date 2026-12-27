@@ -110,13 +110,15 @@ if ( 'en' === $rh_footer_lang ) {
 <footer class="rh-footer">
 	<div class="rh-footer__columns">
 		<div class="rh-footer__brand">
-			<strong><?php bloginfo( 'name' ); ?></strong>
+			<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>" class="rh-footer__logo">
+				<img src="<?php echo esc_url( RH_THEME_URI . '/assets/img/logo-goeswhere.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>" width="190" height="34" loading="lazy">
+			</a>
 			<p><?php echo esc_html( $rh_footer_texts['brand'] ); ?></p>
 		</div>
 
 		<div class="rh-footer__col">
 			<h4><?php echo esc_html( $rh_footer_texts['sections'] ); ?></h4>
-			<a href="<?php echo esc_url( get_post_type_archive_link( 'material' ) ); ?>"><?php echo esc_html( $rh_footer_texts['dispose'] ); ?></a>
+			<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>"><?php echo esc_html( $rh_footer_texts['dispose'] ); ?></a>
 			<a href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>"><?php echo esc_html( $rh_footer_texts['map'] ); ?></a>
 			<a href="<?php echo esc_url( rh_localized_url( '/container-colors/' ) ); ?>"><?php echo esc_html( $rh_footer_texts['container_colors'] ); ?></a>
 			<a href="<?php echo esc_url( rh_localized_url( '/bottle-deposit/' ) ); ?>"><?php echo esc_html( $rh_footer_texts['bottle_deposit'] ); ?></a>
@@ -145,7 +147,7 @@ if ( 'en' === $rh_footer_lang ) {
 
 		<div class="rh-footer__col">
 			<h4><?php echo esc_html( $rh_footer_texts['contact'] ); ?></h4>
-			<a href="mailto:info@recycle.lt">✉️ info@recycle.lt</a>
+			<a href="mailto:hello@example.com">✉️ hello@example.com</a>
 			<div class="rh-footer__social">
 				<a href="#" aria-label="Facebook">f</a>
 				<a href="#" aria-label="Instagram">i</a>

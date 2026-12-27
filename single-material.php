@@ -69,7 +69,7 @@ while ( have_posts() ) :
 		),
 		array(
 			'name' => __( 'Куда выбросить?', 'recycle-helper' ),
-			'url'  => get_post_type_archive_link( 'material' ),
+			'url'  => rh_localized_url( '/materials/' ),
 		),
 		array(
 			'name' => get_the_title(),
@@ -138,7 +138,7 @@ while ( have_posts() ) :
 					<nav class="rh-article-tags" aria-label="<?php esc_attr_e( 'Теги материала', 'recycle-helper' ); ?>">
 						<?php foreach ( $categories as $category ) : ?>
 							<?php $category_key = function_exists( 'rh_get_material_category_key' ) ? rh_get_material_category_key( $category ) : $category->slug; ?>
-							<?php $category_url = $category_key ? add_query_arg( 'category', $category_key, get_post_type_archive_link( 'material' ) ) : get_post_type_archive_link( 'material' ); ?>
+							<?php $category_url = $category_key ? add_query_arg( 'category', $category_key, rh_localized_url( '/materials/' ) ) : rh_localized_url( '/materials/' ); ?>
 							<a class="rh-tag rh-tag--link" href="<?php echo esc_url( $category_url ); ?>">
 								<?php echo esc_html( $category->name ); ?>
 							</a>

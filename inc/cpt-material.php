@@ -254,26 +254,54 @@ add_action( 'init', 'rh_migrate_default_material_categories', 20 );
  * Возвращает категории в продуктовой последовательности, а не по алфавиту.
  */
 function rh_get_material_category_terms() {
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'material_category',
-			'hide_empty' => false,
-		)
+	$args = array(
+		'taxonomy'   => 'material_category',
+		'hide_empty' => false,
 	);
+	$terms = get_terms( $args );
+
+	// The categories exist in WordPress only in Russian. On /lt/ and /en/ Polylang hides them,
+	// so the category chips and filters disappeared: take them from all languages instead.
+	if ( ! is_wp_error( $terms ) && empty( $terms ) ) {
+		$terms = get_terms( $args + array( 'lang' => '' ) );
+	}
 
 	if ( is_wp_error( $terms ) ) {
 		return $terms;
 	}
 
-	$default_order = array_flip( array_keys( rh_get_default_material_categories() ) );
-	$terms         = array_values(
+	$default_labels = rh_get_default_material_categories();
+	$default_order  = array_flip( array_keys( $default_labels ) );
+	$current_lang   = function_exists( 'rh_get_current_language_slug' ) ? rh_get_current_language_slug() : 'ru';
+	$seen_keys      = array();
+	$terms          = array_values(
 		array_filter(
 			$terms,
-			static function ( $term ) use ( $default_order ) {
-				return isset( $default_order[ rh_get_material_category_key( $term ) ] );
+			static function ( $term ) use ( $default_order, &$seen_keys ) {
+				$key = rh_get_material_category_key( $term );
+
+				if ( ! isset( $default_order[ $key ] ) || isset( $seen_keys[ $key ] ) ) {
+					return false;
+				}
+
+				$seen_keys[ $key ] = true;
+
+				return true;
 			}
 		)
 	);
+
+	// Names are stored in Russian: outside the Russian version show the theme's translated name.
+	if ( 'ru' !== $current_lang ) {
+		foreach ( $terms as $i => $term ) {
+			$key = rh_get_material_category_key( $term );
+
+			if ( isset( $default_labels[ $key ] ) ) {
+				$terms[ $i ]       = clone $term;
+				$terms[ $i ]->name = $default_labels[ $key ];
+			}
+		}
+	}
 
 	usort(
 		$terms,

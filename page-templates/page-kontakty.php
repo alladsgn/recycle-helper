@@ -30,14 +30,6 @@ get_header();
 		?>
 	</div>
 
-	<aside class="rh-contact-alt">
-		<h3><?php esc_html_e( 'Другие способы связи', 'recycle-helper' ); ?></h3>
-		<p>✉️ <strong><?php esc_html_e( 'Email', 'recycle-helper' ); ?></strong><br>
-			<a href="mailto:info@recycle.lt">info@recycle.lt</a></p>
-		<div class="rh-note">
-			<?php esc_html_e( 'Мы — волонтёрский проект из двух человек, отвечаем не мгновенно, но отвечаем всем.', 'recycle-helper' ); ?>
-		</div>
-	</aside>
 </div>
 
 <?php

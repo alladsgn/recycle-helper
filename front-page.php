@@ -22,9 +22,9 @@ $region_in                    = rh_get_region_value( 'region_in' );
 		<div class="rh-hero__copy">
 			<h1 class="rh-hero__title">
 				<span class="rh-hero__title-part"><?php esc_html_e( 'Не знаешь, куда', 'recycle-helper' ); ?></span>
-				<span class="rh-hero-word" data-hero-word-rotator>
+				<span class="rh-hero-word" data-hero-word-rotator data-hero-words="<?php echo esc_attr( wp_json_encode( array( __( 'деть', 'recycle-helper' ), __( 'сдать', 'recycle-helper' ), __( 'продать', 'recycle-helper' ), __( 'отдать', 'recycle-helper' ), __( 'вернуть', 'recycle-helper' ) ) ) ); ?>">
 					<span class="rh-hero-word__text" data-hero-word-text><?php esc_html_e( 'деть', 'recycle-helper' ); ?></span>
-					<span class="rh-hero-word__measure" data-hero-word-measure aria-hidden="true">деть</span>
+					<span class="rh-hero-word__measure" data-hero-word-measure aria-hidden="true"><?php esc_html_e( 'деть', 'recycle-helper' ); ?></span>
 				</span>
 				<span class="rh-hero__title-part"><?php echo esc_html( sprintf( __( 'вещь %s?', 'recycle-helper' ), $region_in ) ); ?></span>
 			</h1>
@@ -33,7 +33,7 @@ $region_in                    = rh_get_region_value( 'region_in' );
 			</p>
 		</div>
 		<div class="rh-hero__visual" aria-hidden="true">
-			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/hero.png' ) ); ?>" alt="" decoding="async" fetchpriority="high">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/hero-helper.webp' ) ); ?>" alt="" width="1328" height="910" decoding="async" fetchpriority="high">
 		</div>
 	</div>
 	<?php get_template_part( 'template-parts/hero-steps' ); ?>
@@ -60,7 +60,7 @@ $region_in                    = rh_get_region_value( 'region_in' );
 			<p><?php esc_html_e( 'Жёлтый, зелёный, синий, оранжевый и чёрный контейнеры.', 'recycle-helper' ); ?></p>
 		</a>
 
-		<a href="<?php echo esc_url( get_post_type_archive_link( 'material' ) ); ?>" class="rh-action-card rh-action-card--compact">
+		<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-action-card rh-action-card--compact">
 			<span class="rh-action-card__icon rh-action-card__icon--recycle" aria-hidden="true">▱</span>
 			<h3><?php esc_html_e( 'Куда деть вещь?', 'recycle-helper' ); ?></h3>
 			<p><?php esc_html_e( 'Полный каталог материалов — от батареек до старой мебели. Ищите по названию или фильтруйте по категории.', 'recycle-helper' ); ?></p>
@@ -81,13 +81,13 @@ $region_in                    = rh_get_region_value( 'region_in' );
 			<p><?php esc_html_e( 'Second hand, благотворительность, ремонтные мастерские, повторное использование.', 'recycle-helper' ); ?></p>
 		</a>
 
-		<a href="<?php echo esc_url( get_post_type_archive_link( 'material' ) ); ?>" class="rh-action-card">
+		<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--recycle" aria-hidden="true">♻️</span>
 			<h3><?php esc_html_e( 'Где сдать на переработку?', 'recycle-helper' ); ?></h3>
 			<p><?php esc_html_e( 'Пункты приёма, контейнеры, площадки крупногабаритных отходов, одежда, техника.', 'recycle-helper' ); ?></p>
 		</a>
 
-		<a href="<?php echo esc_url( get_post_type_archive_link( 'material' ) ); ?>" class="rh-action-card">
+		<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--dispose" aria-hidden="true">🗑️</span>
 			<h3><?php esc_html_e( 'Куда выбросить?', 'recycle-helper' ); ?></h3>
 			<p><?php esc_html_e( 'Электроника, батарейки, лампочки, лекарства, краски, шины, крупные вещи.', 'recycle-helper' ); ?></p>
@@ -136,10 +136,10 @@ $region_in                    = rh_get_region_value( 'region_in' );
 	<dl class="rh-section-inner rh-stats__grid">
 		<?php
 		$stats = array(
-			array( 'value' => '2 500+', 'label' => 'точек на карте' ),
-			array( 'value' => '20+', 'label' => 'категорий отходов' ),
+			array( 'value' => '2 500+', 'label' => __( 'точек на карте', 'recycle-helper' ) ),
+			array( 'value' => '20+', 'label' => __( 'категорий отходов', 'recycle-helper' ) ),
 			array( 'value' => '1', 'label' => sprintf( __( 'город — %s', 'recycle-helper' ), $region_name ) ),
-			array( 'value' => '3 способа', 'label' => 'узнать куда выбросить: фото, штрих-код, текст' ),
+			array( 'value' => __( '3 способа', 'recycle-helper' ), 'label' => __( 'узнать куда выбросить: фото, штрих-код, текст', 'recycle-helper' ) ),
 		);
 		foreach ( $stats as $stat ) :
 			?>
@@ -202,16 +202,16 @@ $region_in                    = rh_get_region_value( 'region_in' );
 	<div class="rh-recycle-grid">
 		<?php
 		$recycle_items = array(
-			array( 'icon' => '📦', 'title' => 'Батарейки и аккумуляторы', 'desc' => 'Магазины, пункты EMP' ),
-			array( 'icon' => '📦', 'title' => 'Лампочки и светильники', 'desc' => 'Магазины, где продаются лампочки' ),
-			array( 'icon' => '📦', 'title' => 'Старый телефон или ноутбук', 'desc' => 'Пункты EMP, магазины техники' ),
-			array( 'icon' => '👕', 'title' => 'Одежда и текстиль', 'desc' => 'Humana, Ecoservice' ),
-			array( 'icon' => '🚚', 'title' => 'Матрас и мебель', 'desc' => sprintf( __( 'Площадки крупногабаритных отходов %s', 'recycle-helper' ), $region_in ) ),
-			array( 'icon' => '🥤', 'title' => 'Пластиковая бутылка с залогом', 'desc' => 'Таромат' ),
+			array( 'icon' => '📦', 'title' => __( 'Батарейки и аккумуляторы', 'recycle-helper' ), 'desc' => __( 'Магазины, пункты EMP', 'recycle-helper' ) ),
+			array( 'icon' => '📦', 'title' => __( 'Лампочки и светильники', 'recycle-helper' ), 'desc' => __( 'Магазины, где продаются лампочки', 'recycle-helper' ) ),
+			array( 'icon' => '📦', 'title' => __( 'Старый телефон или ноутбук', 'recycle-helper' ), 'desc' => __( 'Пункты EMP, магазины техники', 'recycle-helper' ) ),
+			array( 'icon' => '👕', 'title' => __( 'Одежда и текстиль', 'recycle-helper' ), 'desc' => 'Humana, Ecoservice' ),
+			array( 'icon' => '🚚', 'title' => __( 'Матрас и мебель', 'recycle-helper' ), 'desc' => sprintf( __( 'Площадки крупногабаритных отходов %s', 'recycle-helper' ), $region_in ) ),
+			array( 'icon' => '🥤', 'title' => __( 'Пластиковая бутылка с залогом', 'recycle-helper' ), 'desc' => __( 'Таромат', 'recycle-helper' ) ),
 		);
 		foreach ( $recycle_items as $item ) :
 			?>
-			<a href="<?php echo esc_url( get_post_type_archive_link( 'material' ) ); ?>" class="rh-recycle-row">
+			<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-recycle-row">
 				<span class="rh-recycle-row__icon" aria-hidden="true"><?php echo esc_html( $item['icon'] ); ?></span>
 				<span class="rh-recycle-row__text">
 					<h4><?php echo esc_html( $item['title'] ); ?></h4>
@@ -238,8 +238,8 @@ $region_in                    = rh_get_region_value( 'region_in' );
 					'answer'   => sprintf( __( 'В %s батарейки часто принимают супермаркеты и пункты EMP. Электронику лучше сдавать в специализированные пункты приёма или магазины техники.', 'recycle-helper' ), $region_name_prepositional ),
 				),
 				array(
-					'question' => 'Нужно ли мыть упаковку перед сортировкой?',
-					'answer'   => 'Достаточно удалить остатки еды и жидкости. Упаковка не должна пачкать другие отходы в контейнере.',
+					'question' => __( 'Нужно ли мыть упаковку перед сортировкой?', 'recycle-helper' ),
+					'answer'   => __( 'Достаточно удалить остатки еды и жидкости. Упаковка не должна пачкать другие отходы в контейнере.', 'recycle-helper' ),
 				),
 				array(
 					'question' => sprintf( __( 'Куда выбросить крупногабаритные отходы %s?', 'recycle-helper' ), $region_in ),
@@ -247,19 +247,19 @@ $region_in                    = rh_get_region_value( 'region_in' );
 				),
 				array(
 					'question' => sprintf( __( 'Где находятся площадки крупногабаритных отходов %s?', 'recycle-helper' ), $region_in ),
-					'answer'   => 'Откройте карту и выберите категорию крупных вещей. Мы покажем ближайшие площадки и основные данные по ним.',
+					'answer'   => __( 'Откройте карту и выберите категорию крупных вещей. Мы покажем ближайшие площадки и основные данные по ним.', 'recycle-helper' ),
 				),
 				array(
-					'question' => 'Куда выбросить старый матрас или мебель?',
-					'answer'   => 'Если вещь пригодна к использованию, сначала попробуйте отдать или продать её. Если нет — отвезите на площадку крупногабаритных отходов.',
+					'question' => __( 'Куда выбросить старый матрас или мебель?', 'recycle-helper' ),
+					'answer'   => __( 'Если вещь пригодна к использованию, сначала попробуйте отдать или продать её. Если нет — отвезите на площадку крупногабаритных отходов.', 'recycle-helper' ),
 				),
 				array(
-					'question' => 'Что можно бросать в жёлтый контейнер?',
-					'answer'   => 'В жёлтый контейнер обычно идут пластиковая, металлическая и комбинированная упаковка без остатков еды и жидкости.',
+					'question' => __( 'Что можно бросать в жёлтый контейнер?', 'recycle-helper' ),
+					'answer'   => __( 'В жёлтый контейнер обычно идут пластиковая, металлическая и комбинированная упаковка без остатков еды и жидкости.', 'recycle-helper' ),
 				),
 				array(
-					'question' => 'Где ближайший депозитный автомат для бутылок?',
-					'answer'   => 'Откройте карту и выберите «Тароматы». Автоматы чаще всего находятся рядом с супермаркетами.',
+					'question' => __( 'Где ближайший депозитный автомат для бутылок?', 'recycle-helper' ),
+					'answer'   => __( 'Откройте карту и выберите «Тароматы». Автоматы чаще всего находятся рядом с супермаркетами.', 'recycle-helper' ),
 				),
 			);
 			foreach ( $faqs as $index => $faq ) :

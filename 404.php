@@ -18,7 +18,7 @@ get_header();
 				<span aria-hidden="true">🏠</span>
 				<?php esc_html_e( 'На главную', 'recycle-helper' ); ?>
 			</a>
-			<a href="<?php echo esc_url( get_post_type_archive_link( 'material' ) ); ?>" class="rh-btn rh-btn--secondary">
+			<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-btn rh-btn--secondary">
 				<span aria-hidden="true">♻️</span>
 				<?php esc_html_e( 'Куда выбросить?', 'recycle-helper' ); ?>
 			</a>

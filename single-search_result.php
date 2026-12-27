@@ -776,7 +776,7 @@ while ( have_posts() ) :
 		),
 		array(
 			'name' => __( 'Куда выбросить?', 'recycle-helper' ),
-			'url'  => get_post_type_archive_link( 'material' ),
+			'url'  => rh_localized_url( '/materials/' ),
 		),
 		array(
 			'name' => get_the_title(),

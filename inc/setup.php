@@ -83,9 +83,13 @@ function rh_get_current_language_slug( $lang = '' ) {
 	return 'ru';
 }
 
-function rh_localized_url( $path = '/' ) {
+function rh_localized_url( $path = '/', $lang = '' ) {
+	$lang = rh_get_current_language_slug( $lang );
+
+	// Every language lives in its own folder (/ru/, /lt/, /en/, /uk/). The address is built directly,
+	// because Polylang's home URL can point to another language when a page has no translation.
 	if ( function_exists( 'pll_home_url' ) ) {
-		return trailingslashit( pll_home_url( rh_get_current_language_slug() ) ) . ltrim( $path, '/' );
+		return untrailingslashit( (string) get_option( 'home' ) ) . '/' . $lang . '/' . ltrim( $path, '/' );
 	}
 
 	return home_url( $path );
@@ -994,7 +998,7 @@ function rh_get_site_organization_schema() {
 		'name'  => get_bloginfo( 'name' ),
 		'logo'  => array(
 			'@type' => 'ImageObject',
-			'url'   => get_theme_file_uri( 'assets/img/menu-logo-ru.svg' ),
+			'url'   => get_theme_file_uri( 'assets/img/logo-goeswhere.svg' ),
 		),
 	);
 }
@@ -1128,7 +1132,7 @@ function rh_theme_asset_url( $relative_path ) {
 }
 
 function rh_enqueue_assets() {
-	wp_enqueue_style( 'rh-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', array(), null );
+	wp_enqueue_style( 'rh-fonts', 'https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter+Tight:wght@400;500;600;700&display=swap', array(), null );
 	wp_enqueue_style( 'rh-main', RH_THEME_URI . '/assets/css/main.css', array( 'rh-fonts' ), rh_asset_version( 'assets/css/main.css' ) );
 	wp_enqueue_script( 'rh-main', RH_THEME_URI . '/assets/js/main.js', array(), rh_asset_version( 'assets/js/main.js' ), true );
 
@@ -1143,6 +1147,11 @@ function rh_enqueue_assets() {
 			'restUrl'   => esc_url_raw( rest_url( 'recycle/v1/search' ) ),
 			'resultUrl' => esc_url_raw( rh_localized_url( '/result/' ) ),
 			'nonce'     => wp_create_nonce( 'wp_rest' ),
+			'i18n'      => array(
+				'analyzing'      => __( 'Анализируем...', 'recycle-helper' ),
+				'analyzingQuery' => __( 'Анализируем «%s»...', 'recycle-helper' ),
+				'searchError'    => __( 'Не получилось выполнить поиск. Попробуйте ещё раз.', 'recycle-helper' ),
+			),
 		)
 	);
 

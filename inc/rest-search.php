@@ -188,7 +188,7 @@ function rh_handle_search_request( WP_REST_Request $request ) {
 	$mode       = sanitize_key( $request->get_param( 'mode' ) ); // text | photo | barcode
 
 	if ( empty( $query_text ) && 'photo' !== $mode ) {
-		return new WP_Error( 'rh_empty_query', 'Пустой запрос', array( 'status' => 400 ) );
+		return new WP_Error( 'rh_empty_query', __( 'Пустой запрос', 'recycle-helper' ), array( 'status' => 400 ) );
 	}
 
 	if ( 'text' === $mode ) {
@@ -211,8 +211,8 @@ function rh_handle_search_request( WP_REST_Request $request ) {
 		return rh_search_redirect_response( 'search_result_template', get_permalink( $search_result ), get_the_title( $search_result ) );
 	}
 
-	$ai_result = function_exists( 'rh_ai_result_get_or_create' ) ? rh_ai_result_get_or_create( $query_text ? $query_text : 'предмет с фото' ) : null;
-	$item      = $ai_result['sourceQuery'] ?? ( $query_text ? $query_text : 'предмет с фото' );
+	$ai_result = function_exists( 'rh_ai_result_get_or_create' ) ? rh_ai_result_get_or_create( $query_text ? $query_text : __( 'предмет с фото', 'recycle-helper' ) ) : null;
+	$item      = $ai_result['sourceQuery'] ?? ( $query_text ? $query_text : __( 'предмет с фото', 'recycle-helper' ) );
 
 	return rest_ensure_response(
 		array(
