@@ -1,8 +1,8 @@
 <?php
 /**
- * Один пункт FAQ. Помечен через Schema.org FAQPage — важно для AEO (чтобы
- * ИИ-поисковики вроде ChatGPT/Perplexity могли прямо цитировать ответ).
- * Ожидает переменные $question и $answer.
+ * One FAQ item. Marked up with Schema.org FAQPage, which matters for AEO
+ * (so AI search engines such as ChatGPT or Perplexity can quote the answer directly).
+ * Expects the $question and $answer variables.
  */
 if ( ! isset( $question, $answer ) ) {
 	return;

@@ -21,8 +21,8 @@ function rh_register_local_rule_set_cpt() {
 			'labels'              => array(
 				'name'          => __( 'Local Rule Sets', 'recycle-helper' ),
 				'singular_name' => __( 'Local Rule Set', 'recycle-helper' ),
-				'add_new_item'  => __( 'Добавить local rule set', 'recycle-helper' ),
-				'edit_item'     => __( 'Редактировать local rule set', 'recycle-helper' ),
+				'add_new_item'  => __( 'Add local rule set', 'recycle-helper' ),
+				'edit_item'     => __( 'Edit local rule set', 'recycle-helper' ),
 				'menu_name'     => __( 'Local Rule Sets', 'recycle-helper' ),
 			),
 			'public'              => false,
@@ -342,7 +342,7 @@ function rh_save_local_rule_set_routes_for_search_result( $search_result_id, $ro
 
 function rh_register_local_rule_set_metaboxes() {
 	add_meta_box( 'rh_local_rule_set_details', __( 'ITEM + Jurisdiction', 'recycle-helper' ), 'rh_render_local_rule_set_details_metabox', rh_local_rule_set_post_type(), 'side', 'high' );
-	add_meta_box( 'rh_local_rule_set_disposal_routes', __( 'LOCAL RULES / Что делать с вещью', 'recycle-helper' ), 'rh_render_local_rule_set_routes_metabox', rh_local_rule_set_post_type(), 'normal', 'high' );
+	add_meta_box( 'rh_local_rule_set_disposal_routes', __( 'LOCAL RULES / What to do with the item', 'recycle-helper' ), 'rh_render_local_rule_set_routes_metabox', rh_local_rule_set_post_type(), 'normal', 'high' );
 }
 add_action( 'add_meta_boxes_' . 'rh_local_rule_set', 'rh_register_local_rule_set_metaboxes' );
 
@@ -409,7 +409,7 @@ function rh_render_local_rule_set_details_metabox( $post ) {
 	$terms = rh_get_local_rule_set_jurisdiction_terms_for_admin();
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Одна запись хранит фактические local rules для одной пары rh_item + jurisdiction. Language/SEO здесь не участвуют.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'One record stores the actual local rules for one rh_item + jurisdiction pair. Language and SEO are not involved here.', 'recycle-helper' ); ?>
 	</p>
 	<p>
 		<label for="rh_item_id"><strong>rh_item</strong></label><br>
@@ -444,7 +444,7 @@ function rh_render_local_rule_set_routes_metabox( $post ) {
 		.rh-disposal-route-admin-row p { margin: 0 0 12px; }
 	</style>
 	<p class="description">
-		<?php esc_html_e( 'Эти правила общие для всех языковых search_result страниц, связанных с тем же rh_item и jurisdiction.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'These rules are shared by all language versions of search_result pages linked to the same rh_item and jurisdiction.', 'recycle-helper' ); ?>
 	</p>
 	<div data-disposal-routes-list>
 		<?php
@@ -454,7 +454,7 @@ function rh_render_local_rule_set_routes_metabox( $post ) {
 		?>
 	</div>
 	<p>
-		<button type="button" class="button button-secondary" data-add-disposal-route><?php esc_html_e( 'Добавить маршрут', 'recycle-helper' ); ?></button>
+		<button type="button" class="button button-secondary" data-add-disposal-route><?php esc_html_e( 'Add route', 'recycle-helper' ); ?></button>
 	</p>
 	<template data-disposal-route-template>
 		<?php rh_render_search_result_disposal_route_row( '__INDEX__' ); ?>

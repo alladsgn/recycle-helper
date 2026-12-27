@@ -1,0 +1,959 @@
+# Lithuanian translation of the GoesWhere (recycle-helper) theme.
+# Source strings are English; edit translations here and recompile the .mo file.
+msgid ""
+msgstr ""
+"Project-Id-Version: GoesWhere theme\n"
+"Language: lt_LT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && (n%100<11 || n%100>19) ? 0 : n%10>=2 && (n%100<11 || n%100>19) ? 1 : 2);\n"
+"X-Domain: recycle-helper\n"
+
+msgid "Page not found"
+msgstr "Puslapis nerastas"
+
+msgid "This link may be out of date or the page has moved. We can still help you find where your item goes."
+msgstr "Panašu, kad ši nuoroda pasenusi arba puslapis perkeltas. Bet vis tiek padėsime išsiaiškinti, kur dėti jūsų daiktą."
+
+msgid "Go to home page"
+msgstr "Į pradžią"
+
+msgid "Where to dispose?"
+msgstr "Kur išmesti?"
+
+msgid "Breadcrumbs"
+msgstr "Naršymo kelias"
+
+msgid "Home"
+msgstr "Pradžia"
+
+msgid "The full list of materials: how to sort them, where to take them and what to do with them %s. Filter by category or disposal method."
+msgstr "Visas medžiagų sąrašas: kaip rūšiuoti, kur priduoti ir ką su jomis daryti %s. Filtruokite pagal kategoriją arba pridavimo būdą."
+
+msgid "Material filters"
+msgstr "Medžiagų filtrai"
+
+msgid "Category:"
+msgstr "Kategorija:"
+
+msgid "Category"
+msgstr "Kategorija"
+
+msgid "All"
+msgstr "Visi"
+
+msgid "Disposal method:"
+msgstr "Pridavimo būdas:"
+
+msgid "Disposal method"
+msgstr "Pridavimo būdas"
+
+msgid "Showing:"
+msgstr "Rodoma:"
+
+msgid "Nothing matches these filters yet."
+msgstr "Pagal pasirinktus filtrus kol kas nieko nerasta."
+
+msgid "No materials have been added yet."
+msgstr "Medžiagų kol kas nėra."
+
+msgid "Recognizing the item…"
+msgstr "Atpažįstame daiktą…"
+
+msgid "This usually takes a few seconds"
+msgstr "Paprastai tai užtrunka kelias sekundes"
+
+msgid "We help you work out where to recycle, dispose of, give away or hand in items %s."
+msgstr "Padedame suprasti, kur priduoti, išmesti, atiduoti ar perdirbti daiktus %s."
+
+msgid "Sections"
+msgstr "Skiltys"
+
+msgid "Map"
+msgstr "Žemėlapis"
+
+msgid "Container colors"
+msgstr "Konteinerių spalvos"
+
+msgid "Bottle deposit"
+msgstr "Priduoti butelius"
+
+msgid "City"
+msgstr "Miestas"
+
+msgid "Popular"
+msgstr "Populiaru"
+
+msgid "Batteries and accumulators"
+msgstr "Baterijos ir akumuliatoriai"
+
+msgid "Light bulbs"
+msgstr "Lemputės"
+
+msgid "Electronics"
+msgstr "Elektronika"
+
+msgid "Clothes"
+msgstr "Drabužiai"
+
+msgid "Bulky waste"
+msgstr "Didelių gabaritų atliekos"
+
+msgid "Plastic bottle with deposit"
+msgstr "Plastikinis butelis su užstatu"
+
+msgid "About"
+msgstr "Apie projektą"
+
+msgid "About us"
+msgstr "Apie mus"
+
+msgid "Report an error"
+msgstr "Pranešti apie klaidą"
+
+msgid "Contact us"
+msgstr "Susisiekti"
+
+msgid "Legal information"
+msgstr "Teisinė informacija"
+
+msgid "Privacy policy"
+msgstr "Privatumo politika"
+
+msgid "Cookie policy"
+msgstr "Slapukų politika"
+
+msgid "Cookie settings"
+msgstr "Slapukų nustatymai"
+
+msgid "Terms of use"
+msgstr "Naudojimosi taisyklės"
+
+msgid "Data sources"
+msgstr "Duomenų šaltiniai"
+
+msgid "A volunteer project. Not an official resource of the %s municipality or VASA; the information comes from open sources and may differ from current data."
+msgstr "Savanoriškas projektas. Tai nėra oficialus %s savivaldybės ar VASA šaltinis; informacija surinkta iš atvirų šaltinių ir gali skirtis nuo naujausių duomenų."
+
+msgid "Not sure where to"
+msgstr "Nežinai, kur"
+
+msgid "take"
+msgstr "išmesti"
+
+msgid "drop off"
+msgstr "priduoti"
+
+msgid "sell"
+msgstr "parduoti"
+
+msgid "give away"
+msgstr "atiduoti"
+
+msgid "return"
+msgstr "grąžinti"
+
+msgid "an item %s?"
+msgstr "daiktą %s?"
+
+msgid "Just three steps and you will know exactly what to do with any item."
+msgstr "Vos trys žingsniai — ir tiksliai žinosite, ką daryti su bet kokiu daiktu."
+
+msgid "What can you do?"
+msgstr "Ką gali padaryti?"
+
+msgid "Ask the AI assistant"
+msgstr "Paklausk DI asistento"
+
+msgid "Take a photo of the item or its barcode, or type its name, and the AI will tell you where it goes."
+msgstr "Nufotografuok daiktą, brūkšninį kodą arba parašyk — DI patars, kur jį dėti."
+
+msgid "Soon"
+msgstr "Netrukus"
+
+msgid "The reuse section is coming soon"
+msgstr "Pakartotinio naudojimo skiltis dar ruošiama"
+
+msgid "Can it be given away or repaired?"
+msgstr "Ar galima atiduoti ar pataisyti?"
+
+msgid "Second hand, charity, repair shops and reuse."
+msgstr "Dėvėti daiktai, labdara, taisyklos, pakartotinis naudojimas."
+
+msgid "Yellow, green, blue, orange and black containers."
+msgstr "Geltonas, žalias, mėlynas, oranžinis ir juodas konteineriai."
+
+msgid "Where does this item go?"
+msgstr "Kur dėti daiktą?"
+
+msgid "The full catalog of materials, from batteries to old furniture. Search by name or filter by category."
+msgstr "Visas medžiagų katalogas — nuo baterijų iki senų baldų. Ieškokite pagal pavadinimą arba filtruokite pagal kategoriją."
+
+msgid "Find on the map"
+msgstr "Rasti žemėlapyje"
+
+msgid "The nearest containers, waste sites, collection points and machines."
+msgstr "Artimiausi konteineriai, aikštelės, surinkimo punktai ir taromatai."
+
+msgid "Where can I recycle it?"
+msgstr "Kur priduoti perdirbti?"
+
+msgid "Collection points, containers, bulky waste sites, clothes and appliances."
+msgstr "Surinkimo punktai, konteineriai, didelių gabaritų atliekų aikštelės, drabužiai, technika."
+
+msgid "Electronics, batteries, light bulbs, medicines, paint, tires and large items."
+msgstr "Elektronika, baterijos, lemputės, vaistai, dažai, padangos, stambūs daiktai."
+
+msgid "Deposit return machines and the nearest return points."
+msgstr "Užstato taromatai ir artimiausios grąžinimo vietos."
+
+msgid "Yellow, green, blue, orange and mixed waste containers."
+msgstr "Geltonas, žalias, mėlynas, oranžinis ir mišrių atliekų konteineriai."
+
+msgid "How it works"
+msgstr "Kaip tai veikia"
+
+msgid "We help you find bulky waste sites, deposit return machines and collection points for electronics, batteries, clothes and other waste %s. The AI assistant tells you which container to use, where to take an item or how to recycle it."
+msgstr "Padedame rasti didelių gabaritų atliekų aikšteles, užstato taromatus, elektronikos, baterijų, drabužių ir kitų atliekų surinkimo punktus %s. DI asistentas patars, į kurį konteinerį išmesti, kur nuvežti ar kaip priduoti perdirbti."
+
+msgid "Not everything has to be thrown away"
+msgstr "Ne viską reikia išmesti"
+
+msgid "If an item still works, the AI first suggests ways to reuse it: give it away, sell it, repair it or donate it to charity. If it is broken, it shows the right way to dispose of it %s."
+msgstr "Jei daiktas dar veikia, DI pirmiausia pasiūlys pakartotinio naudojimo galimybes: atiduoti, parduoti, pataisyti ar paaukoti labdarai. Jei daiktas sugedęs — parodys, kaip teisingai jį utilizuoti %s."
+
+msgid "Recycle Helper in numbers"
+msgstr "Recycle Helper skaičiais"
+
+msgid "points on the map"
+msgstr "taškų žemėlapyje"
+
+msgid "waste categories"
+msgstr "atliekų kategorijų"
+
+msgid "city: %s"
+msgstr "miestas — %s"
+
+msgid "3 ways"
+msgstr "3 būdai"
+
+msgid "to find where it goes: photo, barcode, text"
+msgstr "sužinoti, kur išmesti: nuotrauka, brūkšninis kodas, tekstas"
+
+msgid "Find the nearest point on the map"
+msgstr "Rask artimiausią punktą žemėlapyje"
+
+msgid "We show containers, bulky waste sites, collection points for electronics, clothes and batteries, and deposit return machines %s."
+msgstr "Parodysime konteinerius, didelių gabaritų atliekų aikšteles, elektronikos, drabužių, baterijų surinkimo punktus ir taromatus %s."
+
+msgid "Open the map"
+msgstr "Atidaryti žemėlapį"
+
+msgid "Containers for separate collection"
+msgstr "Rūšiavimo konteineriai"
+
+msgid "Where to take %s"
+msgstr "Kur priduoti %s"
+
+msgid "Shops, EMP points"
+msgstr "Parduotuvės, EMP punktai"
+
+msgid "Light bulbs and lamps"
+msgstr "Lemputės ir šviestuvai"
+
+msgid "Shops that sell light bulbs"
+msgstr "Parduotuvės, kuriose parduodamos lemputės"
+
+msgid "Old phone or laptop"
+msgstr "Senas telefonas ar nešiojamasis kompiuteris"
+
+msgid "EMP points, electronics shops"
+msgstr "EMP punktai, technikos parduotuvės"
+
+msgid "Clothes and textiles"
+msgstr "Drabužiai ir tekstilė"
+
+msgid "Mattress and furniture"
+msgstr "Čiužinys ir baldai"
+
+msgid "Bulky waste sites %s"
+msgstr "Didelių gabaritų atliekų aikštelės %s"
+
+msgid "Deposit machine"
+msgstr "Taromatas"
+
+msgid "Frequently asked questions"
+msgstr "Dažni klausimai"
+
+msgid "How do I return deposit bottles to a return machine %s?"
+msgstr "Kaip priduoti užstato butelius į taromatą %s?"
+
+msgid "Bottles and cans with the deposit mark carry a deposit. In %s, return them to a deposit machine, get a receipt and use it at the shop checkout."
+msgstr "Už butelius ir skardines su užstato ženklu mokamas užstatas. %s tokią pakuotę priduokite į taromatą, gaukite kvitą ir panaudokite jį parduotuvės kasoje."
+
+msgid "Where can I take electronics and batteries %s?"
+msgstr "Kur priduoti elektroniką ir baterijas %s?"
+
+msgid "In %s, batteries are usually accepted by supermarkets and EMP points. Electronics are best taken to specialized collection points or electronics shops."
+msgstr "%s baterijas dažnai priima prekybos centrai ir EMP punktai. Elektroniką geriau priduoti į specializuotus surinkimo punktus ar technikos parduotuves."
+
+msgid "Do I need to wash packaging before sorting?"
+msgstr "Ar reikia plauti pakuotę prieš rūšiuojant?"
+
+msgid "Just remove food and liquid leftovers. Packaging shouldn't dirty other waste in the container."
+msgstr "Pakanka pašalinti maisto ir skysčių likučius. Pakuotė neturi tepti kitų atliekų konteineryje."
+
+msgid "Where can I dispose of bulky waste %s?"
+msgstr "Kur išmesti didelių gabaritų atliekas %s?"
+
+msgid "Mattresses, furniture and other large items %s go to bulky waste sites, or you can order a collection."
+msgstr "Čiužiniai, baldai ir stambūs daiktai %s vežami į didelių gabaritų atliekų aikšteles arba užsakomas jų išvežimas."
+
+msgid "Where are the bulky waste sites %s?"
+msgstr "Kur yra didelių gabaritų atliekų aikštelės %s?"
+
+msgid "Open the map and choose the bulky items category. We'll show the nearest sites and their key details."
+msgstr "Atidarykite žemėlapį ir pasirinkite stambių daiktų kategoriją. Parodysime artimiausias aikšteles ir pagrindinę informaciją apie jas."
+
+msgid "Where can I get rid of an old mattress or furniture?"
+msgstr "Kur išmesti seną čiužinį ar baldus?"
+
+msgid "If the item can still be used, try giving it away or selling it first. If not, take it to a bulky waste site."
+msgstr "Jei daiktas dar tinkamas naudoti, pirmiausia pabandykite jį atiduoti ar parduoti. Jei ne — nuvežkite į didelių gabaritų atliekų aikštelę."
+
+msgid "What can go in the yellow container?"
+msgstr "Ką galima mesti į geltoną konteinerį?"
+
+msgid "The yellow container is usually for plastic, metal and composite packaging without food or liquid leftovers."
+msgstr "Į geltoną konteinerį paprastai metamos plastikinės, metalinės ir kombinuotos pakuotės be maisto ir skysčių likučių."
+
+msgid "Where is the nearest bottle deposit machine?"
+msgstr "Kur artimiausias taromatas buteliams?"
+
+msgid "Open the map and choose “Deposit machines”. They are usually near supermarkets."
+msgstr "Atidarykite žemėlapį ir pasirinkite „Taromatai“. Jie dažniausiai stovi prie prekybos centrų."
+
+msgid "Language"
+msgstr "Kalbos pasirinkimas"
+
+msgid "Scroll categories back"
+msgstr "Slinkti kategorijas atgal"
+
+msgid "Popular categories"
+msgstr "Populiarios kategorijos"
+
+msgid "Scroll categories forward"
+msgstr "Slinkti kategorijas pirmyn"
+
+msgid "Give away"
+msgstr "Atiduoti"
+
+msgid "Sell"
+msgstr "Parduoti"
+
+msgid "Return"
+msgstr "Grąžinti"
+
+msgid "Recycle"
+msgstr "Priduoti perdirbti"
+
+msgid "Throw away"
+msgstr "Išmesti"
+
+msgid "Physical location"
+msgstr "Fizinis punktas"
+
+msgid "Online"
+msgstr "Internetu"
+
+msgid "Collection"
+msgstr "Išvežimas"
+
+msgid "Material"
+msgstr "Medžiaga"
+
+msgid "🤖 AI answer, not checked by a person. Check the rules of the collection point before you go."
+msgstr "🤖 DI atsakymas, žmogaus nepatikrintas. Prieš vykdami pasitikslinkite konkretaus surinkimo punkto taisykles."
+
+msgid "Site"
+msgstr "Aikštelė"
+
+msgid "Recommended"
+msgstr "Rekomenduojame"
+
+msgid "Collection point or specialized site"
+msgstr "Surinkimo punktas arba specializuota aikštelė"
+
+msgid "Choose a point that accepts this type of item and check its conditions before you go."
+msgstr "Pasirinkite punktą, kuris priima tokius daiktus, ir prieš vykdami pasitikslinkite sąlygas."
+
+msgid "Separate network of points"
+msgstr "Atskiras punktų tinklas"
+
+msgid "Also suitable"
+msgstr "Taip pat tinka"
+
+msgid "Specialized collection network"
+msgstr "Specializuotas surinkimo tinklas"
+
+msgid "If the item does not go in ordinary containers, look for dedicated collection points for this category."
+msgstr "Jei daikto nepriima į įprastus konteinerius, ieškokite atskirų šios kategorijos surinkimo vietų."
+
+msgid "We use cookies"
+msgstr "Naudojame slapukus"
+
+msgid "Necessary cookies are always on. Analytics cookies are used only with your consent."
+msgstr "Būtinieji — visada įjungti. Analitiniai — tik jums sutikus."
+
+msgid "Close and keep only necessary cookies"
+msgstr "Uždaryti ir palikti tik būtinuosius slapukus"
+
+msgid "Accept all"
+msgstr "Priimti visus"
+
+msgid "Necessary only"
+msgstr "Tik būtinieji"
+
+msgid "Customize"
+msgstr "Nustatyti"
+
+msgid "Necessary"
+msgstr "Būtinieji"
+
+msgid "They make the site work. Without them the site will not work properly."
+msgstr "Užtikrina svetainės veikimą. Be jų svetainė neveiks tinkamai."
+
+msgid "Always active"
+msgstr "Visada aktyvūs"
+
+msgid "12 months"
+msgstr "12 mėn."
+
+msgid "Saves your settings so we do not ask on every visit."
+msgstr "Išsaugo jūsų pasirinktus nustatymus, kad nereikėtų klausti kiekvieno apsilankymo metu."
+
+msgid "Session"
+msgstr "Sesija"
+
+msgid "Keeps your session while you move between pages. Deleted when you close the browser."
+msgstr "Palaiko sesiją naršant tarp puslapių. Ištrinamas uždarius naršyklę."
+
+msgid "Analytics"
+msgstr "Analitiniai"
+
+msgid "Help us improve the site by counting visits and popular pages. Google Analytics may use technical browser identifiers. Used only with your consent."
+msgstr "Padeda tobulinti svetainę: skaičiuoti apsilankymus ir populiarius puslapius. „Google Analytics“ gali naudoti techninius naršyklės identifikatorius. Naudojami tik jums sutikus."
+
+msgid "24 months"
+msgstr "24 mėn."
+
+msgid "Google Analytics. Counts visits and popular pages. Server in the USA. Google is certified under the EU-U.S. Data Privacy Framework."
+msgstr "„Google Analytics“. Skaičiuoja apsilankymus ir populiarius puslapius. Serveris JAV. „Google“ sertifikuota pagal ES ir JAV duomenų privatumo sistemą (EU-U.S. Data Privacy Framework)."
+
+msgid "24 hours"
+msgstr "24 val."
+
+msgid "Distinguishes unique visitors within one day."
+msgstr "Atskiria unikalius lankytojus per vieną dieną."
+
+msgid "Privacy policy ↗"
+msgstr "Privatumo politika ↗"
+
+msgid "Save"
+msgstr "Išsaugoti"
+
+msgid "How we use your photo"
+msgstr "Kaip naudojame nuotraukas"
+
+msgid "Don't upload a photo"
+msgstr "Neįkelti nuotraukos"
+
+msgid "Your photo is analyzed by an AI model only to identify the item."
+msgstr "Jūsų nuotrauką DI algoritmas analizuoja tik tam, kad atpažintų daiktą."
+
+msgid "We remove GPS and all other metadata from the photo before sending it."
+msgstr "Prieš siųsdami pašaliname GPS ir visus nuotraukos metaduomenis."
+
+msgid "We do not keep the photo after showing the result."
+msgstr "Parodę rezultatą nuotraukos nesaugome."
+
+msgid "We send the photo to an AI provider only to recognise the item. Details are in the Privacy policy."
+msgstr "Nuotrauką perduodame DI paslaugos teikėjui tik daiktui atpažinti. Daugiau — Privatumo politikoje."
+
+msgid "The photo is processed on servers in the EU (Vertex AI, European region), with no international data transfer."
+msgstr "Nuotrauka apdorojama ES serveriuose („Vertex AI“, Europos regionas) — be tarptautinio duomenų perdavimo."
+
+msgid "Do not upload photos of people, documents, addresses, license plates or other personal data."
+msgstr "Neįkelkite žmonių, dokumentų, adresų, automobilių numerių ir kitų asmens duomenų nuotraukų."
+
+msgid "The result is generated automatically and may be inaccurate."
+msgstr "Rezultatas sukuriamas automatiškai ir gali būti netikslus."
+
+msgid "Continue with photo"
+msgstr "Tęsti su nuotrauka"
+
+msgid "Materials"
+msgstr "Medžiagos"
+
+msgid "Plastic"
+msgstr "Plastikas"
+
+msgid "Metal"
+msgstr "Metalas"
+
+msgid "Paper and cardboard"
+msgstr "Popierius ir kartonas"
+
+msgid "Glass"
+msgstr "Stiklas"
+
+msgid "Food waste"
+msgstr "Maisto atliekos"
+
+msgid "Deposit"
+msgstr "Užstatas"
+
+msgid "Hazardous waste"
+msgstr "Pavojingos atliekos"
+
+msgid "Electronics and appliances"
+msgstr "Elektronika ir buitinė technika"
+
+msgid "Textiles"
+msgstr "Tekstilė"
+
+msgid "Bulky items"
+msgstr "Didelių gabaritų"
+
+msgid "Cooking oil"
+msgstr "Maistinis aliejus"
+
+msgid "Construction waste"
+msgstr "Statybinės atliekos"
+
+msgid "Machine"
+msgstr "Taromatas"
+
+msgid "Shop/pharmacy"
+msgstr "Parduotuvė / vaistinė"
+
+msgid "Source"
+msgstr "Šaltinis"
+
+msgid "Yellow container"
+msgstr "Geltonas konteineris"
+
+msgid "Packaging: plastic, metal, Tetra Pak and packaging foam"
+msgstr "Pakuotės: plastikas, metalas, tetrapakai ir pakuočių putplastis"
+
+msgid "Green container"
+msgstr "Žalias konteineris"
+
+msgid "Glass bottles and jars without the deposit mark"
+msgstr "Stikliniai buteliai ir stiklainiai be užstato ženklo"
+
+msgid "Blue container"
+msgstr "Mėlynas konteineris"
+
+msgid "Paper and cardboard, not laminated"
+msgstr "Popierius ir kartonas be laminavimo"
+
+msgid "Orange bag"
+msgstr "Oranžinis maišelis"
+
+msgid "Food waste, if your yard has this collection"
+msgstr "Maisto atliekos, jei kieme yra toks surinkimas"
+
+msgid "Black container"
+msgstr "Juodas konteineris"
+
+msgid "Mixed household waste that can't be recycled"
+msgstr "Mišrios komunalinės atliekos, netinkamos perdirbti"
+
+msgctxt "country name"
+msgid "Lithuania"
+msgstr "Lietuva"
+
+msgctxt "country name, genitive"
+msgid "Lithuania"
+msgstr "Lietuvos"
+
+msgctxt "country name, locative"
+msgid "Lithuania"
+msgstr "Lietuvoje"
+
+msgid "in Lithuania"
+msgstr "Lietuvoje"
+
+msgctxt "city name"
+msgid "Vilnius"
+msgstr "Vilnius"
+
+msgctxt "city name, genitive"
+msgid "Vilnius"
+msgstr "Vilniaus"
+
+msgctxt "city name, locative"
+msgid "Vilnius"
+msgstr "Vilniuje"
+
+msgid "in Vilnius"
+msgstr "Vilniuje"
+
+msgid "Vilnius city"
+msgstr "Vilniaus miesto"
+
+msgid "Empty query"
+msgstr "Tuščia užklausa"
+
+msgid "item from a photo"
+msgstr "daiktas iš nuotraukos"
+
+msgid "Search result"
+msgstr "Paieškos rezultatas"
+
+msgid "%1$s: where to take it %2$s — Recycle"
+msgstr "%1$s: kur priduoti %2$s — Recycle"
+
+msgid "%s has five container colors: yellow, green, blue, orange and black. See where specific items go and what to hand in separately."
+msgstr "%s yra penkių spalvų konteineriai: geltoni, žali, mėlyni, oranžiniai ir juodi. Žiūrėkite, kur dėti konkrečius daiktus ir ką priduoti atskirai."
+
+msgid "How to return bottles and cans in %s: where to find the deposit mark, what the machines accept, how to get your deposit back and where to find points nearby."
+msgstr "Kaip priduoti butelius ir skardines %s: kur rasti užstato ženklą, ką priima taromatai, kaip atgauti užstatą ir kur rasti artimiausias vietas."
+
+msgid "Analyzing..."
+msgstr "Analizuojame..."
+
+msgid "Analyzing “%s”..."
+msgstr "Analizuojame „%s“..."
+
+msgid "The search didn't work. Please try again."
+msgstr "Nepavyko atlikti paieškos. Bandykite dar kartą."
+
+msgid "Nothing found."
+msgstr "Nieko nerasta."
+
+msgid "Contacts"
+msgstr "Kontaktai"
+
+msgid "Found an error, want to suggest a collection point or just get in touch? Write to us."
+msgstr "Radote klaidą, norite pasiūlyti surinkimo punktą ar tiesiog parašyti — esame pasiekiami."
+
+msgid "Write to us"
+msgstr "Parašykite mums"
+
+msgid "Privacy policy, use of cookies, terms of use and data sources."
+msgstr "Privatumo politika, slapukų naudojimas, svetainės naudojimosi taisyklės ir duomenų šaltiniai."
+
+msgid "Find the deposit mark"
+msgstr "Raskite užstato ženklą"
+
+msgid "The bottle or can label must show the deposit system mark (a “D” and a barcode)."
+msgstr "Ant butelio ar skardinės etiketės turi būti užstato sistemos ženklas („D“ ir brūkšninis kodas)."
+
+msgid "Take it to a shop"
+msgstr "Nuneškite į parduotuvę"
+
+msgid "Deposit machines stand at the entrance of Maxima, Rimi, IKI and other large shops."
+msgstr "Taromatai stovi prie „Maximos“, „Rimi“, IKI ir kitų didelių parduotuvių įėjimų."
+
+msgid "Scan the container"
+msgstr "Nuskenuokite tarą"
+
+msgid "The machine reads the barcode and accepts bottles and cans one at a time."
+msgstr "Automatas nuskaito brūkšninį kodą ir priima butelius ar skardines po vieną."
+
+msgid "Take the receipt"
+msgstr "Pasiimkite kvitą"
+
+msgid "Exchange the receipt for cash at the checkout or use it as a discount on your purchase."
+msgstr "Kvitą iškeiskite į pinigus kasoje arba panaudokite kaip nuolaidą pirkdami."
+
+msgid "Accepted"
+msgstr "Priima"
+
+msgid "PET plastic bottles (0.1–3 l) with the deposit mark"
+msgstr "Plastikiniai PET buteliai (0,1–3 l) su užstato ženklu"
+
+msgid "Glass bottles with the deposit system mark"
+msgstr "Stikliniai buteliai su užstato sistemos ženklu"
+
+msgid "Aluminum and tin drink cans"
+msgstr "Aliumininės ir skardinės gėrimų skardinės"
+
+msgid "Not accepted"
+msgstr "Nepriima"
+
+msgid "Bottles without the deposit mark"
+msgstr "Butelių be užstato ženklo"
+
+msgid "Broken glass"
+msgstr "Sudužusio stiklo"
+
+msgid "Containers bought in another country"
+msgstr "Taros, pirktos kitoje šalyje"
+
+msgid "Badly crushed or dirty containers may not scan"
+msgstr "Stipriai suglamžytos ar nešvarios taros — gali būti nenuskaityta"
+
+msgid "How much is the deposit per bottle?"
+msgstr "Kiek kainuoja užstatas už butelį?"
+
+msgid "The deposit is fixed at 10 euro cents per container, whatever its size or type. It was set in 2015 by the Ministry of Environment of Lithuania."
+msgstr "Užstatas fiksuotas — 10 euro centų už taros vienetą, nepriklausomai nuo tūrio ir pakuotės rūšies. Jį 2015 metais nustatė Lietuvos aplinkos ministerija."
+
+msgid "Can I return containers bought outside Lithuania?"
+msgstr "Ar galima priduoti ne Lietuvoje pirktą tarą?"
+
+msgid "No, the Lithuanian deposit system only accepts containers with the local deposit mark."
+msgstr "Ne, Lietuvos užstato sistema priima tik tarą su vietiniu užstato ženklu."
+
+msgid "What if the machine is broken or full?"
+msgstr "Ką daryti, jei automatas sugedęs ar perpildytas?"
+
+msgid "Try another machine nearby. You can find them on the map of collection points."
+msgstr "Pabandykite kitą netoliese esantį automatą — jų sąrašas yra surinkimo punktų žemėlapyje."
+
+msgid "Lithuania has a deposit return system (DGS): you get the deposit back for marked bottles and cans at a return machine in any large shop."
+msgstr "Lietuvoje veikia užstato sistema (DGS): už paženklintus butelius ir skardines užstatą galima atgauti taromate bet kurioje didelėje parduotuvėje."
+
+msgid "Bottles and cans for the deposit return machine"
+msgstr "Buteliai ir skardinės, priduodami į taromatą"
+
+msgid "What the machines accept"
+msgstr "Ką priima taromatai"
+
+msgid "Find a machine nearby"
+msgstr "Rasti taromatą netoliese"
+
+msgid "See the nearest deposit return machines on the map of collection points."
+msgstr "Peržiūrėkite artimiausius taromatus surinkimo punktų žemėlapyje."
+
+msgid "Open the map →"
+msgstr "Atidaryti žemėlapį →"
+
+msgid "Deposit FAQ"
+msgstr "Dažni klausimai apie užstatą"
+
+msgid "How to return bottles in Lithuania"
+msgstr "Kaip priduoti butelius Lietuvoje"
+
+msgid "Search"
+msgstr "Paieška"
+
+msgid "Type an item in the search bar"
+msgstr "Įveskite daiktą paieškoje"
+
+msgid "This page shows the result after you search from the search bar."
+msgstr "Šiame puslapyje rodomas rezultatas po užklausos paieškos laukelyje."
+
+msgid "Back to home page"
+msgstr "Grįžti į pradžią"
+
+msgid "Categories"
+msgstr "Kategorijos"
+
+msgid "Where it goes"
+msgstr "Kur dėti"
+
+msgid "Option"
+msgstr "Variantas"
+
+msgid "Read also"
+msgstr "Skaitykite taip pat"
+
+msgid "Plastic bottle (no deposit)"
+msgstr "Plastikinis butelis (be užstato)"
+
+msgid "Metal can"
+msgstr "Metalinė skardinė"
+
+msgid "Tetra Pak (milk, juice)"
+msgstr "Tetrapakas (pienas, sultys)"
+
+msgid "Yogurt pot (rinsed)"
+msgstr "Jogurto indelis (praskalautas)"
+
+msgid "Metal jar lid"
+msgstr "Metalinis stiklainio dangtelis"
+
+msgid "Plastic bag, film"
+msgstr "Polietileno maišelis, plėvelė"
+
+msgid "Packaging foam"
+msgstr "Pakuočių putplastis"
+
+msgid "Large scrap metal does not go here: it needs a separate paid collection (EMP, Metruna) and by law cannot go in the container."
+msgstr "Stambaus metalo laužo čia nedėkite — jis išvežamas atskirai ir mokamai (EMP, „Metruna“), į konteinerį dėti draudžiama."
+
+msgid "Glass bottle or jar"
+msgstr "Stiklinis butelis ar stiklainis"
+
+msgid "Paper, cardboard (not laminated)"
+msgstr "Popierius, kartonas (be laminavimo)"
+
+msgid "Newspapers, magazines"
+msgstr "Laikraščiai, žurnalai"
+
+msgid "Cores, peels, food leftovers"
+msgstr "Graužtukai, žievės, maisto likučiai"
+
+msgid "Tie the bag tightly and put it in the food waste container if your yard has one; if not, in the black container."
+msgstr "Maišelį sandariai užriškite ir išmeskite į maisto atliekų konteinerį, jei jis yra kieme, — jei ne, į juodą konteinerį."
+
+msgid "Used paper napkin"
+msgstr "Panaudota popierinė servetėlė"
+
+msgid "Disposable diaper"
+msgstr "Vienkartinė sauskelnė"
+
+msgid "Used toothbrush"
+msgstr "Panaudotas dantų šepetėlis"
+
+msgid "Greasy pizza box"
+msgstr "Riebi picos dėžutė"
+
+msgid "Receipt (thermal paper)"
+msgstr "Čekis, kvitas (terminis popierius)"
+
+msgid "Shop"
+msgstr "Parduotuvė"
+
+msgid "Battery, accumulator"
+msgstr "Baterija, akumuliatorius"
+
+msgid "Old clothes"
+msgstr "Seni drabužiai"
+
+msgid "Cooking oil (used)"
+msgstr "Maistinis aliejus (panaudotas)"
+
+msgid "Construction debris"
+msgstr "Statybinės atliekos"
+
+msgid "Window glass, mirror"
+msgstr "Lango stiklas, veidrodis"
+
+msgid "What if I'm not sure which container an item goes in?"
+msgstr "Ką daryti, jei nežinai, į kurį konteinerį dėti daiktą?"
+
+msgid "Use the search on this site: take a photo of the item, describe it or scan its barcode."
+msgstr "Naudokitės šios svetainės paieška — nufotografuokite daiktą, aprašykite žodžiais arba nuskenuokite brūkšninį kodą."
+
+msgid "Do I need to wash packaging before throwing it away?"
+msgstr "Ar reikia plauti pakuotę prieš išmetant?"
+
+msgid "A quick rinse to remove food is enough. It doesn't have to be perfectly clean, but dirty packaging spoils a batch of recyclables."
+msgstr "Pakanka nuplauti maisto likučius — idealaus švarumo nereikia, bet nešvari pakuotė gadina antrinių žaliavų partiją."
+
+msgid "What do I do with bulky waste that doesn't fit in a container?"
+msgstr "Ką daryti su didelių gabaritų atliekomis, kurios netelpa į konteinerį?"
+
+msgid "Furniture, mattresses and appliances don't go in ordinary bins. Take them to a special site or order a collection."
+msgstr "Baldų, čiužinių ir technikos į įprastus konteinerius nededa — priduokite juos specialiose aikštelėse arba užsakykite išvežimą."
+
+msgid "%s has five container colors. Below is a table of specific items so you don't have to guess what goes where."
+msgstr "%s yra penkių spalvų konteineriai. Žemiau — konkrečių daiktų lentelė, kad nereikėtų spėlioti, kur ką dėti."
+
+msgid "Five containers"
+msgstr "Penki konteineriai"
+
+msgid "Where a specific item goes"
+msgstr "Kur dėti konkretų daiktą"
+
+msgid "Not in containers"
+msgstr "Ne į konteinerius"
+
+msgid "These items are handed in separately: to a shop, a special network of points or a waste site."
+msgstr "Šie daiktai priduodami atskirai: į parduotuvę, specialų punktų tinklą arba aikštelę."
+
+msgid "Oil goes in the “Riebukas” containers (VASA), free of charge. Pour cooled oil into any sealed container; no need to wash it."
+msgstr "Aliejus — į „Riebukas“ tinklo konteinerius (VASA), nemokamai. Atvėsusį aliejų supilkite į bet kokią sandariai uždaromą talpą, plauti nereikia."
+
+msgid "Sorting FAQ"
+msgstr "Dažni klausimai apie rūšiavimą"
+
+msgid "📅 Updated: %s"
+msgstr "📅 Atnaujinta: %s"
+
+msgid "⏱️ %d min read"
+msgstr "⏱️ %d min. skaitymo"
+
+msgid "✓ Prepared by the editors"
+msgstr "✓ Parengė redakcija"
+
+msgid "In short"
+msgstr "Trumpai: svarbiausia"
+
+msgid "Material tags"
+msgstr "Medžiagos žymos"
+
+msgid "Go to search →"
+msgstr "Eiti į paiešką →"
+
+msgid "Article contents"
+msgstr "Straipsnio turinys"
+
+msgid "Contents"
+msgstr "Turinys"
+
+msgid "Checked: %s"
+msgstr "Patikrinta: %s"
+
+msgid "Available actions"
+msgstr "Galimi veiksmai"
+
+msgid "Map of options"
+msgstr "Veiksmų galimybių žemėlapis"
+
+msgid "Map of collection points"
+msgstr "Surinkimo punktų žemėlapis"
+
+msgid "Important conditions"
+msgstr "Svarbios sąlygos"
+
+msgid "Good to know"
+msgstr "Naudinga žinoti"
+
+msgid "For example: mattress, battery..."
+msgstr "Pavyzdžiui: čiužinys, baterija..."
+
+msgid "Take a photo"
+msgstr "Nufotografuoti"
+
+msgid "Scan a barcode"
+msgstr "Nuskenuoti brūkšninį kodą"
+
+msgid "Find"
+msgstr "Rasti"
+
+msgid "Clear search"
+msgstr "Išvalyti paiešką"
+
+msgid "Take a photo or describe it"
+msgstr "Nufotografuok arba aprašyk"
+
+msgid "Camera, text or barcode, whichever suits you."
+msgstr "Kamera, tekstas ar brūkšninis kodas — kaip patogiau."
+
+msgid "The AI suggests a category"
+msgstr "DI pasiūlo kategoriją"
+
+msgid "You learn exactly where it belongs, and why."
+msgstr "Sužinai, kur tiksliai tai priklauso — ir kodėl."
+
+msgid "You find a point nearby"
+msgstr "Randi punktą netoliese"
+
+msgid "The nearest container, machine or collection point."
+msgstr "Artimiausias konteineris, taromatas ar surinkimo punktas."
+
+msgid "How to use the recycling assistant"
+msgstr "Kaip naudotis perdirbimo pagalbininku"
+
+msgid "Orange container"
+msgstr "Oranžinis konteineris"
+
+msgid "FAQ"
+msgstr "DUK"

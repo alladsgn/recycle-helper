@@ -1,9 +1,9 @@
 <?php
 /**
- * REST-эндпоинт /wp-json/recycle/v1/points
+ * REST endpoint /wp-json/recycle/v1/points
  *
- * Отдаёт опубликованные точки для карты.
- * Служебные поля импорта не включаются в публичный JSON.
+ * Returns published points for the map.
+ * Internal import fields are not included in the public JSON.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

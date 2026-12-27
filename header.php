@@ -59,20 +59,12 @@ if ( '' === $rh_current_language ) {
 }
 
 $rh_header_texts = array(
-	'language_select' => __( 'Выбор языка', 'recycle-helper' ),
-	'categories_prev' => __( 'Прокрутить категории назад', 'recycle-helper' ),
-	'categories_label' => __( 'Популярные категории', 'recycle-helper' ),
-	'categories_next' => __( 'Прокрутить категории вперёд', 'recycle-helper' ),
+	'language_select' => __( 'Language', 'recycle-helper' ),
+	'categories_prev' => __( 'Scroll categories back', 'recycle-helper' ),
+	'categories_label' => __( 'Popular categories', 'recycle-helper' ),
+	'categories_next' => __( 'Scroll categories forward', 'recycle-helper' ),
 );
 
-if ( 'en' === $rh_current_language ) {
-	$rh_header_texts = array(
-		'language_select' => 'Language selector',
-		'categories_prev' => 'Scroll categories back',
-		'categories_label' => 'Popular categories',
-		'categories_next' => 'Scroll categories forward',
-	);
-}
 ?>
 
 <header class="rh-header">
@@ -124,36 +116,12 @@ if ( 'en' === $rh_current_language ) {
 		<nav class="rh-header__categories" data-header-categories-track aria-label="<?php echo esc_attr( $rh_header_texts['categories_label'] ); ?>">
 			<?php
 			$categories = function_exists( 'rh_get_material_category_terms' ) ? rh_get_material_category_terms() : get_terms( array( 'taxonomy' => 'material_category', 'hide_empty' => false ) );
-			if ( ( is_wp_error( $categories ) || empty( $categories ) ) && 'en' === $rh_current_language ) {
-				$categories = get_terms(
-					array(
-						'taxonomy'   => 'material_category',
-						'hide_empty' => false,
-						'lang'       => '',
-					)
-				);
-			}
-
-			$rh_category_labels_en = array(
-				'paper'              => 'Paper and cardboard',
-				'deposit'            => 'Deposit',
-				'bulky'              => 'Bulky waste',
-				'metal'              => 'Metal',
-				'hazardous'          => 'Hazardous waste',
-				'cooking-oil'        => 'Cooking oil',
-				'food-waste'         => 'Food waste',
-				'plastic'            => 'Plastic',
-				'glass'              => 'Glass',
-				'construction-waste' => 'Construction waste',
-				'textile'            => 'Textiles',
-				'electronics'        => 'Electronics',
-			);
 
 			if ( ! is_wp_error( $categories ) ) :
 				foreach ( $categories as $cat ) :
 					$category_key = function_exists( 'rh_get_material_category_key' ) ? rh_get_material_category_key( $cat ) : $cat->slug;
 					$category_url = 'deposit' === $category_key ? rh_localized_url( '/bottle-deposit/' ) : add_query_arg( 'category', $category_key, rh_localized_url( '/materials/' ) );
-					$category_label = 'en' === $rh_current_language && isset( $rh_category_labels_en[ $cat->slug ] ) ? $rh_category_labels_en[ $cat->slug ] : $cat->name;
+					$category_label = $cat->name;
 					?>
 					<a href="<?php echo esc_url( $category_url ); ?>" class="rh-chip">
 						<?php echo esc_html( $category_label ); ?>

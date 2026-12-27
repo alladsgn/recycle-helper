@@ -1,6 +1,6 @@
 <?php
 /**
- * Архив CPT «material» = единая страница «Куда выбросить?».
+ * Archive of the "material" post type: the single "Where to dispose?" page.
  */
 
 get_header();
@@ -28,24 +28,24 @@ $materials = get_posts(
 );
 ?>
 
-<nav class="rh-breadcrumbs" aria-label="<?php esc_attr_e( 'Хлебные крошки', 'recycle-helper' ); ?>">
-	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Главная', 'recycle-helper' ); ?></a>
+<nav class="rh-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'recycle-helper' ); ?>">
+	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'recycle-helper' ); ?></a>
 	<span aria-hidden="true">→</span>
-	<span class="is-current"><?php esc_html_e( 'Куда выбросить?', 'recycle-helper' ); ?></span>
+	<span class="is-current"><?php esc_html_e( 'Where to dispose?', 'recycle-helper' ); ?></span>
 </nav>
 
 <header class="rh-page__hero rh-page__hero--materials">
-	<h1><?php esc_html_e( 'Куда выбросить?', 'recycle-helper' ); ?></h1>
-	<p><?php echo esc_html( sprintf( __( 'Полный список материалов: как сортировать, куда сдавать и что с этим делать %s. Отфильтруйте по категории или способу сдачи.', 'recycle-helper' ), $region_in ) ); ?></p>
+	<h1><?php esc_html_e( 'Where to dispose?', 'recycle-helper' ); ?></h1>
+	<p><?php echo esc_html( sprintf( __( 'The full list of materials: how to sort them, where to take them and what to do with them %s. Filter by category or disposal method.', 'recycle-helper' ), $region_in ) ); ?></p>
 </header>
 
 <section class="rh-materials" data-materials-catalog>
 	<div class="rh-materials__toolbar">
-		<div class="rh-material-filters" aria-label="<?php esc_attr_e( 'Фильтры материалов', 'recycle-helper' ); ?>">
+		<div class="rh-material-filters" aria-label="<?php esc_attr_e( 'Material filters', 'recycle-helper' ); ?>">
 			<label class="rh-material-filter">
-				<span class="rh-material-filter__label"><?php esc_html_e( 'Категория:', 'recycle-helper' ); ?></span>
-				<select class="rh-material-filter__select" data-filter-group="category" aria-label="<?php esc_attr_e( 'Категория', 'recycle-helper' ); ?>">
-					<option value="all"><?php esc_html_e( 'Все', 'recycle-helper' ); ?></option>
+				<span class="rh-material-filter__label"><?php esc_html_e( 'Category:', 'recycle-helper' ); ?></span>
+				<select class="rh-material-filter__select" data-filter-group="category" aria-label="<?php esc_attr_e( 'Category', 'recycle-helper' ); ?>">
+					<option value="all"><?php esc_html_e( 'All', 'recycle-helper' ); ?></option>
 					<?php if ( ! is_wp_error( $material_terms ) ) : ?>
 						<?php foreach ( $material_terms as $term ) : ?>
 							<?php $category_key = function_exists( 'rh_get_material_category_key' ) ? rh_get_material_category_key( $term ) : $term->slug; ?>
@@ -56,9 +56,9 @@ $materials = get_posts(
 			</label>
 
 			<label class="rh-material-filter">
-				<span class="rh-material-filter__label"><?php esc_html_e( 'Способ сдачи:', 'recycle-helper' ); ?></span>
-				<select class="rh-material-filter__select" data-filter-group="dropoff" aria-label="<?php esc_attr_e( 'Способ сдачи', 'recycle-helper' ); ?>">
-					<option value="all"><?php esc_html_e( 'Все', 'recycle-helper' ); ?></option>
+				<span class="rh-material-filter__label"><?php esc_html_e( 'Disposal method:', 'recycle-helper' ); ?></span>
+				<select class="rh-material-filter__select" data-filter-group="dropoff" aria-label="<?php esc_attr_e( 'Disposal method', 'recycle-helper' ); ?>">
+					<option value="all"><?php esc_html_e( 'All', 'recycle-helper' ); ?></option>
 					<?php foreach ( $dropoff_methods as $method_value => $method_label ) : ?>
 						<option value="<?php echo esc_attr( $method_value ); ?>"><?php echo esc_html( $method_label ); ?></option>
 					<?php endforeach; ?>
@@ -67,7 +67,7 @@ $materials = get_posts(
 		</div>
 
 		<p class="rh-materials__count">
-			<?php esc_html_e( 'Показано:', 'recycle-helper' ); ?>
+			<?php esc_html_e( 'Showing:', 'recycle-helper' ); ?>
 			<span data-materials-count><?php echo esc_html( count( $materials ) ); ?></span>
 		</p>
 	</div>
@@ -78,9 +78,9 @@ $materials = get_posts(
 				<?php get_template_part( 'template-parts/material-card', null, array( 'post' => $material ) ); ?>
 			<?php endforeach; ?>
 		</div>
-		<p class="rh-materials__empty" data-materials-empty hidden><?php esc_html_e( 'По выбранным фильтрам пока ничего не найдено.', 'recycle-helper' ); ?></p>
+		<p class="rh-materials__empty" data-materials-empty hidden><?php esc_html_e( 'Nothing matches these filters yet.', 'recycle-helper' ); ?></p>
 	<?php else : ?>
-		<p class="rh-materials__empty"><?php esc_html_e( 'Материалы пока не добавлены.', 'recycle-helper' ); ?></p>
+		<p class="rh-materials__empty"><?php esc_html_e( 'No materials have been added yet.', 'recycle-helper' ); ?></p>
 	<?php endif; ?>
 </section>
 

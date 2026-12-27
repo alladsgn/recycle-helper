@@ -12,19 +12,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function rh_get_action_codes() {
 	return array(
-		'GIVE_AWAY' => __( 'Отдать', 'recycle-helper' ),
-		'SELL'      => __( 'Продать', 'recycle-helper' ),
-		'RETURN'    => __( 'Вернуть', 'recycle-helper' ),
-		'RECYCLE'   => __( 'Сдать на переработку', 'recycle-helper' ),
-		'DISPOSE'   => __( 'Выбросить', 'recycle-helper' ),
+		'GIVE_AWAY' => __( 'Give away', 'recycle-helper' ),
+		'SELL'      => __( 'Sell', 'recycle-helper' ),
+		'RETURN'    => __( 'Return', 'recycle-helper' ),
+		'RECYCLE'   => __( 'Recycle', 'recycle-helper' ),
+		'DISPOSE'   => __( 'Throw away', 'recycle-helper' ),
 	);
 }
 
 function rh_get_action_mode_codes() {
 	return array(
-		'DROP_OFF' => __( 'Физический пункт', 'recycle-helper' ),
-		'ONLINE'   => __( 'Онлайн', 'recycle-helper' ),
-		'PICKUP'   => __( 'Вывоз', 'recycle-helper' ),
+		'DROP_OFF' => __( 'Physical location', 'recycle-helper' ),
+		'ONLINE'   => __( 'Online', 'recycle-helper' ),
+		'PICKUP'   => __( 'Collection', 'recycle-helper' ),
 	);
 }
 
@@ -315,11 +315,11 @@ function rh_register_action_option_entities() {
 		'rh_provider',
 		array(
 			'labels' => array(
-				'name'          => __( 'Провайдеры действий', 'recycle-helper' ),
-				'singular_name' => __( 'Провайдер действий', 'recycle-helper' ),
-				'add_new_item'  => __( 'Добавить провайдера', 'recycle-helper' ),
-				'edit_item'     => __( 'Редактировать провайдера', 'recycle-helper' ),
-				'menu_name'     => __( 'Провайдеры действий', 'recycle-helper' ),
+				'name'          => __( 'Action providers', 'recycle-helper' ),
+				'singular_name' => __( 'Action provider', 'recycle-helper' ),
+				'add_new_item'  => __( 'Add provider', 'recycle-helper' ),
+				'edit_item'     => __( 'Edit provider', 'recycle-helper' ),
+				'menu_name'     => __( 'Action providers', 'recycle-helper' ),
 			),
 			'public'       => false,
 			'show_ui'      => true,
@@ -333,11 +333,11 @@ function rh_register_action_option_entities() {
 		'rh_action_option',
 		array(
 			'labels' => array(
-				'name'          => __( 'Варианты действий', 'recycle-helper' ),
-				'singular_name' => __( 'Вариант действия', 'recycle-helper' ),
-				'add_new_item'  => __( 'Добавить вариант', 'recycle-helper' ),
-				'edit_item'     => __( 'Редактировать вариант', 'recycle-helper' ),
-				'menu_name'     => __( 'Варианты действий', 'recycle-helper' ),
+				'name'          => __( 'Action options', 'recycle-helper' ),
+				'singular_name' => __( 'Action option', 'recycle-helper' ),
+				'add_new_item'  => __( 'Add option', 'recycle-helper' ),
+				'edit_item'     => __( 'Edit option', 'recycle-helper' ),
+				'menu_name'     => __( 'Action options', 'recycle-helper' ),
 			),
 			'public'       => false,
 			'show_ui'      => true,
@@ -352,8 +352,8 @@ function rh_register_action_option_entities() {
 		array( 'rh_item', 'search_result', 'rh_action_option' ),
 		array(
 			'labels'       => array(
-				'name'          => __( 'Категории вещи', 'recycle-helper' ),
-				'singular_name' => __( 'Категория вещи', 'recycle-helper' ),
+				'name'          => __( 'Item categories', 'recycle-helper' ),
+				'singular_name' => __( 'Item category', 'recycle-helper' ),
 			),
 			'public'       => false,
 			'show_ui'      => true,
@@ -480,10 +480,10 @@ function rh_get_provider_summary_languages() {
 
 function rh_get_provider_summary_language_labels() {
 	return array(
-		'ru' => __( 'Русский', 'recycle-helper' ),
+		'ru' => __( 'Russian', 'recycle-helper' ),
 		'lt' => __( 'Lietuvių', 'recycle-helper' ),
 		'en' => __( 'English', 'recycle-helper' ),
-		'uk' => __( 'Українська', 'recycle-helper' ),
+		'uk' => __( 'Ukrainian', 'recycle-helper' ),
 	);
 }
 
@@ -681,9 +681,9 @@ function rh_get_action_option_posts_for_select() {
 }
 
 function rh_register_action_option_metaboxes() {
-	add_meta_box( 'rh_provider_details', __( 'Данные провайдера', 'recycle-helper' ), 'rh_render_provider_metabox', 'rh_provider', 'normal', 'high' );
-	add_meta_box( 'rh_provider_summary', __( 'Короткое описание сервиса', 'recycle-helper' ), 'rh_render_provider_summary_metabox', 'rh_provider', 'normal', 'default' );
-	add_meta_box( 'rh_action_option_details', __( 'Данные варианта действия', 'recycle-helper' ), 'rh_render_action_option_metabox', 'rh_action_option', 'normal', 'high' );
+	add_meta_box( 'rh_provider_details', __( 'Provider details', 'recycle-helper' ), 'rh_render_provider_metabox', 'rh_provider', 'normal', 'high' );
+	add_meta_box( 'rh_provider_summary', __( 'Short service description', 'recycle-helper' ), 'rh_render_provider_summary_metabox', 'rh_provider', 'normal', 'default' );
+	add_meta_box( 'rh_action_option_details', __( 'Action option details', 'recycle-helper' ), 'rh_render_action_option_metabox', 'rh_action_option', 'normal', 'high' );
 	add_meta_box( 'rh_search_result_action_options', __( 'ADVANCED / LEGACY — action overrides', 'recycle-helper' ), 'rh_render_search_result_action_options_metabox', 'search_result', 'side', 'low' );
 }
 add_action( 'add_meta_boxes', 'rh_register_action_option_metaboxes' );
@@ -720,7 +720,7 @@ function rh_render_provider_summary_metabox( $post ) {
 	$labels  = rh_get_provider_summary_language_labels();
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Общее описание сервиса. Показывается на карточках вещей и не должно содержать информацию, специфичную для конкретного предмета.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'General description of the service. Shown on item cards, so it must not contain information specific to one item.', 'recycle-helper' ); ?>
 	</p>
 	<?php foreach ( rh_get_provider_summary_languages() as $lang ) : ?>
 		<p>
@@ -806,9 +806,9 @@ function rh_render_search_result_action_options_metabox( $post ) {
 	$options  = rh_get_action_option_posts_for_select();
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Эти поля сохранены для совместимости и ручных исключений. Для новых страниц категории должны приходить из canonical rh_item, а обычные правила — из LOCAL RULES.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'These fields are kept for compatibility and manual exceptions. For new pages, categories should come from the canonical rh_item and regular rules from LOCAL RULES.', 'recycle-helper' ); ?>
 	</p>
-	<p><strong><?php esc_html_e( 'Legacy категории вещи на search_result', 'recycle-helper' ); ?></strong></p>
+	<p><strong><?php esc_html_e( 'Legacy item categories on search_result', 'recycle-helper' ); ?></strong></p>
 	<?php foreach ( rh_get_item_category_config( 'ru' ) as $code => $category ) : ?>
 		<?php if ( 'GENERAL_REUSABLE' === $code ) : ?>
 			<?php continue; ?>
@@ -819,7 +819,7 @@ function rh_render_search_result_action_options_metabox( $post ) {
 		</label>
 	<?php endforeach; ?>
 	<p>
-		<label for="rh_action_option_include_ids"><strong><?php esc_html_e( 'Legacy include: включить конкретные варианты', 'recycle-helper' ); ?></strong></label>
+		<label for="rh_action_option_include_ids"><strong><?php esc_html_e( 'Legacy include: add specific options', 'recycle-helper' ); ?></strong></label>
 		<select class="widefat" id="rh_action_option_include_ids" name="rh_action_option_include_ids[]" multiple size="5">
 			<?php foreach ( $options as $id => $label ) : ?>
 				<option value="<?php echo esc_attr( $id ); ?>" <?php selected( in_array( (int) $id, $included, true ) ); ?>><?php echo esc_html( $label ); ?></option>
@@ -827,7 +827,7 @@ function rh_render_search_result_action_options_metabox( $post ) {
 		</select>
 	</p>
 	<p>
-		<label for="rh_action_option_exclude_ids"><strong><?php esc_html_e( 'Legacy exclude: исключить конкретные варианты', 'recycle-helper' ); ?></strong></label>
+		<label for="rh_action_option_exclude_ids"><strong><?php esc_html_e( 'Legacy exclude: remove specific options', 'recycle-helper' ); ?></strong></label>
 		<select class="widefat" id="rh_action_option_exclude_ids" name="rh_action_option_exclude_ids[]" multiple size="5">
 			<?php foreach ( $options as $id => $label ) : ?>
 				<option value="<?php echo esc_attr( $id ); ?>" <?php selected( in_array( (int) $id, $excluded, true ) ); ?>><?php echo esc_html( $label ); ?></option>
@@ -1836,8 +1836,8 @@ function rh_import_editorial_action_options( $dry_run = true ) {
 function rh_add_action_options_import_page() {
 	add_submenu_page(
 		'edit.php?post_type=rh_action_option',
-		__( 'Редакционные варианты действий', 'recycle-helper' ),
-		__( 'Импорт действий', 'recycle-helper' ),
+		__( 'Editorial action options', 'recycle-helper' ),
+		__( 'Import actions', 'recycle-helper' ),
 		'manage_options',
 		'rh-action-options-import',
 		'rh_render_action_options_import_page'
@@ -1853,7 +1853,7 @@ function rh_render_action_options_import_page() {
 	$dry_run = rh_import_editorial_action_options( true );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Редакционные варианты действий', 'recycle-helper' ); ?></h1>
+		<h1><?php esc_html_e( 'Editorial action options', 'recycle-helper' ); ?></h1>
 		<p><?php echo esc_html( rh_editorial_action_options_seed_file_path() ); ?></p>
 		<?php if ( is_wp_error( $dry_run ) ) : ?>
 			<div class="notice notice-error"><p><?php echo esc_html( $dry_run->get_error_message() ); ?></p></div>
@@ -1862,7 +1862,7 @@ function rh_render_action_options_import_page() {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="rh_import_editorial_action_options">
 				<?php wp_nonce_field( 'rh_import_editorial_action_options' ); ?>
-				<?php submit_button( __( 'Импортировать', 'recycle-helper' ) ); ?>
+				<?php submit_button( __( 'Import', 'recycle-helper' ) ); ?>
 			</form>
 		<?php endif; ?>
 	</div>
@@ -1871,7 +1871,7 @@ function rh_render_action_options_import_page() {
 
 function rh_handle_editorial_action_options_import() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_editorial_action_options' );

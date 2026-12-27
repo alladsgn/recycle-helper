@@ -2,13 +2,13 @@
 Theme Name: Recycle Helper
 Theme URI: https://recycle.lt
 Author: Recycle.lt team
-Description: Тема для «Помощник переработки» — справочник по утилизации и переработке отходов в Вильнюсе.
+Description: GoesWhere — a recycling and waste disposal guide for Vilnius.
 Version: 0.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: recycle-helper
 */
 
-/* Реальные стили лежат в assets/css/main.css — подключаются через functions.php.
-   Этот файл WordPress требует по стандарту, но использовать для стилей не будем,
-   чтобы не путать один большой файл с организованной структурой. */
+/* The real styles live in assets/css/main.css and are loaded from inc/setup.php.
+   WordPress requires this file by convention, but it is not used for styles,
+   to keep the organised structure in one place. */

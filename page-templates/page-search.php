@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Результат поиска
+ * Template Name: Search result
  */
 
 get_header();
@@ -13,19 +13,19 @@ $category_key = $category_key ? $category_key : 'bulky';
 $read_also    = ( $ai_result && function_exists( 'rh_ai_result_get_read_also_posts' ) ) ? rh_ai_result_get_read_also_posts( $category['key'] ?? '' ) : array();
 ?>
 
-<nav class="rh-breadcrumbs" data-result-breadcrumbs aria-label="<?php esc_attr_e( 'Хлебные крошки', 'recycle-helper' ); ?>">
-	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Главная', 'recycle-helper' ); ?></a>
+<nav class="rh-breadcrumbs" data-result-breadcrumbs aria-label="<?php esc_attr_e( 'Breadcrumbs', 'recycle-helper' ); ?>">
+	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'recycle-helper' ); ?></a>
 	<span aria-hidden="true">→</span>
-	<span class="is-current"><?php esc_html_e( 'Результат поиска', 'recycle-helper' ); ?></span>
+	<span class="is-current"><?php esc_html_e( 'Search result', 'recycle-helper' ); ?></span>
 </nav>
 
 <?php if ( ! $ai_result ) : ?>
 	<div class="rh-search-result">
 		<div class="rh-state rh-state--empty">
-			<p class="rh-state__eyebrow"><?php esc_html_e( 'Поиск', 'recycle-helper' ); ?></p>
-			<h1><?php esc_html_e( 'Введите предмет в поиске', 'recycle-helper' ); ?></h1>
-			<p class="rh-state__lead"><?php esc_html_e( 'Эта страница показывает результат после запроса из строки поиска.', 'recycle-helper' ); ?></p>
-			<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>" class="rh-btn rh-btn--primary"><?php esc_html_e( 'Вернуться на главную', 'recycle-helper' ); ?></a>
+			<p class="rh-state__eyebrow"><?php esc_html_e( 'Search', 'recycle-helper' ); ?></p>
+			<h1><?php esc_html_e( 'Type an item in the search bar', 'recycle-helper' ); ?></h1>
+			<p class="rh-state__lead"><?php esc_html_e( 'This page shows the result after you search from the search bar.', 'recycle-helper' ); ?></p>
+			<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>" class="rh-btn rh-btn--primary"><?php esc_html_e( 'Back to home page', 'recycle-helper' ); ?></a>
 		</div>
 	</div>
 <?php else : ?>
@@ -36,14 +36,14 @@ $read_also    = ( $ai_result && function_exists( 'rh_ai_result_get_read_also_pos
 			</figure>
 
 			<div class="rh-search-template__intro">
-				<div class="rh-search-template__chips" aria-label="<?php esc_attr_e( 'Категории', 'recycle-helper' ); ?>">
+				<div class="rh-search-template__chips" aria-label="<?php esc_attr_e( 'Categories', 'recycle-helper' ); ?>">
 					<?php if ( ! empty( $category['label'] ) ) : ?>
 						<span class="rh-tag rh-tag--category"><?php echo esc_html( $category['label'] ); ?></span>
 					<?php endif; ?>
 				</div>
 
 				<p class="rh-ai-result__notice">
-					<?php echo esc_html( $ai_result['warningText'] ?? __( '🤖 Ответ ИИ, не проверен человеком. Перед поездкой уточните правила конкретного пункта приёма.', 'recycle-helper' ) ); ?>
+					<?php echo esc_html( $ai_result['warningText'] ?? __( '🤖 AI answer, not checked by a person. Check the rules of the collection point before you go.', 'recycle-helper' ) ); ?>
 				</p>
 
 				<h1>
@@ -54,15 +54,15 @@ $read_also    = ( $ai_result && function_exists( 'rh_ai_result_get_read_also_pos
 
 		<?php if ( ! empty( $ai_result['options'] ) && is_array( $ai_result['options'] ) ) : ?>
 			<section class="rh-search-template__section" aria-labelledby="rh-ai-result-options">
-				<h2 id="rh-ai-result-options"><?php esc_html_e( 'Куда деть', 'recycle-helper' ); ?></h2>
+				<h2 id="rh-ai-result-options"><?php esc_html_e( 'Where it goes', 'recycle-helper' ); ?></h2>
 				<div class="rh-disposal-options">
 					<?php foreach ( $ai_result['options'] as $index => $option ) : ?>
 						<article class="rh-disposal-card<?php echo 0 === $index ? ' is-recommended' : ''; ?>">
 							<div class="rh-disposal-card__top">
 								<span class="rh-disposal-card__icon" aria-hidden="true"></span>
-								<span class="rh-disposal-card__label"><?php echo esc_html( $option['badge'] ?? __( 'Вариант', 'recycle-helper' ) ); ?></span>
+								<span class="rh-disposal-card__label"><?php echo esc_html( $option['badge'] ?? __( 'Option', 'recycle-helper' ) ); ?></span>
 							</div>
-							<h3><?php echo esc_html( $option['title'] ?? __( 'Способ сдачи', 'recycle-helper' ) ); ?></h3>
+							<h3><?php echo esc_html( $option['title'] ?? __( 'Disposal method', 'recycle-helper' ) ); ?></h3>
 							<?php if ( ! empty( $option['dropoffLabel'] ) ) : ?>
 								<p class="rh-ai-result__method"><?php echo esc_html( $option['dropoffLabel'] ); ?></p>
 							<?php endif; ?>
@@ -77,7 +77,7 @@ $read_also    = ( $ai_result && function_exists( 'rh_ai_result_get_read_also_pos
 
 		<?php if ( $read_also ) : ?>
 			<section class="rh-search-template__section" aria-labelledby="rh-ai-result-read-also">
-				<h2 id="rh-ai-result-read-also"><?php esc_html_e( 'Читать также', 'recycle-helper' ); ?></h2>
+				<h2 id="rh-ai-result-read-also"><?php esc_html_e( 'Read also', 'recycle-helper' ); ?></h2>
 				<div class="rh-materials__grid">
 					<?php
 					foreach ( $read_also as $related_post ) {

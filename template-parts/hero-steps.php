@@ -1,14 +1,14 @@
 <?php
 /**
- * 3 шага на главной — точный текст и цвета из Figma.
+ * The three steps on the home page: exact text and colors from Figma.
  */
 $steps = array(
-	array( 'class' => 'rh-hero-step--1', 'icon_class' => 'rh-hero-step__icon--photo', 'title' => __( 'Сфотографируй или опиши', 'recycle-helper' ), 'text' => __( 'Камера, текст или штрих-код — как удобнее.', 'recycle-helper' ) ),
-	array( 'class' => 'rh-hero-step--2', 'icon_class' => 'rh-hero-step__icon--ai', 'title' => __( 'ИИ подсказывает категорию', 'recycle-helper' ), 'text' => __( 'Узнаёшь, куда именно это относится — и почему.', 'recycle-helper' ) ),
-	array( 'class' => 'rh-hero-step--3', 'icon_class' => 'rh-hero-step__icon--pin', 'title' => __( 'Находишь пункт рядом', 'recycle-helper' ), 'text' => __( 'Ближайший контейнер, автомат или пункт приёма.', 'recycle-helper' ) ),
+	array( 'class' => 'rh-hero-step--1', 'icon_class' => 'rh-hero-step__icon--photo', 'title' => __( 'Take a photo or describe it', 'recycle-helper' ), 'text' => __( 'Camera, text or barcode, whichever suits you.', 'recycle-helper' ) ),
+	array( 'class' => 'rh-hero-step--2', 'icon_class' => 'rh-hero-step__icon--ai', 'title' => __( 'The AI suggests a category', 'recycle-helper' ), 'text' => __( 'You learn exactly where it belongs, and why.', 'recycle-helper' ) ),
+	array( 'class' => 'rh-hero-step--3', 'icon_class' => 'rh-hero-step__icon--pin', 'title' => __( 'You find a point nearby', 'recycle-helper' ), 'text' => __( 'The nearest container, machine or collection point.', 'recycle-helper' ) ),
 );
 ?>
-<h2 class="rh-sr-only"><?php esc_html_e( 'Как пользоваться помощником переработки', 'recycle-helper' ); ?></h2>
+<h2 class="rh-sr-only"><?php esc_html_e( 'How to use the recycling assistant', 'recycle-helper' ); ?></h2>
 <ol class="rh-hero-steps">
 	<?php foreach ( $steps as $step ) : ?>
 		<li class="rh-hero-step <?php echo esc_attr( $step['class'] ); ?>">

@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Цвета контейнеров
+ * Template Name: Container colors
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,54 +15,54 @@ $container_item_groups = array(
 	array(
 		'key'   => 'yellow',
 		'icon'  => 'garbage-can.svg',
-		'title' => __( 'Жёлтый контейнер', 'recycle-helper' ),
+		'title' => __( 'Yellow container', 'recycle-helper' ),
 		'items' => array(
-			__( 'Пластиковая бутылка (без залога)', 'recycle-helper' ),
-			__( 'Металлическая банка', 'recycle-helper' ),
-			__( 'Тетрапак (молоко, сок)', 'recycle-helper' ),
-			__( 'Йогуртовая баночка (ополоснутая)', 'recycle-helper' ),
-			__( 'Металлическая крышка от банки', 'recycle-helper' ),
-			__( 'Полиэтиленовый пакет, плёнка', 'recycle-helper' ),
-			__( 'Упаковочный пенопласт', 'recycle-helper' ),
+			__( 'Plastic bottle (no deposit)', 'recycle-helper' ),
+			__( 'Metal can', 'recycle-helper' ),
+			__( 'Tetra Pak (milk, juice)', 'recycle-helper' ),
+			__( 'Yogurt pot (rinsed)', 'recycle-helper' ),
+			__( 'Metal jar lid', 'recycle-helper' ),
+			__( 'Plastic bag, film', 'recycle-helper' ),
+			__( 'Packaging foam', 'recycle-helper' ),
 		),
-		'note'  => __( 'Крупный металлолом сюда не кладут — платный отдельный вывоз (EMP, Metruna), по закону в контейнер нельзя.', 'recycle-helper' ),
+		'note'  => __( 'Large scrap metal does not go here: it needs a separate paid collection (EMP, Metruna) and by law cannot go in the container.', 'recycle-helper' ),
 	),
 	array(
 		'key'   => 'green',
 		'icon'  => 'garbage-can.svg',
-		'title' => __( 'Зелёный контейнер', 'recycle-helper' ),
+		'title' => __( 'Green container', 'recycle-helper' ),
 		'items' => array(
-			__( 'Стеклянная бутылка или банка', 'recycle-helper' ),
+			__( 'Glass bottle or jar', 'recycle-helper' ),
 		),
 	),
 	array(
 		'key'   => 'blue',
 		'icon'  => 'garbage-can.svg',
-		'title' => __( 'Синий контейнер', 'recycle-helper' ),
+		'title' => __( 'Blue container', 'recycle-helper' ),
 		'items' => array(
-			__( 'Бумага, картон (без ламинации)', 'recycle-helper' ),
-			__( 'Газеты, журналы', 'recycle-helper' ),
+			__( 'Paper, cardboard (not laminated)', 'recycle-helper' ),
+			__( 'Newspapers, magazines', 'recycle-helper' ),
 		),
 	),
 	array(
 		'key'   => 'orange',
 		'icon'  => 'garbage-can.svg',
-		'title' => __( 'Оранжевый пакет', 'recycle-helper' ),
+		'title' => __( 'Orange bag', 'recycle-helper' ),
 		'items' => array(
-			__( 'Огрызки, кожура, остатки еды', 'recycle-helper' ),
+			__( 'Cores, peels, food leftovers', 'recycle-helper' ),
 		),
-		'note'  => __( 'Пакет плотно завяжите и выбросите в контейнер для пищевых отходов, если он есть во дворе — если нет, в чёрный контейнер.', 'recycle-helper' ),
+		'note'  => __( 'Tie the bag tightly and put it in the food waste container if your yard has one; if not, in the black container.', 'recycle-helper' ),
 	),
 	array(
 		'key'   => 'black',
 		'icon'  => 'garbage-can.svg',
-		'title' => __( 'Чёрный контейнер', 'recycle-helper' ),
+		'title' => __( 'Black container', 'recycle-helper' ),
 		'items' => array(
-			__( 'Использованная бумажная салфетка', 'recycle-helper' ),
-			__( 'Одноразовый подгузник', 'recycle-helper' ),
-			__( 'Использованная зубная щётка', 'recycle-helper' ),
-			__( 'Жирная коробка от пиццы', 'recycle-helper' ),
-			__( 'Чек, квитанция (термобумага)', 'recycle-helper' ),
+			__( 'Used paper napkin', 'recycle-helper' ),
+			__( 'Disposable diaper', 'recycle-helper' ),
+			__( 'Used toothbrush', 'recycle-helper' ),
+			__( 'Greasy pizza box', 'recycle-helper' ),
+			__( 'Receipt (thermal paper)', 'recycle-helper' ),
 		),
 	),
 );
@@ -71,43 +71,43 @@ $dropoff_groups = array(
 	array(
 		'key'   => 'store',
 		'icon'  => 'store.svg',
-		'title' => __( 'Магазин', 'recycle-helper' ),
+		'title' => __( 'Shop', 'recycle-helper' ),
 		'items' => array(
-			__( 'Батарейка, аккумулятор', 'recycle-helper' ),
+			__( 'Battery, accumulator', 'recycle-helper' ),
 		),
 	),
 	array(
 		'key'   => 'network',
 		'icon'  => 'map.svg',
-		'title' => __( 'Отдельная сеть точек', 'recycle-helper' ),
+		'title' => __( 'Separate network of points', 'recycle-helper' ),
 		'items' => array(
-			__( 'Старая одежда', 'recycle-helper' ),
-			__( 'Пищевое масло (использованное)', 'recycle-helper' ),
+			__( 'Old clothes', 'recycle-helper' ),
+			__( 'Cooking oil (used)', 'recycle-helper' ),
 		),
 	),
 	array(
 		'key'   => 'site',
 		'icon'  => 'location.svg',
-		'title' => __( 'Площадка', 'recycle-helper' ),
+		'title' => __( 'Site', 'recycle-helper' ),
 		'items' => array(
-			__( 'Строительный мусор', 'recycle-helper' ),
-			__( 'Оконное стекло, зеркало', 'recycle-helper' ),
+			__( 'Construction debris', 'recycle-helper' ),
+			__( 'Window glass, mirror', 'recycle-helper' ),
 		),
 	),
 );
 
 $faq_items = array(
 	array(
-		'question' => __( 'Что делать, если не уверен, в какой контейнер класть предмет?', 'recycle-helper' ),
-		'answer'   => __( 'Используйте поиск на этом сайте — сфотографируйте предмет, опишите словами или отсканируйте штрих-код.', 'recycle-helper' ),
+		'question' => __( 'What if I\'m not sure which container an item goes in?', 'recycle-helper' ),
+		'answer'   => __( 'Use the search on this site: take a photo of the item, describe it or scan its barcode.', 'recycle-helper' ),
 	),
 	array(
-		'question' => __( 'Нужно ли мыть упаковку перед тем, как выбросить?', 'recycle-helper' ),
-		'answer'   => __( 'Достаточно ополоснуть от остатков еды — идеальная чистота не требуется, но грязная упаковка портит партию вторсырья.', 'recycle-helper' ),
+		'question' => __( 'Do I need to wash packaging before throwing it away?', 'recycle-helper' ),
+		'answer'   => __( 'A quick rinse to remove food is enough. It doesn\'t have to be perfectly clean, but dirty packaging spoils a batch of recyclables.', 'recycle-helper' ),
 	),
 	array(
-		'question' => __( 'Что делать с крупногабаритным мусором, который не влезает в контейнер?', 'recycle-helper' ),
-		'answer'   => __( 'Мебель, матрасы и технику в обычные баки не кладут — сдавайте на специальных площадках или закажите вывоз.', 'recycle-helper' ),
+		'question' => __( 'What do I do with bulky waste that doesn\'t fit in a container?', 'recycle-helper' ),
+		'answer'   => __( 'Furniture, mattresses and appliances don\'t go in ordinary bins. Take them to a special site or order a collection.', 'recycle-helper' ),
 	),
 );
 
@@ -115,19 +115,19 @@ get_header();
 ?>
 
 <nav class="rh-breadcrumbs">
-	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Главная', 'recycle-helper' ); ?></a>
+	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'recycle-helper' ); ?></a>
 	<span aria-hidden="true">→</span>
-	<span class="is-current"><?php esc_html_e( 'Цвета контейнеров', 'recycle-helper' ); ?></span>
+	<span class="is-current"><?php esc_html_e( 'Container colors', 'recycle-helper' ); ?></span>
 </nav>
 
 <main class="rh-container-colors">
 	<header class="rh-page__hero rh-container-colors__hero">
-		<h1><?php esc_html_e( 'Цвета контейнеров', 'recycle-helper' ); ?></h1>
-		<p><?php echo esc_html( sprintf( __( 'В %s пять цветов контейнеров. Ниже — таблица конкретных предметов, чтобы не гадать, куда что класть.', 'recycle-helper' ), $region_name_prepositional ) ); ?></p>
+		<h1><?php esc_html_e( 'Container colors', 'recycle-helper' ); ?></h1>
+		<p><?php echo esc_html( sprintf( __( '%s has five container colors. Below is a table of specific items so you don\'t have to guess what goes where.', 'recycle-helper' ), $region_name_prepositional ) ); ?></p>
 	</header>
 
 	<section class="rh-container-colors__section" aria-labelledby="container-colors-legend">
-		<h2 id="container-colors-legend"><?php esc_html_e( 'Пять контейнеров', 'recycle-helper' ); ?></h2>
+		<h2 id="container-colors-legend"><?php esc_html_e( 'Five containers', 'recycle-helper' ); ?></h2>
 		<div class="rh-containers__grid rh-container-colors__container-grid">
 			<?php foreach ( $containers as $container ) : ?>
 				<article class="rh-container-card <?php echo esc_attr( $container['class'] ); ?>">
@@ -140,7 +140,7 @@ get_header();
 	</section>
 
 	<section class="rh-container-colors__section rh-container-colors__section--muted" aria-labelledby="container-colors-items">
-		<h2 id="container-colors-items"><?php esc_html_e( 'Куда класть конкретный предмет', 'recycle-helper' ); ?></h2>
+		<h2 id="container-colors-items"><?php esc_html_e( 'Where a specific item goes', 'recycle-helper' ); ?></h2>
 		<div class="rh-container-colors__groups">
 			<?php foreach ( $container_item_groups as $group ) : ?>
 				<article class="rh-container-colors__group rh-container-colors__group--<?php echo esc_attr( $group['key'] ); ?>">
@@ -165,8 +165,8 @@ get_header();
 		</div>
 
 		<div class="rh-container-colors__dropoff">
-			<h3><?php esc_html_e( 'Не в контейнеры', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Эти вещи сдают отдельно: в магазин, специальную сеть точек или на площадку.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Not in containers', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'These items are handed in separately: to a shop, a special network of points or a waste site.', 'recycle-helper' ); ?></p>
 
 			<div class="rh-container-colors__groups rh-container-colors__groups--dropoff">
 				<?php foreach ( $dropoff_groups as $group ) : ?>
@@ -192,13 +192,13 @@ get_header();
 			</div>
 
 			<p class="rh-container-colors__footnote">
-				<?php esc_html_e( 'Масло — в контейнеры сети «Riebukas» (VASA), бесплатно. Остывшее масло — в любую герметично закрытую ёмкость, мыть не нужно.', 'recycle-helper' ); ?>
+				<?php esc_html_e( 'Oil goes in the “Riebukas” containers (VASA), free of charge. Pour cooled oil into any sealed container; no need to wash it.', 'recycle-helper' ); ?>
 			</p>
 		</div>
 	</section>
 
 	<section class="rh-container-colors__section" aria-labelledby="container-colors-faq">
-		<h2 id="container-colors-faq"><?php esc_html_e( 'Частые вопросы про сортировку', 'recycle-helper' ); ?></h2>
+		<h2 id="container-colors-faq"><?php esc_html_e( 'Sorting FAQ', 'recycle-helper' ); ?></h2>
 		<div class="rh-faq-list">
 			<?php foreach ( $faq_items as $faq_item ) : ?>
 				<article>
@@ -234,13 +234,13 @@ $breadcrumb_schema = array(
 		array(
 			'@type'    => 'ListItem',
 			'position' => 1,
-			'name'     => __( 'Главная', 'recycle-helper' ),
+			'name'     => __( 'Home', 'recycle-helper' ),
 			'item'     => rh_localized_url( '/' ),
 		),
 		array(
 			'@type'    => 'ListItem',
 			'position' => 2,
-			'name'     => __( 'Цвета контейнеров', 'recycle-helper' ),
+			'name'     => __( 'Container colors', 'recycle-helper' ),
 			'item'     => rh_localized_url( '/container-colors/' ),
 		),
 	),

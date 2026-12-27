@@ -1,8 +1,8 @@
 <?php
 /**
- * Единая карточка материала для каталога и блока «Читайте также».
+ * One material card for the catalog and the "Read also" block.
  *
- * Можно передать post через get_template_part( ..., null, array( 'post' => $post ) ).
+ * A post can be passed via get_template_part( ..., null, array( 'post' => $post ) ).
  */
 
 $material_post = $args['post'] ?? get_post();
@@ -17,7 +17,7 @@ $category    = ( $categories && ! is_wp_error( $categories ) ) ? $categories[0] 
 
 $category_key   = $category && function_exists( 'rh_get_material_category_key' ) ? rh_get_material_category_key( $category ) : '';
 $category_slug  = $category_key ? $category_key : 'default';
-$category_label = $category ? $category->name : __( 'Материал', 'recycle-helper' );
+$category_label = $category ? $category->name : __( 'Material', 'recycle-helper' );
 $category_slugs = array();
 
 if ( $categories && ! is_wp_error( $categories ) ) {
@@ -35,11 +35,11 @@ $container_color = $container_color ? $container_color : 'none';
 $container_color = 'brown' === $container_color ? 'orange' : $container_color;
 
 $container_labels = array(
-	'yellow' => __( 'Жёлтый контейнер', 'recycle-helper' ),
-	'green'  => __( 'Зелёный контейнер', 'recycle-helper' ),
-	'blue'   => __( 'Синий контейнер', 'recycle-helper' ),
-	'orange' => __( 'Оранжевый контейнер', 'recycle-helper' ),
-	'black'  => __( 'Чёрный контейнер', 'recycle-helper' ),
+	'yellow' => __( 'Yellow container', 'recycle-helper' ),
+	'green'  => __( 'Green container', 'recycle-helper' ),
+	'blue'   => __( 'Blue container', 'recycle-helper' ),
+	'orange' => __( 'Orange container', 'recycle-helper' ),
+	'black'  => __( 'Black container', 'recycle-helper' ),
 );
 
 $dropoff_method = function_exists( 'get_field' ) ? get_field( 'dropoff_method', $material_id ) : '';

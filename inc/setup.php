@@ -1,6 +1,6 @@
 <?php
 /**
- * Базовая настройка темы: поддержка возможностей WP, меню, подключение стилей/скриптов.
+ * Basic theme setup: WordPress features, menus, styles and scripts.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Возможности темы.
+ * Theme features.
  */
 function rh_theme_setup() {
 	add_theme_support( 'title-tag' );
@@ -16,18 +16,18 @@ function rh_theme_setup() {
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'customize-selective-refresh-widgets' );
 
-	// Меню — соответствуют пунктам, которые сейчас в шапке и футере в Figma.
+	// Menus match the items in the header and footer of the Figma design.
 	register_nav_menus(
 		array(
-			'primary' => __( 'Главное меню (в выпадающем списке)', 'recycle-helper' ),
-			'footer'  => __( 'Футер', 'recycle-helper' ),
+			'primary' => __( 'Main menu (dropdown)', 'recycle-helper' ),
+			'footer'  => __( 'Footer', 'recycle-helper' ),
 		)
 	);
 }
 add_action( 'after_setup_theme', 'rh_theme_setup' );
 
 /**
- * Возвращает URL внутри текущего языка Polylang.
+ * Language helpers for Polylang URLs.
  */
 function rh_get_current_language_slug( $lang = '' ) {
 	$lang = strtolower( sanitize_key( (string) $lang ) );
@@ -818,7 +818,7 @@ add_filter( 'template_include', 'rh_load_virtual_page_template' );
 
 function rh_virtual_page_document_title( $title ) {
 	if ( 'result' === get_query_var( 'rh_virtual_page' ) ) {
-		return __( 'Результат поиска', 'recycle-helper' );
+		return __( 'Search result', 'recycle-helper' );
 	}
 
 	if ( 'map' === get_query_var( 'rh_virtual_page' ) ) {
@@ -832,7 +832,7 @@ function rh_virtual_page_document_title( $title ) {
 	if ( is_singular( 'search_result' ) ) {
 		return sprintf(
 			/* translators: %s: recognized item title. */
-			__( '%1$s: куда сдать %2$s — Recycle', 'recycle-helper' ),
+			__( '%1$s: where to take it %2$s — Recycle', 'recycle-helper' ),
 			get_the_title(),
 			rh_get_region_value( 'region_in' )
 		);
@@ -894,7 +894,7 @@ function rh_get_meta_description() {
 		if ( '' === trim( $description ) ) {
 			$description = sprintf(
 				/* translators: %s: region name in prepositional case. */
-				__( 'В %s пять цветов контейнеров: жёлтый, зелёный, синий, оранжевый и чёрный. Смотрите, куда класть конкретные предметы и что сдавать отдельно.', 'recycle-helper' ),
+				__( '%s has five container colors: yellow, green, blue, orange and black. See where specific items go and what to hand in separately.', 'recycle-helper' ),
 				rh_get_region_value( 'region_name_prepositional' )
 			);
 		}
@@ -904,7 +904,7 @@ function rh_get_meta_description() {
 		if ( '' === trim( $description ) ) {
 			$description = sprintf(
 				/* translators: %s: country name in prepositional case. */
-				__( 'Как сдать бутылки и банки в %s: где найти депозитный знак, что принимают тароматы, как вернуть залог и где посмотреть точки рядом.', 'recycle-helper' ),
+				__( 'How to return bottles and cans in %s: where to find the deposit mark, what the machines accept, how to get your deposit back and where to find points nearby.', 'recycle-helper' ),
 				rh_get_region_value( 'country_name_prepositional' )
 			);
 		}
@@ -1113,9 +1113,9 @@ function rh_result_page_robots( $robots ) {
 add_filter( 'wp_robots', 'rh_result_page_robots' );
 
 /**
- * Подключение стилей и скриптов.
- * Отдельные файлы (search.js, map.js) грузим только на тех страницах, где они реально нужны —
- * не тянуть библиотеку карты на страницу «Контакты», например.
+ * Styles and scripts.
+ * Page-specific files (search.js, map.js) load only where they are actually needed,
+ * so the map library is not loaded on the Contacts page, for example.
  */
 function rh_asset_version( $relative_path ) {
 	$path = get_theme_file_path( $relative_path );
@@ -1136,10 +1136,10 @@ function rh_enqueue_assets() {
 	wp_enqueue_style( 'rh-main', RH_THEME_URI . '/assets/css/main.css', array( 'rh-fonts' ), rh_asset_version( 'assets/css/main.css' ) );
 	wp_enqueue_script( 'rh-main', RH_THEME_URI . '/assets/js/main.js', array(), rh_asset_version( 'assets/js/main.js' ), true );
 
-	// Строка поиска (шапка) нужна практически везде — грузим всегда.
+	// The search bar (header) is needed almost everywhere, so it always loads.
 	wp_enqueue_script( 'rh-search', RH_THEME_URI . '/assets/js/search.js', array(), rh_asset_version( 'assets/js/search.js' ), true );
 
-	// Передаём в JS адрес REST-эндпоинта и nonce для безопасных запросов.
+	// Pass the REST endpoint address and a nonce to JS for safe requests.
 	wp_localize_script(
 		'rh-search',
 		'rhSearchConfig',
@@ -1148,14 +1148,14 @@ function rh_enqueue_assets() {
 			'resultUrl' => esc_url_raw( rh_localized_url( '/result/' ) ),
 			'nonce'     => wp_create_nonce( 'wp_rest' ),
 			'i18n'      => array(
-				'analyzing'      => __( 'Анализируем...', 'recycle-helper' ),
-				'analyzingQuery' => __( 'Анализируем «%s»...', 'recycle-helper' ),
-				'searchError'    => __( 'Не получилось выполнить поиск. Попробуйте ещё раз.', 'recycle-helper' ),
+				'analyzing'      => __( 'Analyzing...', 'recycle-helper' ),
+				'analyzingQuery' => __( 'Analyzing “%s”...', 'recycle-helper' ),
+				'searchError'    => __( 'The search didn\'t work. Please try again.', 'recycle-helper' ),
 			),
 		)
 	);
 
-	// Карта — только там, где на странице реально есть map-component.
+	// The map loads only where the page really has a map component.
 	if ( rh_should_enqueue_map_assets() ) {
 		$pmtiles_relative_path = 'assets/maps/lithuania.pmtiles';
 		$pmtiles_path          = get_theme_file_path( $pmtiles_relative_path );
@@ -1222,6 +1222,6 @@ function rh_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'rh_enqueue_assets' );
 
 /**
- * Короткий текст ответа (TL;DR) и другие мелочи мы вынесем в acf-fields.php —
- * этот файл только про базовую настройку темы.
+ * The short answer (TL;DR) and other details belong in acf-fields.php;
+ * this file is only about the basic theme setup.
  */

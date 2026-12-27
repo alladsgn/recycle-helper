@@ -23,8 +23,8 @@ function rh_points_import_sources() {
 function rh_points_import_menu() {
 	add_submenu_page(
 		'edit.php?post_type=rh_point',
-		__( 'Импорт точек', 'recycle-helper' ),
-		__( 'Импорт точек', 'recycle-helper' ),
+		__( 'Import points', 'recycle-helper' ),
+		__( 'Import points', 'recycle-helper' ),
 		'edit_posts',
 		'rh-points-import',
 		'rh_points_import_page'
@@ -55,9 +55,9 @@ function rh_points_import_page() {
 	delete_transient( 'rh_points_import_result_' . get_current_user_id() );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Импорт точек приема', 'recycle-helper' ); ?></h1>
-		<p><?php esc_html_e( 'VASA импортируется отдельными пакетами. Vilnius GIS textile импортируется из локального GeoJSON и публикуется сразу, потому что это официальный слой с точными адресами и координатами.', 'recycle-helper' ); ?></p>
-		<p><?php esc_html_e( 'CSV-источники скачиваются целиком. Если VASA или ATVR снова вернут 404, сначала проверьте актуальные номера версий датасетов на data.gov.lt.', 'recycle-helper' ); ?></p>
+		<h1><?php esc_html_e( 'Import collection points', 'recycle-helper' ); ?></h1>
+		<p><?php esc_html_e( 'VASA is imported in separate batches. Vilnius GIS textile is imported from a local GeoJSON file and published right away, because it is an official layer with exact addresses and coordinates.', 'recycle-helper' ); ?></p>
+		<p><?php esc_html_e( 'CSV sources are downloaded in full. If VASA or ATVR return 404 again, first check the current dataset version numbers on data.gov.lt.', 'recycle-helper' ); ?></p>
 
 		<?php if ( is_array( $result ) ) : ?>
 			<div class="notice notice-<?php echo empty( $result['errors'] ) ? 'success' : 'warning'; ?> is-dismissible">
@@ -77,7 +77,7 @@ function rh_points_import_page() {
 			<?php wp_nonce_field( 'rh_import_points' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Источник', 'recycle-helper' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Source', 'recycle-helper' ); ?></th>
 					<td>
 						<select name="source">
 							<option value="all"><?php esc_html_e( 'VASA + ATVR', 'recycle-helper' ); ?></option>
@@ -88,19 +88,19 @@ function rh_points_import_page() {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Размер партии площадок', 'recycle-helper' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Site batch size', 'recycle-helper' ); ?></th>
 					<td><input type="number" name="limit" min="25" max="250" value="100"></td>
 				</tr>
 			</table>
-			<?php submit_button( __( 'Создать черновики для проверки', 'recycle-helper' ) ); ?>
+			<?php submit_button( __( 'Create drafts for checking', 'recycle-helper' ) ); ?>
 		</form>
 		<div id="rh-vasa-import" class="card" style="max-width: 760px;">
 			<h2>VASA batch import</h2>
 			<p>
-				<button type="button" class="button button-primary" data-rh-vasa-action="start"><?php esc_html_e( 'Начать импорт', 'recycle-helper' ); ?></button>
-				<button type="button" class="button" data-rh-vasa-action="run"><?php esc_html_e( 'Продолжить', 'recycle-helper' ); ?></button>
-				<button type="button" class="button" data-rh-vasa-action="cancel"><?php esc_html_e( 'Отменить', 'recycle-helper' ); ?></button>
-				<button type="button" class="button" data-rh-vasa-action="delete"><?php esc_html_e( 'Удалить завершённое задание', 'recycle-helper' ); ?></button>
+				<button type="button" class="button button-primary" data-rh-vasa-action="start"><?php esc_html_e( 'Start import', 'recycle-helper' ); ?></button>
+				<button type="button" class="button" data-rh-vasa-action="run"><?php esc_html_e( 'Continue', 'recycle-helper' ); ?></button>
+				<button type="button" class="button" data-rh-vasa-action="cancel"><?php esc_html_e( 'Cancel', 'recycle-helper' ); ?></button>
+				<button type="button" class="button" data-rh-vasa-action="delete"><?php esc_html_e( 'Delete finished job', 'recycle-helper' ); ?></button>
 			</p>
 			<pre id="rh-vasa-import-status" style="white-space: pre-wrap;"><?php echo esc_html( rh_format_vasa_import_job_status( $job ) ); ?></pre>
 		</div>
@@ -516,7 +516,7 @@ function rh_points_import_page() {
 
 function rh_handle_points_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_points' );
@@ -575,7 +575,7 @@ add_action( 'admin_post_rh_import_points', 'rh_handle_points_import' );
 
 function rh_handle_vilnius_gis_textile_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_vilnius_gis_textile' );
@@ -616,7 +616,7 @@ add_action( 'admin_post_rh_import_vilnius_gis_textile', 'rh_handle_vilnius_gis_t
 
 function rh_handle_vilnius_gis_dekui_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_vilnius_gis_dekui' );
@@ -658,7 +658,7 @@ add_action( 'admin_post_rh_import_vilnius_gis_dekui', 'rh_handle_vilnius_gis_dek
 
 function rh_handle_vilnius_gis_bulky_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_vilnius_gis_bulky' );
@@ -703,7 +703,7 @@ add_action( 'admin_post_rh_import_vilnius_gis_bulky', 'rh_handle_vilnius_gis_bul
 
 function rh_handle_atvr_vaatc_green_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_green' );
@@ -745,7 +745,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_green', 'rh_handle_atvr_vaatc_green
 
 function rh_handle_atvr_vaatc_electronics_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_electronics' );
@@ -795,7 +795,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_electronics', 'rh_handle_atvr_vaatc
 
 function rh_handle_atvr_vaatc_lamps_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_lamps' );
@@ -845,7 +845,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_lamps', 'rh_handle_atvr_vaatc_lamps
 
 function rh_handle_atvr_vaatc_batteries_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_batteries' );
@@ -895,7 +895,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_batteries', 'rh_handle_atvr_vaatc_b
 
 function rh_handle_atvr_vaatc_hazardous_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_hazardous' );
@@ -945,7 +945,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_hazardous', 'rh_handle_atvr_vaatc_h
 
 function rh_handle_atvr_vaatc_tires_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_tires' );
@@ -995,7 +995,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_tires', 'rh_handle_atvr_vaatc_tires
 
 function rh_handle_atvr_vaatc_construction_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_construction' );
@@ -1045,7 +1045,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_construction', 'rh_handle_atvr_vaat
 
 function rh_handle_atvr_vaatc_cooking_oil_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_cooking_oil' );
@@ -1095,7 +1095,7 @@ add_action( 'admin_post_rh_import_atvr_vaatc_cooking_oil', 'rh_handle_atvr_vaatc
 
 function rh_handle_atvr_vaatc_paper_import() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_die( esc_html__( 'Недостаточно прав.', 'recycle-helper' ) );
+		wp_die( esc_html__( 'You do not have permission to do this.', 'recycle-helper' ) );
 	}
 
 	check_admin_referer( 'rh_import_atvr_vaatc_paper' );

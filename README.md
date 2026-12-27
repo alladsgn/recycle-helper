@@ -77,6 +77,7 @@ Full description: [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md).
 
 - WordPress theme (PHP), custom post types and a REST API (`/wp-json/recycle/v1/points`, `/search`)
 - Advanced Custom Fields for editorial fields, Polylang for languages
+- Interface strings in English with standard gettext translations (`languages/ru.po`, `languages/lt.po`)
 - Vanilla JavaScript on the frontend
 - MapLibre GL JS + PMTiles (self-hosted vector tiles of Lithuania, stored with Git LFS)
 - Consent flow before any photo is sent for recognition
@@ -91,6 +92,8 @@ single-search_result.php   item answer page
 assets/js/           search, map, consent
 assets/css/          styles
 assets/maps/         vector map of Lithuania (Git LFS)
+languages/           interface translations (.po sources, compiled .mo)
+.github/workflows/   automatic checks on every push: PHP syntax, JavaScript syntax, translation files
 ```
 
 ## Running locally
@@ -99,6 +102,11 @@ assets/maps/         vector map of Lithuania (Git LFS)
 2. Install [Git LFS](https://git-lfs.com/) — the map file is stored with it.
 3. Clone this repository into `wp-content/themes/recycle-helper`.
 4. Activate the theme, install Advanced Custom Fields and Polylang.
+
+## Checks
+
+Every push and pull request runs the GitHub Actions workflow in `.github/workflows/checks.yml`:
+PHP syntax on PHP 7.4, 8.1 and 8.3, JavaScript syntax, and validation of the translation files.
 
 ## Status and next steps
 

@@ -12,24 +12,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function rh_get_point_types() {
 	return array(
-		'container' => __( 'Контейнеры', 'recycle-helper' ),
-		'deposit'   => __( 'Депозитные автоматы', 'recycle-helper' ),
-		'hazardous' => __( 'Опасные отходы / EMP', 'recycle-helper' ),
-		'store'     => __( 'Магазин или аптека', 'recycle-helper' ),
-		'site'      => __( 'Площадка приема', 'recycle-helper' ),
-		'network'   => __( 'Отдельная сеть точек', 'recycle-helper' ),
+		'container' => __( 'Containers', 'recycle-helper' ),
+		'deposit'   => __( 'Deposit return machines', 'recycle-helper' ),
+		'hazardous' => __( 'Hazardous waste / EMP', 'recycle-helper' ),
+		'store'     => __( 'Shop or pharmacy', 'recycle-helper' ),
+		'site'      => __( 'Drop-off site', 'recycle-helper' ),
+		'network'   => __( 'Separate network of points', 'recycle-helper' ),
 	);
 }
 
 function rh_register_point_cpt() {
 	$labels = array(
-		'name'          => __( 'Пункты приема', 'recycle-helper' ),
-		'singular_name' => __( 'Пункт приема', 'recycle-helper' ),
-		'add_new_item'  => __( 'Добавить пункт приема', 'recycle-helper' ),
-		'edit_item'     => __( 'Редактировать пункт приема', 'recycle-helper' ),
-		'all_items'     => __( 'Все пункты приема', 'recycle-helper' ),
-		'search_items'  => __( 'Искать пункты приема', 'recycle-helper' ),
-		'menu_name'     => __( 'Пункты приема', 'recycle-helper' ),
+		'name'          => __( 'Collection points', 'recycle-helper' ),
+		'singular_name' => __( 'Collection point', 'recycle-helper' ),
+		'add_new_item'  => __( 'Add collection point', 'recycle-helper' ),
+		'edit_item'     => __( 'Edit collection point', 'recycle-helper' ),
+		'all_items'     => __( 'All collection points', 'recycle-helper' ),
+		'search_items'  => __( 'Search collection points', 'recycle-helper' ),
+		'menu_name'     => __( 'Collection points', 'recycle-helper' ),
 	);
 
 	register_post_type(
@@ -177,10 +177,10 @@ function rh_sanitize_point_coordinate( $value ) {
 
 function rh_get_point_review_statuses() {
 	return array(
-		'unreviewed'   => __( 'Не проверено', 'recycle-helper' ),
-		'needs_review' => __( 'Требуется проверка', 'recycle-helper' ),
-		'verified'     => __( 'Проверено', 'recycle-helper' ),
-		'rejected'     => __( 'Отклонено', 'recycle-helper' ),
+		'unreviewed'   => __( 'Not checked', 'recycle-helper' ),
+		'needs_review' => __( 'Needs checking', 'recycle-helper' ),
+		'verified'     => __( 'Checked', 'recycle-helper' ),
+		'rejected'     => __( 'Rejected', 'recycle-helper' ),
 	);
 }
 
@@ -198,12 +198,12 @@ function rh_get_point_review_status( $post_id ) {
 
 function rh_get_point_verification_methods() {
 	return array(
-		''            => __( 'Способ не выбран', 'recycle-helper' ),
-		'source'      => __( 'Проверено только по данным VASA', 'recycle-helper' ),
-		'street_view' => __( 'Подтверждено в Google Street View', 'recycle-helper' ),
-		'aerial'      => __( 'Подтверждено по спутнику или ортофото', 'recycle-helper' ),
-		'field'       => __( 'Подтверждено на месте', 'recycle-helper' ),
-		'unclear'     => __( 'Подтвердить не удалось', 'recycle-helper' ),
+		''            => __( 'No method selected', 'recycle-helper' ),
+		'source'      => __( 'Checked against VASA data only', 'recycle-helper' ),
+		'street_view' => __( 'Confirmed in Google Street View', 'recycle-helper' ),
+		'aerial'      => __( 'Confirmed on satellite or orthophoto', 'recycle-helper' ),
+		'field'       => __( 'Confirmed on site', 'recycle-helper' ),
+		'unclear'     => __( 'Could not be confirmed', 'recycle-helper' ),
 	);
 }
 
@@ -372,7 +372,7 @@ function rh_get_points_last_import_date_label() {
 	);
 
 	if ( empty( $dates ) ) {
-		return __( 'импорт ещё не выполнялся', 'recycle-helper' );
+		return __( 'not imported yet', 'recycle-helper' );
 	}
 
 	$date = max(
@@ -394,13 +394,13 @@ function rh_point_admin_columns( $columns ) {
 		$new_columns[ $key ] = $label;
 
 		if ( 'title' === $key ) {
-			$new_columns['rh_point_address']        = __( 'Адрес', 'recycle-helper' );
-			$new_columns['rh_point_materials']      = __( 'Материалы', 'recycle-helper' );
-			$new_columns['rh_point_source']         = __( 'Источник', 'recycle-helper' );
-			$new_columns['rh_point_review_status']  = __( 'Статус проверки', 'recycle-helper' );
-			$new_columns['rh_point_review_note']    = __( 'Комментарий', 'recycle-helper' );
-			$new_columns['rh_point_address_review'] = __( 'Адрес', 'recycle-helper' );
-			$new_columns['rh_point_reviewed_at']    = __( 'Дата проверки', 'recycle-helper' );
+			$new_columns['rh_point_address']        = __( 'Address', 'recycle-helper' );
+			$new_columns['rh_point_materials']      = __( 'Materials', 'recycle-helper' );
+			$new_columns['rh_point_source']         = __( 'Source', 'recycle-helper' );
+			$new_columns['rh_point_review_status']  = __( 'Check status', 'recycle-helper' );
+			$new_columns['rh_point_review_note']    = __( 'Comment', 'recycle-helper' );
+			$new_columns['rh_point_address_review'] = __( 'Address', 'recycle-helper' );
+			$new_columns['rh_point_reviewed_at']    = __( 'Check date', 'recycle-helper' );
 		}
 	}
 
@@ -428,9 +428,9 @@ function rh_point_admin_column_content( $column, $post_id ) {
 			break;
 		case 'rh_point_address_review':
 			if ( '1' === (string) get_post_meta( $post_id, 'point_needs_address_review', true ) ) {
-				echo '<strong style="color:#b32d2e;">' . esc_html__( 'Проверить адрес', 'recycle-helper' ) . '</strong>';
+				echo '<strong style="color:#b32d2e;">' . esc_html__( 'Check the address', 'recycle-helper' ) . '</strong>';
 			} else {
-				echo esc_html__( 'Один адрес', 'recycle-helper' );
+				echo esc_html__( 'Single address', 'recycle-helper' );
 			}
 			break;
 		case 'rh_point_reviewed_at':
@@ -549,7 +549,7 @@ function rh_point_admin_filter_dropdowns( $post_type ) {
 		'rh_point_source',
 		$filters['source'],
 		array(
-			''     => __( 'Все источники', 'recycle-helper' ),
+			''     => __( 'All sources', 'recycle-helper' ),
 			'vasa' => 'VASA',
 			'atvr' => 'ATVR',
 			'vilnius_gis' => 'Vilnius GIS',
@@ -560,16 +560,16 @@ function rh_point_admin_filter_dropdowns( $post_type ) {
 		'rh_point_material',
 		$filters['material'],
 		array(
-			''         => __( 'Все материалы', 'recycle-helper' ),
-			'mka_only' => __( 'Только MKA', 'recycle-helper' ),
-			'paper'    => __( 'Содержит бумагу/картон', 'recycle-helper' ),
-			'packaging' => __( 'Содержит пластик, металл или упаковку', 'recycle-helper' ),
-			'stikl'    => __( 'Содержит стекло', 'recycle-helper' ),
-			'sorting'  => __( 'Бумага, пластик или стекло', 'recycle-helper' ),
-			'textile'  => __( 'Содержит текстиль', 'recycle-helper' ),
-			'bulky'    => __( 'Содержит крупногабаритные отходы', 'recycle-helper' ),
-			'reuse'    => __( 'Содержит повторное использование', 'recycle-helper' ),
-			'green'    => __( 'Содержит зелёные отходы', 'recycle-helper' ),
+			''         => __( 'All materials', 'recycle-helper' ),
+			'mka_only' => __( 'MKA only', 'recycle-helper' ),
+			'paper'    => __( 'Contains paper/cardboard', 'recycle-helper' ),
+			'packaging' => __( 'Contains plastic, metal or packaging', 'recycle-helper' ),
+			'stikl'    => __( 'Contains glass', 'recycle-helper' ),
+			'sorting'  => __( 'Paper, plastic or glass', 'recycle-helper' ),
+			'textile'  => __( 'Contains textiles', 'recycle-helper' ),
+			'bulky'    => __( 'Contains bulky waste', 'recycle-helper' ),
+			'reuse'    => __( 'Contains reuse', 'recycle-helper' ),
+			'green'    => __( 'Contains green waste', 'recycle-helper' ),
 		)
 	);
 
@@ -577,9 +577,9 @@ function rh_point_admin_filter_dropdowns( $post_type ) {
 		'rh_point_address_review',
 		$filters['address_review'],
 		array(
-			''       => __( 'Все адреса', 'recycle-helper' ),
-			'needs'  => __( 'Требуется проверка адреса', 'recycle-helper' ),
-			'single' => __( 'Один обслуживаемый адрес', 'recycle-helper' ),
+			''       => __( 'All addresses', 'recycle-helper' ),
+			'needs'  => __( 'Address needs checking', 'recycle-helper' ),
+			'single' => __( 'One served address', 'recycle-helper' ),
 		)
 	);
 
@@ -587,7 +587,7 @@ function rh_point_admin_filter_dropdowns( $post_type ) {
 		'rh_point_review_status',
 		$filters['review_status'],
 		array_merge(
-			array( '' => __( 'Все статусы проверки', 'recycle-helper' ) ),
+			array( '' => __( 'All check statuses', 'recycle-helper' ) ),
 			rh_get_point_review_statuses()
 		)
 	);
@@ -625,27 +625,27 @@ add_action( 'pre_get_posts', 'rh_point_admin_apply_filters' );
 function rh_point_admin_views( $views ) {
 	$worksets = array(
 		'rh_sorting' => array(
-			'label'   => __( 'Сортировочные точки', 'recycle-helper' ),
+			'label'   => __( 'Sorting points', 'recycle-helper' ),
 			'filters' => array( 'source' => 'vasa', 'material' => 'sorting' ),
 		),
 		'rh_sorting_address' => array(
-			'label'   => __( 'Сначала проверить адрес', 'recycle-helper' ),
+			'label'   => __( 'Check the address first', 'recycle-helper' ),
 			'filters' => array( 'source' => 'vasa', 'material' => 'sorting', 'address_review' => 'needs' ),
 		),
 		'rh_sorting_regular' => array(
-			'label'   => __( 'Обычная проверка', 'recycle-helper' ),
+			'label'   => __( 'Regular check', 'recycle-helper' ),
 			'filters' => array( 'source' => 'vasa', 'material' => 'sorting', 'address_review' => 'single' ),
 		),
 		'rh_mka_only' => array(
-			'label'   => __( 'Только смешанные отходы', 'recycle-helper' ),
+			'label'   => __( 'Mixed waste only', 'recycle-helper' ),
 			'filters' => array( 'source' => 'vasa', 'material' => 'mka_only' ),
 		),
 		'rh_verified' => array(
-			'label'   => __( 'Проверенные', 'recycle-helper' ),
+			'label'   => __( 'Checked points', 'recycle-helper' ),
 			'filters' => array( 'review_status' => 'verified' ),
 		),
 		'rh_rejected' => array(
-			'label'   => __( 'Отклонённые', 'recycle-helper' ),
+			'label'   => __( 'Rejected points', 'recycle-helper' ),
 			'filters' => array( 'review_status' => 'rejected' ),
 		),
 	);
@@ -699,7 +699,7 @@ function rh_count_points_for_admin_filters( $filters ) {
 function rh_point_review_meta_box() {
 	add_meta_box(
 		'rh_point_review',
-		__( 'Проверка пункта приема', 'recycle-helper' ),
+		__( 'Collection point check', 'recycle-helper' ),
 		'rh_render_point_review_meta_box',
 		'rh_point',
 		'normal',
@@ -753,14 +753,14 @@ function rh_render_point_review_meta_box( $post ) {
 		.rh-point-review-technical pre { max-height: 180px; overflow: auto; white-space: pre-wrap; }
 	</style>
 	<dl class="rh-point-review-grid">
-		<dt><?php esc_html_e( 'Адрес', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Address', 'recycle-helper' ); ?></dt>
 		<dd><?php echo esc_html( get_post_meta( $post->ID, 'point_address', true ) ?: '—' ); ?></dd>
 
-		<dt><?php esc_html_e( 'Координаты', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Coordinates', 'recycle-helper' ); ?></dt>
 		<dd>
 			<span id="rh-point-coordinates"><?php echo esc_html( $coord_value ?: '—' ); ?></span>
 			<?php if ( $has_coords ) : ?>
-				<button type="button" class="button button-small" id="rh-copy-point-coordinates" data-coordinates="<?php echo esc_attr( $coord_value ); ?>"><?php esc_html_e( 'Скопировать координаты', 'recycle-helper' ); ?></button>
+				<button type="button" class="button button-small" id="rh-copy-point-coordinates" data-coordinates="<?php echo esc_attr( $coord_value ); ?>"><?php esc_html_e( 'Copy coordinates', 'recycle-helper' ); ?></button>
 				<div class="rh-point-review-map-links">
 					<a href="<?php echo esc_url( $google_maps_url ); ?>" target="_blank" rel="noopener noreferrer">Google Maps</a>
 					<a href="<?php echo esc_url( $street_view_url ); ?>" target="_blank" rel="noopener noreferrer">Google Street View</a>
@@ -769,13 +769,13 @@ function rh_render_point_review_meta_box( $post ) {
 			<?php endif; ?>
 		</dd>
 
-		<dt><?php esc_html_e( 'Материалы', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Materials', 'recycle-helper' ); ?></dt>
 		<dd><?php echo nl2br( esc_html( get_post_meta( $post->ID, 'point_materials', true ) ?: '—' ) ); ?></dd>
 
-		<dt><?php esc_html_e( 'Число контейнеров', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Number of containers', 'recycle-helper' ); ?></dt>
 		<dd><?php echo esc_html( $container_count ?: '—' ); ?></dd>
 
-		<dt><?php esc_html_e( 'Обслуживаемые адреса', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Served addresses', 'recycle-helper' ); ?></dt>
 		<dd>
 			<?php if ( $service_addresses ) : ?>
 				<ul>
@@ -788,19 +788,19 @@ function rh_render_point_review_meta_box( $post ) {
 			<?php endif; ?>
 		</dd>
 
-		<dt><?php esc_html_e( 'Проверка адреса', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Address check', 'recycle-helper' ); ?></dt>
 		<dd>
 			<?php if ( $address_review ) : ?>
-				<span class="rh-point-review-flag"><?php esc_html_e( 'Проверить адрес', 'recycle-helper' ); ?></span>
+				<span class="rh-point-review-flag"><?php esc_html_e( 'Check the address', 'recycle-helper' ); ?></span>
 			<?php else : ?>
-				<?php esc_html_e( 'Один обслуживаемый адрес', 'recycle-helper' ); ?>
+				<?php esc_html_e( 'One served address', 'recycle-helper' ); ?>
 			<?php endif; ?>
 		</dd>
 
-		<dt><?php esc_html_e( 'Причина импорта', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Import reason', 'recycle-helper' ); ?></dt>
 		<dd><?php echo nl2br( esc_html( get_post_meta( $post->ID, 'point_import_reason', true ) ?: '—' ) ); ?></dd>
 
-		<dt><?php esc_html_e( 'Статус проверки', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Check status', 'recycle-helper' ); ?></dt>
 		<dd>
 			<select name="rh_point_review_status">
 				<?php foreach ( $review_statuses as $status => $label ) : ?>
@@ -809,7 +809,7 @@ function rh_render_point_review_meta_box( $post ) {
 			</select>
 		</dd>
 
-		<dt><?php esc_html_e( 'Способ проверки', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Check method', 'recycle-helper' ); ?></dt>
 		<dd>
 			<select name="rh_point_verification_method">
 				<?php foreach ( $verification_methods as $method => $label ) : ?>
@@ -818,9 +818,9 @@ function rh_render_point_review_meta_box( $post ) {
 			</select>
 		</dd>
 
-		<dt><?php esc_html_e( 'Комментарий проверки', 'recycle-helper' ); ?></dt>
+		<dt><?php esc_html_e( 'Check comment', 'recycle-helper' ); ?></dt>
 		<dd>
-			<textarea name="rh_point_review_note" rows="5" style="width:100%;" placeholder="<?php esc_attr_e( 'Например: контейнеры видны в Street View; координаты не соответствуют адресу; требуется проверка на месте.', 'recycle-helper' ); ?>"><?php echo esc_textarea( $review_note ); ?></textarea>
+			<textarea name="rh_point_review_note" rows="5" style="width:100%;" placeholder="<?php esc_attr_e( 'For example: containers visible in Street View; coordinates do not match the address; needs an on-site check.', 'recycle-helper' ); ?>"><?php echo esc_textarea( $review_note ); ?></textarea>
 		</dd>
 	</dl>
 
@@ -841,13 +841,13 @@ function rh_render_point_review_meta_box( $post ) {
 	</script>
 
 	<div class="rh-point-review-actions">
-		<button type="submit" class="button button-primary" name="rh_point_review_action" value="verified"><?php esc_html_e( 'Проверено', 'recycle-helper' ); ?></button>
-		<button type="submit" class="button" name="rh_point_review_action" value="needs_review"><?php esc_html_e( 'Требуется проверка', 'recycle-helper' ); ?></button>
-		<button type="submit" class="button" name="rh_point_review_action" value="rejected"><?php esc_html_e( 'Отклонить', 'recycle-helper' ); ?></button>
+		<button type="submit" class="button button-primary" name="rh_point_review_action" value="verified"><?php esc_html_e( 'Checked', 'recycle-helper' ); ?></button>
+		<button type="submit" class="button" name="rh_point_review_action" value="needs_review"><?php esc_html_e( 'Needs checking', 'recycle-helper' ); ?></button>
+		<button type="submit" class="button" name="rh_point_review_action" value="rejected"><?php esc_html_e( 'Reject', 'recycle-helper' ); ?></button>
 	</div>
 
 	<details class="rh-point-review-technical">
-		<summary><?php esc_html_e( 'Технические VASA-ID', 'recycle-helper' ); ?></summary>
+		<summary><?php esc_html_e( 'Technical VASA IDs', 'recycle-helper' ); ?></summary>
 		<dl class="rh-point-review-grid">
 			<?php foreach ( $technical_fields as $meta_key => $label ) : ?>
 				<?php $value = get_post_meta( $post->ID, $meta_key, true ); ?>
@@ -918,9 +918,9 @@ function rh_update_point_review_status( $post_id, $status ) {
 }
 
 function rh_point_bulk_actions( $actions ) {
-	$actions['rh_point_mark_verified']     = __( 'Отметить как проверенные', 'recycle-helper' );
-	$actions['rh_point_mark_needs_review'] = __( 'Отметить как требующие проверки', 'recycle-helper' );
-	$actions['rh_point_mark_rejected']     = __( 'Отклонить', 'recycle-helper' );
+	$actions['rh_point_mark_verified']     = __( 'Mark as checked', 'recycle-helper' );
+	$actions['rh_point_mark_needs_review'] = __( 'Mark as needing a check', 'recycle-helper' );
+	$actions['rh_point_mark_rejected']     = __( 'Reject', 'recycle-helper' );
 
 	return $actions;
 }
@@ -961,7 +961,7 @@ function rh_point_bulk_action_notice() {
 		'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
 		esc_html(
 			sprintf(
-				__( 'Статус проверки обновлен для записей: %d.', 'recycle-helper' ),
+				__( 'Check status updated for %d records.', 'recycle-helper' ),
 				(int) $_GET['rh_point_review_updated']
 			)
 		)

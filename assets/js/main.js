@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
-	var HERO_ROTATING_WORDS = ['деть', 'сдать', 'продать', 'отдать', 'вернуть'];
+	var HERO_ROTATING_WORDS = ['take', 'drop off', 'sell', 'give away', 'return']; // fallback; the page passes translated words in data-hero-words
 
-	// Открыть/закрыть выпадающее меню по клику на гамбургер.
+	// Open/close the dropdown menu when the hamburger button is clicked.
 	var menuBtn = document.querySelector('.rh-header__menu-btn');
 	var dropdown = document.getElementById('rh-header-dropdown');
 	var languageSelect = document.querySelector('[data-language-select]');
@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		});
 
-		// Клик вне меню — закрыть (так же, как обсуждали для оверлея поиска).
+		// A click outside the menu closes it (same behaviour as the search overlay).
 		document.addEventListener('click', function (e) {
 			if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) {
 				dropdown.setAttribute('hidden', '');

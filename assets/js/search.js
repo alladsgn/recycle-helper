@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			showLoadingScreen();
 			bar.classList.remove('is-result');
 			var rhI18n = (window.rhSearchConfig && rhSearchConfig.i18n) || {};
-		input.value = query ? (rhI18n.analyzingQuery || 'Анализируем «%s»...').replace('%s', query) : (rhI18n.analyzing || 'Анализируем...');
+		input.value = query ? (rhI18n.analyzingQuery || 'Analyzing “%s”...').replace('%s', query) : (rhI18n.analyzing || 'Analyzing...');
 			return;
 		}
 
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			})
 			.catch(function () {
 				setLoading(false, null, previousValue);
-				showSearchError(((window.rhSearchConfig && rhSearchConfig.i18n) || {}).searchError || 'Не получилось выполнить поиск. Попробуйте ещё раз.');
+				showSearchError(((window.rhSearchConfig && rhSearchConfig.i18n) || {}).searchError || 'The search didn\'t work. Please try again.');
 			});
 	}
 

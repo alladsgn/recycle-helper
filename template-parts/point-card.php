@@ -1,8 +1,8 @@
 <?php
 /**
- * Карточка точки на карте (в списке рядом с картой).
- * Ожидает переменную $point — ассоциативный массив с ключами title/address/hours/distance.
- * Данные приходят из /wp-json/recycle/v1/points (см. inc/rest-points.php).
+ * Card for one map point (in the list next to the map).
+ * Expects $point: an associative array with title/address/hours/distance keys.
+ * Data comes from /wp-json/recycle/v1/points (see inc/rest-points.php).
  */
 if ( ! isset( $point ) ) {
 	return;

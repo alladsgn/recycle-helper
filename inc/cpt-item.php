@@ -27,8 +27,8 @@ function rh_register_item_cpt() {
 			'labels'              => array(
 				'name'          => __( 'Canonical Items', 'recycle-helper' ),
 				'singular_name' => __( 'Canonical Item', 'recycle-helper' ),
-				'add_new_item'  => __( 'Добавить canonical item', 'recycle-helper' ),
-				'edit_item'     => __( 'Редактировать canonical item', 'recycle-helper' ),
+				'add_new_item'  => __( 'Add canonical item', 'recycle-helper' ),
+				'edit_item'     => __( 'Edit canonical item', 'recycle-helper' ),
 				'menu_name'     => __( 'Canonical Items', 'recycle-helper' ),
 			),
 			'public'              => false,
@@ -368,7 +368,7 @@ function rh_render_item_metabox( $post ) {
 		<label for="item_code"><strong>item_code</strong></label><br>
 		<input class="widefat" id="item_code" name="item_code" value="<?php echo esc_attr( $item_code ); ?>">
 	</p>
-	<p><strong><?php esc_html_e( 'Глобальные категории предмета', 'recycle-helper' ); ?></strong></p>
+	<p><strong><?php esc_html_e( 'Global item categories', 'recycle-helper' ); ?></strong></p>
 	<?php foreach ( rh_get_item_category_config( 'ru' ) as $code => $category ) : ?>
 		<?php if ( 'GENERAL_REUSABLE' === $code ) : ?>
 			<?php continue; ?>
@@ -378,9 +378,9 @@ function rh_render_item_metabox( $post ) {
 			<?php echo esc_html( $category['label'] ); ?>
 		</label>
 	<?php endforeach; ?>
-	<p><strong><?php esc_html_e( 'Разрешённые действия для вещи', 'recycle-helper' ); ?></strong></p>
+	<p><strong><?php esc_html_e( 'Allowed actions for the item', 'recycle-helper' ); ?></strong></p>
 	<p class="description">
-		<?php esc_html_e( 'Если ничего не выбрано, resolver использует старую fallback-логику по категориям. Если действия выбраны, category-level providers применяются только внутри этих action codes.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'If nothing is selected, the resolver uses the old category-based fallback. If actions are selected, category-level providers apply only within these action codes.', 'recycle-helper' ); ?>
 	</p>
 	<input type="hidden" name="rh_item_allowed_actions_present" value="1">
 	<?php foreach ( $action_codes as $code => $label ) : ?>
@@ -403,7 +403,7 @@ function rh_render_search_result_item_metabox( $post ) {
 	$own_thumbnail_id = get_post_thumbnail_id( $post->ID );
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Связывает эту локальную SEO-страницу с внутренним canonical item.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'Links this local SEO page to an internal canonical item.', 'recycle-helper' ); ?>
 	</p>
 	<p>
 		<label for="rh_item_id"><strong>rh_item</strong></label><br>
@@ -429,22 +429,22 @@ function rh_render_search_result_item_metabox( $post ) {
 					</span>
 				<?php endforeach; ?>
 			<?php else : ?>
-				<span class="description"><?php esc_html_e( 'Категории у canonical item не заданы.', 'recycle-helper' ); ?></span>
+				<span class="description"><?php esc_html_e( 'The canonical item has no categories.', 'recycle-helper' ); ?></span>
 			<?php endif; ?>
 		</p>
 		<p>
 			<strong><?php esc_html_e( 'Featured image', 'recycle-helper' ); ?></strong><br>
 			<?php if ( $own_thumbnail_id ) : ?>
-				<span><?php esc_html_e( 'У этой search_result страницы задано собственное изображение; оно переопределяет rh_item.', 'recycle-helper' ); ?></span>
+				<span><?php esc_html_e( 'This search_result page has its own image; it overrides the rh_item image.', 'recycle-helper' ); ?></span>
 			<?php elseif ( $item_thumbnail_id ) : ?>
-				<span><?php esc_html_e( 'Изображение наследуется от rh_item. Задавайте изображение здесь только для переопределения.', 'recycle-helper' ); ?></span>
+				<span><?php esc_html_e( 'The image is inherited from rh_item. Set an image here only to override it.', 'recycle-helper' ); ?></span>
 			<?php else : ?>
-				<span class="description"><?php esc_html_e( 'Изображение вещи лучше задать один раз на rh_item. Эта search_result страница пока использует общий fallback.', 'recycle-helper' ); ?></span>
+				<span class="description"><?php esc_html_e( 'Set the item image once on rh_item. This search_result page currently uses the shared fallback.', 'recycle-helper' ); ?></span>
 			<?php endif; ?>
 		</p>
 	<?php else : ?>
 		<p class="description">
-			<?php esc_html_e( 'После выбора rh_item здесь появятся item_code и canonical categories.', 'recycle-helper' ); ?>
+			<?php esc_html_e( 'Once an rh_item is selected, its item_code and canonical categories appear here.', 'recycle-helper' ); ?>
 		</p>
 	<?php endif; ?>
 	<?php

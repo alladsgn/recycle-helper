@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Карта
+ * Template Name: Map
  */
 
 get_header();

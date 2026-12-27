@@ -2,12 +2,12 @@
 /**
  * Recycle Helper — functions.php
  *
- * Этот файл нарочно короткий: вся логика разложена по inc/,
- * чтобы не получить один файл на 2000 строк через полгода.
+ * This file is short on purpose: all logic is split into inc/,
+ * so no single file grows to thousands of lines.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Прямой доступ к файлу запрещён.
+	exit; // No direct access.
 }
 
 define( 'RH_THEME_DIR', get_template_directory() );
@@ -29,8 +29,8 @@ require_once RH_THEME_DIR . '/inc/rest-search.php';
 require_once RH_THEME_DIR . '/inc/ai-result-cache.php';
 require_once RH_THEME_DIR . '/inc/rest-points.php';
 
-// acf-fields.php подключим отдельно, когда установите плагин Advanced Custom Fields —
-// без него функции ACF (acf_add_local_field_group и т.д.) вызовут фатальную ошибку.
+// acf-fields.php is loaded only when the Advanced Custom Fields plugin is active:
+// without it, ACF functions (acf_add_local_field_group and others) would cause a fatal error.
 if ( function_exists( 'acf_add_local_field_group' ) ) {
 	require_once RH_THEME_DIR . '/inc/acf-fields.php';
 }

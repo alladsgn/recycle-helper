@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Сдать бутылки
+ * Template Name: Bottle deposit
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -9,57 +9,57 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $deposit_steps = array(
 	array(
-		'title' => __( 'Найдите значок депозита', 'recycle-helper' ),
-		'text'  => __( 'На этикетке бутылки или банки должен быть знак депозитной системы («D» + штрихкод).', 'recycle-helper' ),
+		'title' => __( 'Find the deposit mark', 'recycle-helper' ),
+		'text'  => __( 'The bottle or can label must show the deposit system mark (a “D” and a barcode).', 'recycle-helper' ),
 	),
 	array(
-		'title' => __( 'Отнесите в магазин', 'recycle-helper' ),
-		'text'  => __( 'Тароматы стоят у входа в Maxima, Rimi, IKI и других крупных магазинах.', 'recycle-helper' ),
+		'title' => __( 'Take it to a shop', 'recycle-helper' ),
+		'text'  => __( 'Deposit machines stand at the entrance of Maxima, Rimi, IKI and other large shops.', 'recycle-helper' ),
 	),
 	array(
-		'title' => __( 'Отсканируйте тару', 'recycle-helper' ),
-		'text'  => __( 'Автомат считает штрихкод и примет бутылку или банку по одной штуке.', 'recycle-helper' ),
+		'title' => __( 'Scan the container', 'recycle-helper' ),
+		'text'  => __( 'The machine reads the barcode and accepts bottles and cans one at a time.', 'recycle-helper' ),
 	),
 	array(
-		'title' => __( 'Заберите чек', 'recycle-helper' ),
-		'text'  => __( 'Обменяйте чек на деньги на кассе или используйте как скидку при покупке.', 'recycle-helper' ),
+		'title' => __( 'Take the receipt', 'recycle-helper' ),
+		'text'  => __( 'Exchange the receipt for cash at the checkout or use it as a discount on your purchase.', 'recycle-helper' ),
 	),
 );
 
 $condition_columns = array(
 	array(
-		'title' => __( 'Принимают', 'recycle-helper' ),
+		'title' => __( 'Accepted', 'recycle-helper' ),
 		'class' => 'accepts',
 		'items' => array(
-			__( 'Пластиковые бутылки PET (0,1–3 л) с депозитным знаком', 'recycle-helper' ),
-			__( 'Стеклянные бутылки со знаком депозитной системы', 'recycle-helper' ),
-			__( 'Алюминиевые и жестяные банки из-под напитков', 'recycle-helper' ),
+			__( 'PET plastic bottles (0.1–3 l) with the deposit mark', 'recycle-helper' ),
+			__( 'Glass bottles with the deposit system mark', 'recycle-helper' ),
+			__( 'Aluminum and tin drink cans', 'recycle-helper' ),
 		),
 	),
 	array(
-		'title' => __( 'Не принимают', 'recycle-helper' ),
+		'title' => __( 'Not accepted', 'recycle-helper' ),
 		'class' => 'rejects',
 		'items' => array(
-			__( 'Бутылки без депозитного знака', 'recycle-helper' ),
-			__( 'Разбитое стекло', 'recycle-helper' ),
-			__( 'Тара, купленная в другой стране', 'recycle-helper' ),
-			__( 'Сильно мятая или грязная тара — может не отсканироваться', 'recycle-helper' ),
+			__( 'Bottles without the deposit mark', 'recycle-helper' ),
+			__( 'Broken glass', 'recycle-helper' ),
+			__( 'Containers bought in another country', 'recycle-helper' ),
+			__( 'Badly crushed or dirty containers may not scan', 'recycle-helper' ),
 		),
 	),
 );
 
 $faq_items = array(
 	array(
-		'question' => __( 'Сколько стоит залог за бутылку?', 'recycle-helper' ),
-		'answer'   => __( 'Залог фиксированный — 10 евроцентов за единицу тары, независимо от объёма и типа упаковки. Установлен в 2015 году министерством охраны окружающей среды Литвы.', 'recycle-helper' ),
+		'question' => __( 'How much is the deposit per bottle?', 'recycle-helper' ),
+		'answer'   => __( 'The deposit is fixed at 10 euro cents per container, whatever its size or type. It was set in 2015 by the Ministry of Environment of Lithuania.', 'recycle-helper' ),
 	),
 	array(
-		'question' => __( 'Можно ли сдать тару, купленную не в Литве?', 'recycle-helper' ),
-		'answer'   => __( 'Нет, депозитная система Литвы принимает только тару с местным депозитным знаком.', 'recycle-helper' ),
+		'question' => __( 'Can I return containers bought outside Lithuania?', 'recycle-helper' ),
+		'answer'   => __( 'No, the Lithuanian deposit system only accepts containers with the local deposit mark.', 'recycle-helper' ),
 	),
 	array(
-		'question' => __( 'Что делать, если автомат неисправен или переполнен?', 'recycle-helper' ),
-		'answer'   => __( 'Попробуйте другой автомат поблизости — их список есть на карте пунктов приёма.', 'recycle-helper' ),
+		'question' => __( 'What if the machine is broken or full?', 'recycle-helper' ),
+		'answer'   => __( 'Try another machine nearby. You can find them on the map of collection points.', 'recycle-helper' ),
 	),
 );
 
@@ -67,16 +67,16 @@ get_header();
 ?>
 
 <nav class="rh-breadcrumbs">
-	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Главная', 'recycle-helper' ); ?></a>
+	<a href="<?php echo esc_url( rh_localized_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'recycle-helper' ); ?></a>
 	<span aria-hidden="true">→</span>
-	<span class="is-current"><?php esc_html_e( 'Сдать бутылки', 'recycle-helper' ); ?></span>
+	<span class="is-current"><?php esc_html_e( 'Bottle deposit', 'recycle-helper' ); ?></span>
 </nav>
 
 <main class="rh-bottle-deposit">
 	<header class="rh-page__hero rh-bottle-deposit__hero<?php echo has_post_thumbnail() ? ' rh-bottle-deposit__hero--with-image' : ''; ?>">
 		<div class="rh-bottle-deposit__hero-content">
-			<h1><?php esc_html_e( 'Сдать бутылки', 'recycle-helper' ); ?></h1>
-			<p><?php esc_html_e( 'В Литве действует депозитная система (DGS): за бутылки и банки с маркировкой можно вернуть залог в таромате в любом крупном магазине.', 'recycle-helper' ); ?></p>
+			<h1><?php esc_html_e( 'Bottle deposit', 'recycle-helper' ); ?></h1>
+			<p><?php esc_html_e( 'Lithuania has a deposit return system (DGS): you get the deposit back for marked bottles and cans at a return machine in any large shop.', 'recycle-helper' ); ?></p>
 		</div>
 
 		<?php if ( has_post_thumbnail() ) : ?>
@@ -89,7 +89,7 @@ get_header();
 					'large',
 					array(
 						'class'   => 'rh-bottle-deposit__hero-image',
-						'alt'     => $thumbnail_alt ? $thumbnail_alt : __( 'Бутылки и банки для сдачи в депозитный автомат', 'recycle-helper' ),
+						'alt'     => $thumbnail_alt ? $thumbnail_alt : __( 'Bottles and cans for the deposit return machine', 'recycle-helper' ),
 						'loading' => 'eager',
 					)
 				);
@@ -99,7 +99,7 @@ get_header();
 	</header>
 
 	<section class="rh-bottle-deposit__section" aria-labelledby="bottle-deposit-steps">
-		<h2 id="bottle-deposit-steps"><?php esc_html_e( 'Как это работает', 'recycle-helper' ); ?></h2>
+		<h2 id="bottle-deposit-steps"><?php esc_html_e( 'How it works', 'recycle-helper' ); ?></h2>
 		<ol class="rh-bottle-deposit__steps">
 			<?php foreach ( $deposit_steps as $index => $step ) : ?>
 				<li class="rh-bottle-deposit__step">
@@ -112,7 +112,7 @@ get_header();
 	</section>
 
 	<section class="rh-bottle-deposit__section" aria-labelledby="bottle-deposit-conditions">
-		<h2 id="bottle-deposit-conditions"><?php esc_html_e( 'Что принимают автоматы', 'recycle-helper' ); ?></h2>
+		<h2 id="bottle-deposit-conditions"><?php esc_html_e( 'What the machines accept', 'recycle-helper' ); ?></h2>
 		<div class="rh-bottle-deposit__conditions">
 			<?php foreach ( $condition_columns as $column ) : ?>
 				<article class="rh-condition-card rh-bottle-deposit__condition rh-bottle-deposit__condition--<?php echo esc_attr( $column['class'] ); ?>">
@@ -130,17 +130,17 @@ get_header();
 	<section class="rh-bottle-deposit__section" aria-labelledby="bottle-deposit-map">
 		<div class="rh-bottle-deposit__map-teaser">
 			<div>
-				<h2 id="bottle-deposit-map"><?php esc_html_e( 'Найти автомат рядом', 'recycle-helper' ); ?></h2>
-				<p><?php esc_html_e( 'Посмотрите ближайшие таромат-автоматы на карте пунктов приёма.', 'recycle-helper' ); ?></p>
+				<h2 id="bottle-deposit-map"><?php esc_html_e( 'Find a machine nearby', 'recycle-helper' ); ?></h2>
+				<p><?php esc_html_e( 'See the nearest deposit return machines on the map of collection points.', 'recycle-helper' ); ?></p>
 			</div>
 			<a class="rh-btn rh-btn--primary" href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>">
-				<?php esc_html_e( 'Открыть карту →', 'recycle-helper' ); ?>
+				<?php esc_html_e( 'Open the map →', 'recycle-helper' ); ?>
 			</a>
 		</div>
 	</section>
 
 	<section class="rh-bottle-deposit__section rh-bottle-deposit__section--muted" aria-labelledby="bottle-deposit-faq">
-		<h2 id="bottle-deposit-faq"><?php esc_html_e( 'Частые вопросы про депозит', 'recycle-helper' ); ?></h2>
+		<h2 id="bottle-deposit-faq"><?php esc_html_e( 'Deposit FAQ', 'recycle-helper' ); ?></h2>
 		<div class="rh-faq-list">
 			<?php foreach ( $faq_items as $faq_item ) : ?>
 				<article>
@@ -159,13 +159,13 @@ $breadcrumb_schema = array(
 		array(
 			'@type'    => 'ListItem',
 			'position' => 1,
-			'name'     => __( 'Главная', 'recycle-helper' ),
+			'name'     => __( 'Home', 'recycle-helper' ),
 			'item'     => rh_localized_url( '/' ),
 		),
 		array(
 			'@type'    => 'ListItem',
 			'position' => 2,
-			'name'     => __( 'Сдать бутылки', 'recycle-helper' ),
+			'name'     => __( 'Bottle deposit', 'recycle-helper' ),
 			'item'     => rh_localized_url( '/bottle-deposit/' ),
 		),
 	),
@@ -173,7 +173,7 @@ $breadcrumb_schema = array(
 
 $how_to_schema = array(
 	'@type' => 'HowTo',
-	'name'  => __( 'Как сдать бутылки в Литве', 'recycle-helper' ),
+	'name'  => __( 'How to return bottles in Lithuania', 'recycle-helper' ),
 	'step'  => array_map(
 		static function ( $step, $index ) {
 			return array(

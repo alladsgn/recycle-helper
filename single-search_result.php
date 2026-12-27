@@ -1,6 +1,6 @@
 <?php
 /**
- * Search Result Template — узкая редакционная страница предмета.
+ * Search Result template: a narrow editorial page for one item.
  */
 
 get_header();
@@ -621,10 +621,10 @@ if ( ! function_exists( 'rh_search_result_render_action_state' ) ) {
 												<?php if ( $route_source_url || $route_verified_at ) : ?>
 													<p class="rh-disposal-card__meta">
 														<?php if ( $route_source_url ) : ?>
-															<a href="<?php echo esc_url( $route_source_url ); ?>" rel="nofollow noopener" target="_blank"><?php esc_html_e( 'Источник', 'recycle-helper' ); ?></a>
+															<a href="<?php echo esc_url( $route_source_url ); ?>" rel="nofollow noopener" target="_blank"><?php esc_html_e( 'Source', 'recycle-helper' ); ?></a>
 														<?php endif; ?>
 														<?php if ( $route_verified_at ) : ?>
-															<span><?php echo esc_html( sprintf( __( 'Проверено: %s', 'recycle-helper' ), $route_verified_at ) ); ?></span>
+															<span><?php echo esc_html( sprintf( __( 'Checked: %s', 'recycle-helper' ), $route_verified_at ) ); ?></span>
 														<?php endif; ?>
 													</p>
 												<?php endif; ?>
@@ -644,7 +644,7 @@ if ( ! function_exists( 'rh_search_result_render_action_state' ) ) {
 												<div class="rh-action-option-card__top">
 													<h3><?php echo esc_html( $card['provider_name'] ); ?></h3>
 												</div>
-												<div class="rh-action-option-card__badges" aria-label="<?php esc_attr_e( 'Доступные действия', 'recycle-helper' ); ?>">
+												<div class="rh-action-option-card__badges" aria-label="<?php esc_attr_e( 'Available actions', 'recycle-helper' ); ?>">
 													<?php foreach ( $card['modes'] as $mode_label ) : ?>
 														<span class="rh-action-option-card__badge rh-action-option-card__badge--mode"><?php echo esc_html( $mode_label ); ?></span>
 													<?php endforeach; ?>
@@ -686,8 +686,8 @@ if ( ! function_exists( 'rh_search_result_render_action_state' ) ) {
 				null,
 				array(
 					'component_id'           => $action_map_id,
-					'component_aria_label'   => __( 'Карта вариантов действий', 'recycle-helper' ),
-					'component_heading'      => __( 'Карта вариантов действий', 'recycle-helper' ),
+					'component_aria_label'   => __( 'Map of options', 'recycle-helper' ),
+					'component_heading'      => __( 'Map of options', 'recycle-helper' ),
 					'focus_target'           => true,
 					'mode'                   => 'map',
 					'default_material'       => 'all',
@@ -709,8 +709,8 @@ if ( ! function_exists( 'rh_search_result_render_action_state' ) ) {
 				null,
 				array(
 					'component_id'           => $disposal_map_id,
-					'component_aria_label'   => __( 'Карта пунктов приёма', 'recycle-helper' ),
-					'component_heading'      => __( 'Карта пунктов приёма', 'recycle-helper' ),
+					'component_aria_label'   => __( 'Map of collection points', 'recycle-helper' ),
+					'component_heading'      => __( 'Map of collection points', 'recycle-helper' ),
 					'focus_target'           => true,
 					'mode'                   => 'map',
 					'default_material'       => $disposal_map_material_code ?: 'all',
@@ -771,11 +771,11 @@ while ( have_posts() ) :
 	);
 	$breadcrumbs    = array(
 		array(
-			'name' => __( 'Главная', 'recycle-helper' ),
+			'name' => __( 'Home', 'recycle-helper' ),
 			'url'  => rh_localized_url( '/' ),
 		),
 		array(
-			'name' => __( 'Куда выбросить?', 'recycle-helper' ),
+			'name' => __( 'Where to dispose?', 'recycle-helper' ),
 			'url'  => rh_localized_url( '/materials/' ),
 		),
 		array(
@@ -824,7 +824,7 @@ while ( have_posts() ) :
 	}
 	?>
 
-	<nav class="rh-breadcrumbs" aria-label="<?php esc_attr_e( 'Хлебные крошки', 'recycle-helper' ); ?>">
+	<nav class="rh-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'recycle-helper' ); ?>">
 		<a href="<?php echo esc_url( $breadcrumbs[0]['url'] ); ?>"><?php echo esc_html( $breadcrumbs[0]['name'] ); ?></a>
 		<span aria-hidden="true">→</span>
 		<a href="<?php echo esc_url( $breadcrumbs[1]['url'] ); ?>"><?php echo esc_html( $breadcrumbs[1]['name'] ); ?></a>
@@ -844,7 +844,7 @@ while ( have_posts() ) :
 
 			<div class="rh-search-template__intro">
 				<?php if ( $hero_material || ( $categories && ! is_wp_error( $categories ) ) ) : ?>
-					<div class="rh-search-template__chips" aria-label="<?php esc_attr_e( 'Категории', 'recycle-helper' ); ?>">
+					<div class="rh-search-template__chips" aria-label="<?php esc_attr_e( 'Categories', 'recycle-helper' ); ?>">
 						<?php if ( $hero_material ) : ?>
 							<span
 								class="rh-material-chip rh-material-chip--active rh-search-template__material-chip"
@@ -930,13 +930,13 @@ while ( have_posts() ) :
 
 		<?php if ( $accepts || $rejects || $tips ) : ?>
 			<section class="rh-search-template__section" aria-labelledby="rh-search-conditions">
-				<h2 id="rh-search-conditions"><?php esc_html_e( 'Важные условия', 'recycle-helper' ); ?></h2>
+				<h2 id="rh-search-conditions"><?php esc_html_e( 'Important conditions', 'recycle-helper' ); ?></h2>
 				<div class="rh-condition-grid">
 					<?php
 					$condition_columns = array(
-						array( 'title' => __( 'Принимают', 'recycle-helper' ), 'icon' => '✅', 'items' => $accepts ),
-						array( 'title' => __( 'Не принимают', 'recycle-helper' ), 'icon' => '❌', 'items' => $rejects ),
-						array( 'title' => __( 'Полезно знать', 'recycle-helper' ), 'icon' => 'ℹ️', 'items' => $tips ),
+						array( 'title' => __( 'Accepted', 'recycle-helper' ), 'icon' => '✅', 'items' => $accepts ),
+						array( 'title' => __( 'Not accepted', 'recycle-helper' ), 'icon' => '❌', 'items' => $rejects ),
+						array( 'title' => __( 'Good to know', 'recycle-helper' ), 'icon' => 'ℹ️', 'items' => $tips ),
 					);
 					?>
 					<?php foreach ( $condition_columns as $column ) : ?>
@@ -956,7 +956,7 @@ while ( have_posts() ) :
 
 		<?php if ( $faq_items ) : ?>
 			<section class="rh-search-template__section rh-search-template__section--muted" aria-labelledby="rh-search-faq">
-				<h2 id="rh-search-faq"><?php esc_html_e( 'Частые вопросы', 'recycle-helper' ); ?></h2>
+				<h2 id="rh-search-faq"><?php esc_html_e( 'Frequently asked questions', 'recycle-helper' ); ?></h2>
 				<div class="rh-faq-list">
 					<?php foreach ( $faq_items as $faq_item ) : ?>
 						<?php
@@ -978,7 +978,7 @@ while ( have_posts() ) :
 
 		<?php if ( $read_also ) : ?>
 			<section class="rh-search-template__section" aria-labelledby="rh-search-read-also">
-				<h2 id="rh-search-read-also"><?php esc_html_e( 'Читать также', 'recycle-helper' ); ?></h2>
+				<h2 id="rh-search-read-also"><?php esc_html_e( 'Read also', 'recycle-helper' ); ?></h2>
 				<div class="rh-materials__grid">
 					<?php
 					foreach ( $read_also as $related_post ) {

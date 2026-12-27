@@ -1,0 +1,67 @@
+name: Code checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Lint every PHP file
+        run: |
+          set -e
+          find . -name '*.php' -not -path './.git/*' -not -path './assets/lib/*' -print0 \
+            | xargs -0 -n1 -P4 php -l > /tmp/php-lint.log || { grep -v '^No syntax errors' /tmp/php-lint.log; exit 1; }
+          echo "All PHP files passed."
+
+  js-check:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check every theme script
+        run: |
+          set -e
+          for f in assets/js/*.js; do
+            node --check "$f"
+          done
+          echo "All scripts passed."
+
+  translations:
+    name: Translation files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Install gettext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gettext
+      - name: Validate .po files
+        run: |
+          set -e
+          for f in languages/*.po; do
+            msgfmt --check-format -o /dev/null "$f"
+          done
+          echo "All translation files are valid."

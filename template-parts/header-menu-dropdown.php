@@ -1,30 +1,18 @@
 <?php
 /**
- * Содержимое выпадающего меню (открывается по клику на гамбургер).
- * Скрыто по умолчанию через CSS (.rh-header__dropdown), показывается JS-классом .is-open.
+ * Dropdown menu contents (opens when the hamburger button is clicked).
+ * Hidden by default in CSS (.rh-header__dropdown), shown by the .is-open class from JS.
  */
-$rh_menu_lang  = function_exists( 'rh_get_current_language_slug' ) ? rh_get_current_language_slug() : 'ru';
 $rh_menu_texts = array(
-	'dispose'          => __( 'Куда выбросить?', 'recycle-helper' ),
-	'map'              => __( 'Карта', 'recycle-helper' ),
-	'container_colors' => __( 'Цвета контейнеров', 'recycle-helper' ),
-	'bottle_deposit'   => __( 'Сдать бутылки', 'recycle-helper' ),
-	'about'            => __( 'О проекте', 'recycle-helper' ),
-	'contacts'         => __( 'Контакты', 'recycle-helper' ),
-	'legal'            => __( 'Правовая информация', 'recycle-helper' ),
+	'dispose'          => __( 'Where to dispose?', 'recycle-helper' ),
+	'map'              => __( 'Map', 'recycle-helper' ),
+	'container_colors' => __( 'Container colors', 'recycle-helper' ),
+	'bottle_deposit'   => __( 'Bottle deposit', 'recycle-helper' ),
+	'about'            => __( 'About', 'recycle-helper' ),
+	'contacts'         => __( 'Contacts', 'recycle-helper' ),
+	'legal'            => __( 'Legal information', 'recycle-helper' ),
 );
 
-if ( 'en' === $rh_menu_lang ) {
-	$rh_menu_texts = array(
-		'dispose'          => 'Where to dispose?',
-		'map'              => 'Map',
-		'container_colors' => 'Container colors',
-		'bottle_deposit'   => 'Bottle deposit',
-		'about'            => 'About',
-		'contacts'         => 'Contacts',
-		'legal'            => 'Legal information',
-	);
-}
 ?>
 <div id="rh-header-dropdown" class="rh-header__dropdown" hidden>
 	<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>"><?php echo esc_html( $rh_menu_texts['dispose'] ); ?></a>

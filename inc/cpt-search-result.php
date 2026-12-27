@@ -1,9 +1,9 @@
 <?php
 /**
- * CPT Search Result Template — узкая редакционная страница под конкретный предмет.
+ * Search Result post type: a narrow editorial page for one specific item.
  *
- * В отличие от material, это не широкая Article Page по категории/фракции, а
- * подготовленный редакцией ответ уровня "батарейка", "зеркало", "пакет".
+ * Unlike material, this is not a broad article about a category or waste stream but
+ * an editorial answer for one item, such as "battery", "mirror" or "plastic bag".
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,10 +14,10 @@ function rh_register_search_result_cpt() {
 	$labels = array(
 		'name'          => __( 'Search Results', 'recycle-helper' ),
 		'singular_name' => __( 'Search Result', 'recycle-helper' ),
-		'add_new_item'  => __( 'Добавить Search Result', 'recycle-helper' ),
-		'edit_item'     => __( 'Редактировать Search Result', 'recycle-helper' ),
-		'all_items'     => __( 'Все Search Results', 'recycle-helper' ),
-		'search_items'  => __( 'Искать Search Results', 'recycle-helper' ),
+		'add_new_item'  => __( 'Add search result', 'recycle-helper' ),
+		'edit_item'     => __( 'Edit search result', 'recycle-helper' ),
+		'all_items'     => __( 'All search results', 'recycle-helper' ),
+		'search_items'  => __( 'Search search results', 'recycle-helper' ),
 		'menu_name'     => __( 'Search Results', 'recycle-helper' ),
 	);
 
@@ -133,10 +133,10 @@ function rh_get_disposal_route_verification_statuses() {
 	}
 
 	return array(
-		'unreviewed'   => __( 'Не проверено', 'recycle-helper' ),
-		'needs_review' => __( 'Требуется проверка', 'recycle-helper' ),
-		'verified'     => __( 'Проверено', 'recycle-helper' ),
-		'rejected'     => __( 'Отклонено', 'recycle-helper' ),
+		'unreviewed'   => __( 'Not checked', 'recycle-helper' ),
+		'needs_review' => __( 'Needs checking', 'recycle-helper' ),
+		'verified'     => __( 'Checked', 'recycle-helper' ),
+		'rejected'     => __( 'Rejected', 'recycle-helper' ),
 	);
 }
 
@@ -491,7 +491,7 @@ add_action( 'init', 'rh_register_search_result_disposal_routes_meta', 12 );
 function rh_register_search_result_disposal_routes_metabox() {
 	add_meta_box(
 		'rh_search_result_disposal_routes',
-		__( 'LOCAL RULES / Что делать с вещью', 'recycle-helper' ),
+		__( 'LOCAL RULES / What to do with the item', 'recycle-helper' ),
 		'rh_render_search_result_disposal_routes_metabox',
 		'search_result',
 		'normal',
@@ -667,11 +667,11 @@ function rh_render_search_result_market_metabox( $post ) {
 	$language = rh_get_search_result_admin_language_label( $post->ID );
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Выберите jurisdiction для этой SEO-страницы. Language остаётся независимым и редактируется через Polylang.', 'recycle-helper' ); ?>
+		<?php esc_html_e( 'Choose the jurisdiction for this SEO page. Language stays independent and is edited in Polylang.', 'recycle-helper' ); ?>
 	</p>
 	<?php if ( ! empty( $jurisdiction_context['is_fallback'] ) ) : ?>
 		<p class="description" style="color:#b32d2e;">
-			<?php echo esc_html( sprintf( __( 'Jurisdiction не сохранён. Сейчас используется legacy fallback: %s.', 'recycle-helper' ), $selected_jurisdiction ) ); ?>
+			<?php echo esc_html( sprintf( __( 'Jurisdiction is not saved. The legacy fallback is used for now: %s.', 'recycle-helper' ), $selected_jurisdiction ) ); ?>
 		</p>
 	<?php endif; ?>
 	<?php if ( $terms ) : ?>
@@ -1037,11 +1037,11 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			<input class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[route_key]" value="<?php echo esc_attr( $route['route_key'] ); ?>" placeholder="books-paper">
 		</p>
 		<p>
-			<label><strong><?php esc_html_e( 'Название', 'recycle-helper' ); ?></strong></label><br>
+			<label><strong><?php esc_html_e( 'Name', 'recycle-helper' ); ?></strong></label><br>
 			<input class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[title]" value="<?php echo esc_attr( $route['title'] ); ?>">
 		</p>
 		<p>
-			<label><strong><?php esc_html_e( 'Статус', 'recycle-helper' ); ?></strong></label><br>
+			<label><strong><?php esc_html_e( 'Status', 'recycle-helper' ); ?></strong></label><br>
 			<select class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[status]">
 				<?php foreach ( $statuses as $status ) : ?>
 					<option value="<?php echo esc_attr( $status['code'] ); ?>" <?php selected( $route['status'], $status['code'] ); ?>>
@@ -1051,7 +1051,7 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			</select>
 		</p>
 		<?php if ( $conditions ) : ?>
-			<p><strong><?php esc_html_e( 'Состояние предмета', 'recycle-helper' ); ?></strong></p>
+			<p><strong><?php esc_html_e( 'Item condition', 'recycle-helper' ); ?></strong></p>
 			<?php foreach ( $conditions as $condition ) : ?>
 				<label style="display:block;margin:4px 0;">
 					<input type="checkbox" name="<?php echo esc_attr( $field_prefix ); ?>[conditions][]" value="<?php echo esc_attr( $condition['code'] ); ?>" <?php checked( in_array( $condition['code'], $route_conditions, true ) ); ?>>
@@ -1061,8 +1061,8 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 		<?php endif; ?>
 		<?php if ( $variants ) : ?>
 			<p>
-				<strong><?php esc_html_e( 'Вариант предмета', 'recycle-helper' ); ?></strong><br>
-				<span class="description"><?php esc_html_e( 'Оставьте пустым, если route применим ко всем вариантам. Это qualifier variant, а не отдельный rh_item.', 'recycle-helper' ); ?></span>
+				<strong><?php esc_html_e( 'Item variant', 'recycle-helper' ); ?></strong><br>
+				<span class="description"><?php esc_html_e( 'Leave empty if the route applies to all variants. This is a qualifier variant, not a separate rh_item.', 'recycle-helper' ); ?></span>
 			</p>
 			<?php foreach ( $variants as $variant ) : ?>
 				<label style="display:block;margin:4px 0;">
@@ -1072,7 +1072,7 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			<?php endforeach; ?>
 		<?php endif; ?>
 		<p>
-			<label><strong><?php esc_html_e( 'Описание', 'recycle-helper' ); ?></strong></label><br>
+			<label><strong><?php esc_html_e( 'Description', 'recycle-helper' ); ?></strong></label><br>
 			<textarea class="widefat" rows="3" name="<?php echo esc_attr( $field_prefix ); ?>[description]"><?php echo esc_textarea( $route['description'] ); ?></textarea>
 		</p>
 		<p>
@@ -1102,12 +1102,12 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			<input class="widefat" type="date" name="<?php echo esc_attr( $field_prefix ); ?>[valid_to]" value="<?php echo esc_attr( $route['valid_to'] ); ?>">
 		</p>
 		<p>
-			<span class="description"><?php esc_html_e( 'Карта необязательна. Если точки ещё не связаны, правило и действие всё равно будут показаны, но без списка ближайших мест.', 'recycle-helper' ); ?></span>
+			<span class="description"><?php esc_html_e( 'The map is optional. If no points are linked yet, the rule and action are still shown, just without the list of nearby places.', 'recycle-helper' ); ?></span>
 		</p>
 		<p>
-			<label><strong><?php esc_html_e( 'Код материала для карты', 'recycle-helper' ); ?></strong></label><br>
+			<label><strong><?php esc_html_e( 'Map material code', 'recycle-helper' ); ?></strong></label><br>
 			<select class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[map_material_code]">
-				<option value=""><?php esc_html_e( 'Не связан с материалом карты', 'recycle-helper' ); ?></option>
+				<option value=""><?php esc_html_e( 'Not linked to a map material', 'recycle-helper' ); ?></option>
 				<?php foreach ( $materials as $material ) : ?>
 					<option value="<?php echo esc_attr( $material['code'] ); ?>" <?php selected( $route['map_material_code'], $material['code'] ); ?>>
 						<?php echo esc_html( $material['code'] . ' — ' . $material['label'] ); ?>
@@ -1116,9 +1116,9 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			</select>
 		</p>
 		<p>
-			<label><strong><?php esc_html_e( 'Тип точки для карты', 'recycle-helper' ); ?></strong></label><br>
+			<label><strong><?php esc_html_e( 'Map point type', 'recycle-helper' ); ?></strong></label><br>
 			<select class="widefat" name="<?php echo esc_attr( $field_prefix ); ?>[map_point_type]">
-				<option value=""><?php esc_html_e( 'Все типы', 'recycle-helper' ); ?></option>
+				<option value=""><?php esc_html_e( 'All types', 'recycle-helper' ); ?></option>
 				<?php foreach ( $point_types as $point_type => $point_type_label ) : ?>
 					<option value="<?php echo esc_attr( $point_type ); ?>" <?php selected( $route['map_point_type'], $point_type ); ?>>
 						<?php echo esc_html( $point_type_label . ' (' . $point_type . ')' ); ?>
@@ -1127,11 +1127,11 @@ function rh_render_search_result_disposal_route_row( $index, $route = array() ) 
 			</select>
 		</p>
 		<p>
-			<label><strong><?php esc_html_e( 'Конкретные точки (опционально)', 'recycle-helper' ); ?></strong></label><br>
+			<label><strong><?php esc_html_e( 'Specific points (optional)', 'recycle-helper' ); ?></strong></label><br>
 			<textarea class="widefat" rows="2" name="<?php echo esc_attr( $field_prefix ); ?>[explicit_point_ids]" placeholder="123, 456"><?php echo esc_textarea( $point_ids ); ?></textarea>
 		</p>
 		<p>
-			<button type="button" class="button" data-remove-disposal-route><?php esc_html_e( 'Удалить маршрут', 'recycle-helper' ); ?></button>
+			<button type="button" class="button" data-remove-disposal-route><?php esc_html_e( 'Remove route', 'recycle-helper' ); ?></button>
 		</p>
 	</div>
 	<?php
@@ -1170,14 +1170,14 @@ function rh_render_search_result_disposal_routes_metabox( $post ) {
 			<?php if ( $rule_set_id ) : ?>
 				<br><span><?php echo esc_html( sprintf( 'Rule set #%d · source: %s', $rule_set_id, $route_source ) ); ?></span>
 			<?php else : ?>
-				<br><span class="description"><?php esc_html_e( 'Общий rule set ещё не создан. Он будет безопасно создан при сохранении маршрутов, но не создаётся от простого просмотра админки.', 'recycle-helper' ); ?></span>
+				<br><span class="description"><?php esc_html_e( 'The shared rule set has not been created yet. It is created safely when routes are saved, not just by viewing the admin screen.', 'recycle-helper' ); ?></span>
 			<?php endif; ?>
 		<?php else : ?>
-			<span class="description"><?php esc_html_e( 'Нет связки rh_item + jurisdiction; используется legacy disposal_routes этой search_result страницы.', 'recycle-helper' ); ?></span>
+			<span class="description"><?php esc_html_e( 'No rh_item + jurisdiction link; the legacy disposal_routes of this search_result page are used.', 'recycle-helper' ); ?></span>
 		<?php endif; ?>
 	</p>
-	<p><?php esc_html_e( 'Эти local rules общие для всех языковых search_result страниц с тем же rh_item и jurisdiction. Language, URL, SEO и редакционный текст остаются на search_result.', 'recycle-helper' ); ?></p>
-	<p><?php esc_html_e( 'Добавьте один или несколько структурированных маршрутов. Обычные маршруты лучше связывать через код материала карты; конкретные ID точек используйте только как исключение.', 'recycle-helper' ); ?></p>
+	<p><?php esc_html_e( 'These local rules are shared by all language versions of search_result pages with the same rh_item and jurisdiction. Language, URL, SEO and editorial text stay on search_result.', 'recycle-helper' ); ?></p>
+	<p><?php esc_html_e( 'Add one or more structured routes. Link regular routes through the map material code; use specific point IDs only as an exception.', 'recycle-helper' ); ?></p>
 	<div data-disposal-routes-list>
 		<?php
 		foreach ( $routes as $index => $route ) {
@@ -1186,7 +1186,7 @@ function rh_render_search_result_disposal_routes_metabox( $post ) {
 		?>
 	</div>
 	<p>
-		<button type="button" class="button button-secondary" data-add-disposal-route><?php esc_html_e( 'Добавить маршрут', 'recycle-helper' ); ?></button>
+		<button type="button" class="button button-secondary" data-add-disposal-route><?php esc_html_e( 'Add route', 'recycle-helper' ); ?></button>
 	</p>
 	<template data-disposal-route-template>
 		<?php rh_render_search_result_disposal_route_row( '__INDEX__' ); ?>

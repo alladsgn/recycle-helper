@@ -1,8 +1,8 @@
 <?php
 /**
- * Шаблон одного материала — «Статья» из Figma (Пластик, Бумага, Стекло, Батарейки...).
- * Поля tldr / tip / container_color ожидаются из ACF (inc/acf-fields.php).
- * Пока плагин ACF не установлен — get_field() тихо вернёт пустую строку, ошибки не будет.
+ * Single material template: the "Article" page from Figma (Plastic, Paper, Glass, Batteries...).
+ * The tldr / tip / container_color fields come from ACF (inc/acf-fields.php).
+ * Without the ACF plugin, get_field() quietly returns an empty string, with no error.
  */
 
 get_header();
@@ -64,11 +64,11 @@ while ( have_posts() ) :
 	$reading_minutes    = max( 1, round( $article_word_count / 200 ) );
 	$breadcrumbs        = array(
 		array(
-			'name' => __( 'Главная', 'recycle-helper' ),
+			'name' => __( 'Home', 'recycle-helper' ),
 			'url'  => rh_localized_url( '/' ),
 		),
 		array(
-			'name' => __( 'Куда выбросить?', 'recycle-helper' ),
+			'name' => __( 'Where to dispose?', 'recycle-helper' ),
 			'url'  => rh_localized_url( '/materials/' ),
 		),
 		array(
@@ -78,7 +78,7 @@ while ( have_posts() ) :
 	);
 	?>
 
-	<nav class="rh-breadcrumbs" aria-label="<?php esc_attr_e( 'Хлебные крошки', 'recycle-helper' ); ?>">
+	<nav class="rh-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'recycle-helper' ); ?>">
 		<a href="<?php echo esc_url( $breadcrumbs[0]['url'] ); ?>"><?php echo esc_html( $breadcrumbs[0]['name'] ); ?></a>
 		<span aria-hidden="true">→</span>
 		<a href="<?php echo esc_url( $breadcrumbs[1]['url'] ); ?>"><?php echo esc_html( $breadcrumbs[1]['name'] ); ?></a>
@@ -111,16 +111,16 @@ while ( have_posts() ) :
 		</header>
 
 		<div class="rh-article__meta">
-			<span class="rh-article__meta-item"><?php echo esc_html( sprintf( __( '📅 Обновлено: %s', 'recycle-helper' ), get_the_modified_date() ) ); ?></span>
-			<span class="rh-article__meta-item"><?php echo esc_html( sprintf( __( '⏱️ %d минут чтения', 'recycle-helper' ), $reading_minutes ) ); ?></span>
-			<span class="rh-article__meta-badge"><?php esc_html_e( '✓ Подготовлено редакцией', 'recycle-helper' ); ?></span>
+			<span class="rh-article__meta-item"><?php echo esc_html( sprintf( __( '📅 Updated: %s', 'recycle-helper' ), get_the_modified_date() ) ); ?></span>
+			<span class="rh-article__meta-item"><?php echo esc_html( sprintf( __( '⏱️ %d min read', 'recycle-helper' ), $reading_minutes ) ); ?></span>
+			<span class="rh-article__meta-badge"><?php esc_html_e( '✓ Prepared by the editors', 'recycle-helper' ); ?></span>
 		</div>
 
 		<div class="rh-article__layout">
 			<div class="rh-article__body">
 				<?php if ( $article_tldr ) : ?>
 					<section class="rh-tldr" aria-labelledby="rh-article-summary-title">
-						<h2 id="rh-article-summary-title">⚡ <?php esc_html_e( 'Коротко: главное', 'recycle-helper' ); ?></h2>
+						<h2 id="rh-article-summary-title">⚡ <?php esc_html_e( 'In short', 'recycle-helper' ); ?></h2>
 						<?php echo wp_kses_post( $article_tldr ); ?>
 					</section>
 				<?php endif; ?>
@@ -135,7 +135,7 @@ while ( have_posts() ) :
 				<?php endif; ?>
 
 				<?php if ( $categories && ! is_wp_error( $categories ) ) : ?>
-					<nav class="rh-article-tags" aria-label="<?php esc_attr_e( 'Теги материала', 'recycle-helper' ); ?>">
+					<nav class="rh-article-tags" aria-label="<?php esc_attr_e( 'Material tags', 'recycle-helper' ); ?>">
 						<?php foreach ( $categories as $category ) : ?>
 							<?php $category_key = function_exists( 'rh_get_material_category_key' ) ? rh_get_material_category_key( $category ) : $category->slug; ?>
 							<?php $category_url = $category_key ? add_query_arg( 'category', $category_key, rh_localized_url( '/materials/' ) ) : rh_localized_url( '/materials/' ); ?>
@@ -150,16 +150,16 @@ while ( have_posts() ) :
 			<aside class="rh-article__sidebar">
 				<button type="button" class="rh-action-card rh-action-card--featured rh-action-card--spotlight" data-search-spotlight-trigger>
 					<img class="rh-action-card__image" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/2-illustration.png' ) ); ?>" alt="" loading="lazy" decoding="async">
-					<h3><?php esc_html_e( 'Спроси у AI-помощника', 'recycle-helper' ); ?></h3>
-					<p><?php esc_html_e( 'Сфотографируй вещь, штрих-код, или напиши — AI подскажет, куда деть вещь.', 'recycle-helper' ); ?></p>
+					<h3><?php esc_html_e( 'Ask the AI assistant', 'recycle-helper' ); ?></h3>
+					<p><?php esc_html_e( 'Take a photo of the item or its barcode, or type its name, and the AI will tell you where it goes.', 'recycle-helper' ); ?></p>
 					<span class="rh-action-card__link">
-						<?php esc_html_e( 'Перейти к поиску →', 'recycle-helper' ); ?>
+						<?php esc_html_e( 'Go to search →', 'recycle-helper' ); ?>
 					</span>
 				</button>
 
 				<?php if ( ! empty( $article_headings ) ) : ?>
-					<nav class="rh-article-toc" aria-label="<?php esc_attr_e( 'Содержание статьи', 'recycle-helper' ); ?>">
-						<h3><?php esc_html_e( 'Содержание', 'recycle-helper' ); ?></h3>
+					<nav class="rh-article-toc" aria-label="<?php esc_attr_e( 'Article contents', 'recycle-helper' ); ?>">
+						<h3><?php esc_html_e( 'Contents', 'recycle-helper' ); ?></h3>
 						<ol>
 							<?php foreach ( $article_headings as $heading ) : ?>
 								<li>
@@ -216,7 +216,7 @@ while ( have_posts() ) :
 		if ( $related_posts ) :
 			?>
 			<section class="rh-related">
-				<h2><?php esc_html_e( 'Читайте также', 'recycle-helper' ); ?></h2>
+				<h2><?php esc_html_e( 'Read also', 'recycle-helper' ); ?></h2>
 				<div class="rh-related__grid">
 					<?php foreach ( $related_posts as $related_post ) : ?>
 						<?php get_template_part( 'template-parts/material-card', null, array( 'post' => $related_post ) ); ?>

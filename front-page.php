@@ -1,12 +1,7 @@
 <?php
 /**
- * Главная страница — основные секции из Figma.
+ * Home page: the main sections from the Figma design.
  */
-
-if ( function_exists( 'rh_get_current_language_slug' ) && 'en' === rh_get_current_language_slug() ) {
-	require RH_THEME_DIR . '/template-parts/front-page-en.php';
-	return;
-}
 
 get_header();
 
@@ -21,15 +16,15 @@ $region_in                    = rh_get_region_value( 'region_in' );
 	<div class="rh-hero__intro">
 		<div class="rh-hero__copy">
 			<h1 class="rh-hero__title">
-				<span class="rh-hero__title-part"><?php esc_html_e( 'Не знаешь, куда', 'recycle-helper' ); ?></span>
-				<span class="rh-hero-word" data-hero-word-rotator data-hero-words="<?php echo esc_attr( wp_json_encode( array( __( 'деть', 'recycle-helper' ), __( 'сдать', 'recycle-helper' ), __( 'продать', 'recycle-helper' ), __( 'отдать', 'recycle-helper' ), __( 'вернуть', 'recycle-helper' ) ) ) ); ?>">
-					<span class="rh-hero-word__text" data-hero-word-text><?php esc_html_e( 'деть', 'recycle-helper' ); ?></span>
-					<span class="rh-hero-word__measure" data-hero-word-measure aria-hidden="true"><?php esc_html_e( 'деть', 'recycle-helper' ); ?></span>
+				<span class="rh-hero__title-part"><?php esc_html_e( 'Not sure where to', 'recycle-helper' ); ?></span>
+				<span class="rh-hero-word" data-hero-word-rotator data-hero-words="<?php echo esc_attr( wp_json_encode( array( __( 'take', 'recycle-helper' ), __( 'drop off', 'recycle-helper' ), __( 'sell', 'recycle-helper' ), __( 'give away', 'recycle-helper' ), __( 'return', 'recycle-helper' ) ) ) ); ?>">
+					<span class="rh-hero-word__text" data-hero-word-text><?php esc_html_e( 'take', 'recycle-helper' ); ?></span>
+					<span class="rh-hero-word__measure" data-hero-word-measure aria-hidden="true"><?php esc_html_e( 'take', 'recycle-helper' ); ?></span>
 				</span>
-				<span class="rh-hero__title-part"><?php echo esc_html( sprintf( __( 'вещь %s?', 'recycle-helper' ), $region_in ) ); ?></span>
+				<span class="rh-hero__title-part"><?php echo esc_html( sprintf( __( 'an item %s?', 'recycle-helper' ), $region_in ) ); ?></span>
 			</h1>
 			<p class="rh-hero__subtitle">
-				<?php esc_html_e( 'Всего три шага — и вы точно будете знать, что делать с любой вещью.', 'recycle-helper' ); ?>
+				<?php esc_html_e( 'Just three steps and you will know exactly what to do with any item.', 'recycle-helper' ); ?>
 			</p>
 		</div>
 		<div class="rh-hero__visual" aria-hidden="true">
@@ -40,36 +35,36 @@ $region_in                    = rh_get_region_value( 'region_in' );
 </section>
 
 <section class="rh-actions">
-	<h2><?php esc_html_e( 'Что ты можешь сделать?', 'recycle-helper' ); ?></h2>
+	<h2><?php esc_html_e( 'What can you do?', 'recycle-helper' ); ?></h2>
 	<div class="rh-actions__feature-grid">
 		<button type="button" class="rh-action-card rh-action-card--featured rh-action-card--spotlight" data-search-spotlight-trigger>
 			<img class="rh-action-card__image" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/2-illustration.png' ) ); ?>" alt="" loading="lazy" decoding="async">
-			<h3><?php esc_html_e( 'Спроси у AI-помощника', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Сфотографируй вещь, штрих-код, или напиши — AI подскажет, куда деть вещь.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Ask the AI assistant', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Take a photo of the item or its barcode, or type its name, and the AI will tell you where it goes.', 'recycle-helper' ); ?></p>
 		</button>
 
-		<article class="rh-action-card rh-action-card--compact rh-action-card--disabled" aria-label="<?php esc_attr_e( 'Раздел про повторное использование пока готовится', 'recycle-helper' ); ?>">
+		<article class="rh-action-card rh-action-card--compact rh-action-card--disabled" data-soon-label="<?php esc_attr_e( 'Soon', 'recycle-helper' ); ?>" aria-label="<?php esc_attr_e( 'The reuse section is coming soon', 'recycle-helper' ); ?>">
 			<span class="rh-action-card__icon rh-action-card__icon--repair" aria-hidden="true">♡</span>
-			<h3><?php esc_html_e( 'Можно ли отдать или починить?', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Second hand, благотворительность, ремонтные мастерские, повторное использование.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Can it be given away or repaired?', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Second hand, charity, repair shops and reuse.', 'recycle-helper' ); ?></p>
 		</article>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/container-colors/' ) ); ?>" class="rh-action-card rh-action-card--compact">
 			<span class="rh-action-card__icon rh-action-card__icon--colors" aria-hidden="true">▤</span>
-			<h3><?php esc_html_e( 'Цвета контейнеров', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Жёлтый, зелёный, синий, оранжевый и чёрный контейнеры.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Container colors', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Yellow, green, blue, orange and black containers.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-action-card rh-action-card--compact">
 			<span class="rh-action-card__icon rh-action-card__icon--recycle" aria-hidden="true">▱</span>
-			<h3><?php esc_html_e( 'Куда деть вещь?', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Полный каталог материалов — от батареек до старой мебели. Ищите по названию или фильтруйте по категории.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Where does this item go?', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'The full catalog of materials, from batteries to old furniture. Search by name or filter by category.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>" class="rh-action-card rh-action-card--compact">
 			<span class="rh-action-card__icon rh-action-card__icon--map" aria-hidden="true">⌁</span>
-			<h3><?php esc_html_e( 'Найти на карте', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Ближайшие контейнеры, площадки, пункты сбора и автоматы.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Find on the map', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'The nearest containers, waste sites, collection points and machines.', 'recycle-helper' ); ?></p>
 		</a>
 	</div>
 
@@ -77,38 +72,38 @@ $region_in                    = rh_get_region_value( 'region_in' );
 
 		<a href="<?php echo esc_url( rh_localized_url( '/about/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--repair" aria-hidden="true">🤝</span>
-			<h3><?php esc_html_e( 'Можно ли отдать или починить?', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Second hand, благотворительность, ремонтные мастерские, повторное использование.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Can it be given away or repaired?', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Second hand, charity, repair shops and reuse.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--recycle" aria-hidden="true">♻️</span>
-			<h3><?php esc_html_e( 'Где сдать на переработку?', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Пункты приёма, контейнеры, площадки крупногабаритных отходов, одежда, техника.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Where can I recycle it?', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Collection points, containers, bulky waste sites, clothes and appliances.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/materials/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--dispose" aria-hidden="true">🗑️</span>
-			<h3><?php esc_html_e( 'Куда выбросить?', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Электроника, батарейки, лампочки, лекарства, краски, шины, крупные вещи.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Where to dispose?', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Electronics, batteries, light bulbs, medicines, paint, tires and large items.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/bottle-deposit/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--bottles" aria-hidden="true">🥤</span>
-			<h3><?php esc_html_e( 'Сдать бутылки', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Депозитные тароматы и ближайшие точки возврата.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Bottle deposit', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Deposit return machines and the nearest return points.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/container-colors/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--colors" aria-hidden="true">🎨</span>
-			<h3><?php esc_html_e( 'Цвета контейнеров', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Жёлтый, зелёный, синий, оранжевый и смешанный контейнеры.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Container colors', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'Yellow, green, blue, orange and mixed waste containers.', 'recycle-helper' ); ?></p>
 		</a>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>" class="rh-action-card">
 			<span class="rh-action-card__icon rh-action-card__icon--map" aria-hidden="true">📍</span>
-			<h3><?php esc_html_e( 'Найти на карте', 'recycle-helper' ); ?></h3>
-			<p><?php esc_html_e( 'Ближайшие контейнеры, площадки, пункты сбора и автоматы.', 'recycle-helper' ); ?></p>
+			<h3><?php esc_html_e( 'Find on the map', 'recycle-helper' ); ?></h3>
+			<p><?php esc_html_e( 'The nearest containers, waste sites, collection points and machines.', 'recycle-helper' ); ?></p>
 		</a>
 
 	</div>
@@ -116,8 +111,8 @@ $region_in                    = rh_get_region_value( 'region_in' );
 
 <section class="rh-seo-strip">
 	<div class="rh-section-inner">
-		<h2><?php esc_html_e( 'Как это работает', 'recycle-helper' ); ?></h2>
-		<p><?php echo esc_html( sprintf( __( 'Помогаем найти площадки крупногабаритных отходов, депозитные автоматы, пункты приёма электроники, батареек, одежды и других отходов %s. AI-помощник подскажет, в какой контейнер выбросить, куда отвезти или как сдать на переработку.', 'recycle-helper' ), $region_in ) ); ?></p>
+		<h2><?php esc_html_e( 'How it works', 'recycle-helper' ); ?></h2>
+		<p><?php echo esc_html( sprintf( __( 'We help you find bulky waste sites, deposit return machines and collection points for electronics, batteries, clothes and other waste %s. The AI assistant tells you which container to use, where to take an item or how to recycle it.', 'recycle-helper' ), $region_in ) ); ?></p>
 	</div>
 </section>
 
@@ -125,21 +120,21 @@ $region_in                    = rh_get_region_value( 'region_in' );
 	<div class="rh-section-inner rh-reuse-banner__inner">
 		<span class="rh-reuse-banner__icon" aria-hidden="true"></span>
 		<div>
-			<h2><?php esc_html_e( 'Не всё нужно выбрасывать', 'recycle-helper' ); ?></h2>
-			<p><?php echo esc_html( sprintf( __( 'Если вещь ещё работает, AI сначала предложит варианты повторного использования: отдать, продать, починить или сдать в благотворительный пункт. Если вещь сломана — покажет правильный способ утилизации %s.', 'recycle-helper' ), $region_in ) ); ?></p>
+			<h2><?php esc_html_e( 'Not everything has to be thrown away', 'recycle-helper' ); ?></h2>
+			<p><?php echo esc_html( sprintf( __( 'If an item still works, the AI first suggests ways to reuse it: give it away, sell it, repair it or donate it to charity. If it is broken, it shows the right way to dispose of it %s.', 'recycle-helper' ), $region_in ) ); ?></p>
 		</div>
 	</div>
 </section>
 
 <section class="rh-stats">
-	<h2 class="rh-sr-only"><?php esc_html_e( 'Recycle Helper в цифрах', 'recycle-helper' ); ?></h2>
+	<h2 class="rh-sr-only"><?php esc_html_e( 'Recycle Helper in numbers', 'recycle-helper' ); ?></h2>
 	<dl class="rh-section-inner rh-stats__grid">
 		<?php
 		$stats = array(
-			array( 'value' => '2 500+', 'label' => __( 'точек на карте', 'recycle-helper' ) ),
-			array( 'value' => '20+', 'label' => __( 'категорий отходов', 'recycle-helper' ) ),
-			array( 'value' => '1', 'label' => sprintf( __( 'город — %s', 'recycle-helper' ), $region_name ) ),
-			array( 'value' => __( '3 способа', 'recycle-helper' ), 'label' => __( 'узнать куда выбросить: фото, штрих-код, текст', 'recycle-helper' ) ),
+			array( 'value' => '2 500+', 'label' => __( 'points on the map', 'recycle-helper' ) ),
+			array( 'value' => '20+', 'label' => __( 'waste categories', 'recycle-helper' ) ),
+			array( 'value' => '1', 'label' => sprintf( __( 'city: %s', 'recycle-helper' ), $region_name ) ),
+			array( 'value' => __( '3 ways', 'recycle-helper' ), 'label' => __( 'to find where it goes: photo, barcode, text', 'recycle-helper' ) ),
 		);
 		foreach ( $stats as $stat ) :
 			?>
@@ -154,8 +149,8 @@ $region_in                    = rh_get_region_value( 'region_in' );
 <section class="rh-map-preview">
 	<div class="rh-section-inner rh-map-preview__panel">
 		<header class="rh-map-preview__header">
-			<h2><?php esc_html_e( 'Найди ближайший пункт на карте', 'recycle-helper' ); ?></h2>
-			<h4><?php echo esc_html( sprintf( __( 'Покажем контейнеры, площадки крупногабаритных отходов, пункты приёма электроники, одежды, батареек и тароматы %s.', 'recycle-helper' ), $region_in ) ); ?></h4>
+			<h2><?php esc_html_e( 'Find the nearest point on the map', 'recycle-helper' ); ?></h2>
+			<h4><?php echo esc_html( sprintf( __( 'We show containers, bulky waste sites, collection points for electronics, clothes and batteries, and deposit return machines %s.', 'recycle-helper' ), $region_in ) ); ?></h4>
 		</header>
 
 		<?php
@@ -174,14 +169,14 @@ $region_in                    = rh_get_region_value( 'region_in' );
 		?>
 
 		<a href="<?php echo esc_url( rh_localized_url( '/map/' ) ); ?>" class="rh-map-preview__button">
-			<span><?php esc_html_e( 'Открыть карту', 'recycle-helper' ); ?></span>
+			<span><?php esc_html_e( 'Open the map', 'recycle-helper' ); ?></span>
 		</a>
 	</div>
 </section>
 
 <section class="rh-containers">
 	<div class="rh-section-inner">
-		<h2><?php esc_html_e( 'Контейнеры для раздельного сбора', 'recycle-helper' ); ?></h2>
+		<h2><?php esc_html_e( 'Containers for separate collection', 'recycle-helper' ); ?></h2>
 		<div class="rh-containers__grid">
 			<?php
 			$containers = rh_get_container_color_cards();
@@ -198,16 +193,16 @@ $region_in                    = rh_get_region_value( 'region_in' );
 </section>
 
 <section class="rh-where-to-recycle">
-	<h2><?php echo esc_html( sprintf( __( 'Куда сдать %s', 'recycle-helper' ), $region_in ) ); ?></h2>
+	<h2><?php echo esc_html( sprintf( __( 'Where to take %s', 'recycle-helper' ), $region_in ) ); ?></h2>
 	<div class="rh-recycle-grid">
 		<?php
 		$recycle_items = array(
-			array( 'icon' => '📦', 'title' => __( 'Батарейки и аккумуляторы', 'recycle-helper' ), 'desc' => __( 'Магазины, пункты EMP', 'recycle-helper' ) ),
-			array( 'icon' => '📦', 'title' => __( 'Лампочки и светильники', 'recycle-helper' ), 'desc' => __( 'Магазины, где продаются лампочки', 'recycle-helper' ) ),
-			array( 'icon' => '📦', 'title' => __( 'Старый телефон или ноутбук', 'recycle-helper' ), 'desc' => __( 'Пункты EMP, магазины техники', 'recycle-helper' ) ),
-			array( 'icon' => '👕', 'title' => __( 'Одежда и текстиль', 'recycle-helper' ), 'desc' => 'Humana, Ecoservice' ),
-			array( 'icon' => '🚚', 'title' => __( 'Матрас и мебель', 'recycle-helper' ), 'desc' => sprintf( __( 'Площадки крупногабаритных отходов %s', 'recycle-helper' ), $region_in ) ),
-			array( 'icon' => '🥤', 'title' => __( 'Пластиковая бутылка с залогом', 'recycle-helper' ), 'desc' => __( 'Таромат', 'recycle-helper' ) ),
+			array( 'icon' => '📦', 'title' => __( 'Batteries and accumulators', 'recycle-helper' ), 'desc' => __( 'Shops, EMP points', 'recycle-helper' ) ),
+			array( 'icon' => '📦', 'title' => __( 'Light bulbs and lamps', 'recycle-helper' ), 'desc' => __( 'Shops that sell light bulbs', 'recycle-helper' ) ),
+			array( 'icon' => '📦', 'title' => __( 'Old phone or laptop', 'recycle-helper' ), 'desc' => __( 'EMP points, electronics shops', 'recycle-helper' ) ),
+			array( 'icon' => '👕', 'title' => __( 'Clothes and textiles', 'recycle-helper' ), 'desc' => 'Humana, Ecoservice' ),
+			array( 'icon' => '🚚', 'title' => __( 'Mattress and furniture', 'recycle-helper' ), 'desc' => sprintf( __( 'Bulky waste sites %s', 'recycle-helper' ), $region_in ) ),
+			array( 'icon' => '🥤', 'title' => __( 'Plastic bottle with deposit', 'recycle-helper' ), 'desc' => __( 'Deposit machine', 'recycle-helper' ) ),
 		);
 		foreach ( $recycle_items as $item ) :
 			?>
@@ -225,41 +220,41 @@ $region_in                    = rh_get_region_value( 'region_in' );
 
 <section class="rh-faq" itemscope itemtype="https://schema.org/FAQPage">
 	<div class="rh-section-inner">
-		<h2><?php esc_html_e( 'Частые вопросы', 'recycle-helper' ); ?></h2>
+		<h2><?php esc_html_e( 'Frequently asked questions', 'recycle-helper' ); ?></h2>
 		<div class="rh-faq__list">
 			<?php
 			$faqs = array(
 				array(
-					'question' => sprintf( __( 'Как сдать депозитные бутылки через таромат %s?', 'recycle-helper' ), $region_in ),
-					'answer'   => sprintf( __( 'На бутылках и банках с депозитным знаком есть залог. В %s сдайте такую упаковку в таромат, получите чек и используйте его на кассе магазина.', 'recycle-helper' ), $region_name_prepositional ),
+					'question' => sprintf( __( 'How do I return deposit bottles to a return machine %s?', 'recycle-helper' ), $region_in ),
+					'answer'   => sprintf( __( 'Bottles and cans with the deposit mark carry a deposit. In %s, return them to a deposit machine, get a receipt and use it at the shop checkout.', 'recycle-helper' ), $region_name_prepositional ),
 				),
 				array(
-					'question' => sprintf( __( 'Куда сдать электронику и батарейки %s?', 'recycle-helper' ), $region_in ),
-					'answer'   => sprintf( __( 'В %s батарейки часто принимают супермаркеты и пункты EMP. Электронику лучше сдавать в специализированные пункты приёма или магазины техники.', 'recycle-helper' ), $region_name_prepositional ),
+					'question' => sprintf( __( 'Where can I take electronics and batteries %s?', 'recycle-helper' ), $region_in ),
+					'answer'   => sprintf( __( 'In %s, batteries are usually accepted by supermarkets and EMP points. Electronics are best taken to specialized collection points or electronics shops.', 'recycle-helper' ), $region_name_prepositional ),
 				),
 				array(
-					'question' => __( 'Нужно ли мыть упаковку перед сортировкой?', 'recycle-helper' ),
-					'answer'   => __( 'Достаточно удалить остатки еды и жидкости. Упаковка не должна пачкать другие отходы в контейнере.', 'recycle-helper' ),
+					'question' => __( 'Do I need to wash packaging before sorting?', 'recycle-helper' ),
+					'answer'   => __( 'Just remove food and liquid leftovers. Packaging shouldn\'t dirty other waste in the container.', 'recycle-helper' ),
 				),
 				array(
-					'question' => sprintf( __( 'Куда выбросить крупногабаритные отходы %s?', 'recycle-helper' ), $region_in ),
-					'answer'   => sprintf( __( 'Матрасы, мебель и крупные вещи %s отвозят на площадки крупногабаритных отходов или заказывают вывоз.', 'recycle-helper' ), $region_in ),
+					'question' => sprintf( __( 'Where can I dispose of bulky waste %s?', 'recycle-helper' ), $region_in ),
+					'answer'   => sprintf( __( 'Mattresses, furniture and other large items %s go to bulky waste sites, or you can order a collection.', 'recycle-helper' ), $region_in ),
 				),
 				array(
-					'question' => sprintf( __( 'Где находятся площадки крупногабаритных отходов %s?', 'recycle-helper' ), $region_in ),
-					'answer'   => __( 'Откройте карту и выберите категорию крупных вещей. Мы покажем ближайшие площадки и основные данные по ним.', 'recycle-helper' ),
+					'question' => sprintf( __( 'Where are the bulky waste sites %s?', 'recycle-helper' ), $region_in ),
+					'answer'   => __( 'Open the map and choose the bulky items category. We\'ll show the nearest sites and their key details.', 'recycle-helper' ),
 				),
 				array(
-					'question' => __( 'Куда выбросить старый матрас или мебель?', 'recycle-helper' ),
-					'answer'   => __( 'Если вещь пригодна к использованию, сначала попробуйте отдать или продать её. Если нет — отвезите на площадку крупногабаритных отходов.', 'recycle-helper' ),
+					'question' => __( 'Where can I get rid of an old mattress or furniture?', 'recycle-helper' ),
+					'answer'   => __( 'If the item can still be used, try giving it away or selling it first. If not, take it to a bulky waste site.', 'recycle-helper' ),
 				),
 				array(
-					'question' => __( 'Что можно бросать в жёлтый контейнер?', 'recycle-helper' ),
-					'answer'   => __( 'В жёлтый контейнер обычно идут пластиковая, металлическая и комбинированная упаковка без остатков еды и жидкости.', 'recycle-helper' ),
+					'question' => __( 'What can go in the yellow container?', 'recycle-helper' ),
+					'answer'   => __( 'The yellow container is usually for plastic, metal and composite packaging without food or liquid leftovers.', 'recycle-helper' ),
 				),
 				array(
-					'question' => __( 'Где ближайший депозитный автомат для бутылок?', 'recycle-helper' ),
-					'answer'   => __( 'Откройте карту и выберите «Тароматы». Автоматы чаще всего находятся рядом с супермаркетами.', 'recycle-helper' ),
+					'question' => __( 'Where is the nearest bottle deposit machine?', 'recycle-helper' ),
+					'answer'   => __( 'Open the map and choose “Deposit machines”. They are usually near supermarkets.', 'recycle-helper' ),
 				),
 			);
 			foreach ( $faqs as $index => $faq ) :

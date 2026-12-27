@@ -1,90 +1,62 @@
 <?php
 /**
- * Lithuanian and English interface translations.
+ * Interface translations.
  *
- * Theme strings are written in Russian and passed through gettext with the
- * 'recycle-helper' text domain. On /lt/ and /en/ pages this filter replaces
- * them with the text from languages/lt.php or languages/en.php.
- * Admin screens keep the original text.
+ * Theme strings are written in English and wrapped in gettext calls with the
+ * 'recycle-helper' text domain. Translations live in standard gettext files:
+ * languages/ru.po and languages/lt.po (sources), compiled to .mo.
+ * The language comes from the URL prefix (/ru/, /lt/, /en/), so pages that
+ * Polylang does not know about (virtual pages, untranslated pages) are
+ * translated too. Admin screens follow the user's own admin language.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function rh_translation_map( $lang ) {
-	static $maps = array();
-
-	if ( ! in_array( $lang, array( 'lt', 'en' ), true ) ) {
-		return array();
-	}
-
-	if ( ! isset( $maps[ $lang ] ) ) {
-		$file           = RH_THEME_DIR . '/languages/' . $lang . '.php';
-		$maps[ $lang ] = is_readable( $file ) ? (array) require $file : array();
-	}
-
-	return $maps[ $lang ];
-}
-
-function rh_lt_translations() {
-	return rh_translation_map( 'lt' );
-}
-
-// Interface language for theme strings: 'lt' or 'en', or '' to keep the Russian source text.
-function rh_interface_language() {
-	static $cached = null;
-
-	if ( null !== $cached ) {
-		return $cached;
-	}
-
+/**
+ * Two-letter interface language for this request ('' keeps the English source).
+ */
+function rh_translation_language() {
 	if ( is_admin() && ! wp_doing_ajax() ) {
-		return '';
+		$lang = strtolower( substr( (string) get_user_locale(), 0, 2 ) );
+	} else {
+		$lang = function_exists( 'rh_get_current_language_slug' ) ? rh_get_current_language_slug() : '';
 	}
 
-	$lang = function_exists( 'rh_get_current_language_slug' ) ? rh_get_current_language_slug() : '';
-	$lang = in_array( $lang, array( 'lt', 'en' ), true ) ? $lang : '';
+	return in_array( $lang, array( 'ru', 'lt' ), true ) ? $lang : '';
+}
 
-	// The language is final once the main query is parsed; cache from then on.
-	if ( did_action( 'parse_query' ) ) {
-		$cached = $lang;
+/**
+ * Load the .mo file for the current language. Runs early, and again once the
+ * main query is known, in case the language could only be settled then.
+ */
+function rh_load_theme_translations() {
+	static $loaded = null;
+
+	$lang = rh_translation_language();
+
+	if ( $lang === $loaded ) {
+		return;
 	}
 
-	return $lang;
-}
+	unload_textdomain( 'recycle-helper' );
 
-function rh_is_lithuanian_request() {
-	return 'lt' === rh_interface_language();
-}
-
-function rh_translate_interface_text( $translation, $text, $domain ) {
-	if ( 'recycle-helper' !== $domain ) {
-		return $translation;
+	if ( '' !== $lang ) {
+		load_textdomain( 'recycle-helper', RH_THEME_DIR . '/languages/' . $lang . '.mo' );
 	}
 
-	$lang = rh_interface_language();
-
-	if ( '' === $lang ) {
-		return $translation;
-	}
-
-	$map = rh_translation_map( $lang );
-
-	return isset( $map[ $text ] ) ? $map[ $text ] : $translation;
+	$loaded = $lang;
 }
-add_filter( 'gettext', 'rh_translate_interface_text', 10, 3 );
+add_action( 'after_setup_theme', 'rh_load_theme_translations', 1 );
+add_action( 'wp', 'rh_load_theme_translations', 1 );
 
-function rh_translate_interface_text_with_context( $translation, $text, $context, $domain ) {
-	return rh_translate_interface_text( $translation, $text, $domain );
-}
-add_filter( 'gettext_with_context', 'rh_translate_interface_text_with_context', 10, 4 );
-
-// Page titles stored in WordPress in Russian ("О проекте", "Контакты"…) on /lt/ and /en/ pages.
+/**
+ * Page titles stored in WordPress in Russian ("О проекте", "Контакты"…),
+ * shown in the visitor's language on /lt/ and /en/ pages.
+ */
 function rh_translate_page_title( $title, $post_id = 0 ) {
-	$lang = rh_interface_language();
-
-	if ( '' === $lang || ! is_string( $title ) ) {
+	if ( ! is_string( $title ) || ( is_admin() && ! wp_doing_ajax() ) ) {
 		return $title;
 	}
 
@@ -92,15 +64,23 @@ function rh_translate_page_title( $title, $post_id = 0 ) {
 		return $title;
 	}
 
-	$map = rh_translation_map( $lang );
+	$titles = array(
+		'О проекте'           => __( 'About', 'recycle-helper' ),
+		'Контакты'            => __( 'Contacts', 'recycle-helper' ),
+		'Правовая информация' => __( 'Legal information', 'recycle-helper' ),
+		'Цвета контейнеров'   => __( 'Container colors', 'recycle-helper' ),
+		'Сдать бутылки'       => __( 'Bottle deposit', 'recycle-helper' ),
+		'Карта'               => __( 'Map', 'recycle-helper' ),
+		'FAQ'                 => __( 'FAQ', 'recycle-helper' ),
+	);
 
-	return isset( $map[ $title ] ) ? $map[ $title ] : $title;
+	return isset( $titles[ $title ] ) ? $titles[ $title ] : $title;
 }
 add_filter( 'the_title', 'rh_translate_page_title', 10, 2 );
 add_filter( 'single_post_title', 'rh_translate_page_title', 10, 1 );
 
 /**
- * Keep the materials catalogue ("Куда выбросить?") inside the visitor's language.
+ * Keep the materials catalog ("Where to dispose?") inside the visitor's language.
  * WordPress builds this link without the language prefix, so on /lt/ and /en/
  * pages menu items pointed to the Russian catalogue.
  */
@@ -164,7 +144,7 @@ function rh_route_language_page( $query_vars ) {
 
 	$slug = sanitize_title( $query_vars['rh_language_page'] );
 
-	// The catalogue ("Куда выбросить?"): open it in place, without a jump to the Russian address.
+	// The catalog ("Where to dispose?"): open it in place, without a jump to the Russian address.
 	if ( 'materials' === $slug ) {
 		rh_is_language_page_request( true );
 		unset( $query_vars['rh_language_page'] );

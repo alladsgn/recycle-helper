@@ -1,7 +1,7 @@
 <?php
 /**
- * Дефолт для простых страниц. Если странице нужна особая вёрстка —
- * для неё есть свой шаблон в page-templates/.
+ * Default template for simple pages. A page that needs a special layout
+ * has its own template in page-templates/.
  */
 
 get_header();

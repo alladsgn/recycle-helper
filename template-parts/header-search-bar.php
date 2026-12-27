@@ -1,6 +1,6 @@
 <?php
 /**
- * Строка поиска в шапке. Логика состояний — в assets/js/search.js.
+ * Header search bar. State logic lives in assets/js/search.js.
  */
 	$rh_search_query     = '';
 	$rh_search_is_result = function_exists( 'rh_is_result_page' ) && rh_is_result_page();
@@ -15,24 +15,14 @@
 		$rh_search_bar_class .= ' is-result';
 	}
 
-	$rh_search_lang  = function_exists( 'rh_get_current_language_slug' ) ? rh_get_current_language_slug() : 'ru';
 	$rh_search_texts = array(
-		'placeholder' => __( 'Например: матрас, батарейка...', 'recycle-helper' ),
-		'photo'       => __( 'Сфотографировать', 'recycle-helper' ),
-		'barcode'     => __( 'Отсканировать штрих-код', 'recycle-helper' ),
-		'submit'      => __( 'Найти', 'recycle-helper' ),
-		'clear'       => __( 'Очистить поиск', 'recycle-helper' ),
+		'placeholder' => __( 'For example: mattress, battery...', 'recycle-helper' ),
+		'photo'       => __( 'Take a photo', 'recycle-helper' ),
+		'barcode'     => __( 'Scan a barcode', 'recycle-helper' ),
+		'submit'      => __( 'Find', 'recycle-helper' ),
+		'clear'       => __( 'Clear search', 'recycle-helper' ),
 	);
 
-	if ( 'en' === $rh_search_lang ) {
-		$rh_search_texts = array(
-			'placeholder' => 'Try: mattress, battery...',
-			'photo'       => 'Take a photo',
-			'barcode'     => 'Scan a barcode',
-			'submit'      => 'Search',
-			'clear'       => 'Clear search',
-		);
-	}
 ?>
 <div class="<?php echo esc_attr( $rh_search_bar_class ); ?>" data-search-bar>
 	<div class="rh-search-bar__left">

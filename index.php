@@ -1,7 +1,7 @@
 <?php
 /**
- * Запасной шаблон — WordPress использует его, если не находит более подходящий
- * (front-page.php, single-material.php и т.д.). В обычной работе сайта почти не задействуется.
+ * Fallback template: WordPress uses it when no more specific template matches
+ * (front-page.php, single-material.php and so on). It is rarely used on the live site.
  */
 
 get_header();
@@ -16,7 +16,7 @@ get_header();
 			</article>
 		<?php endwhile; ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'Ничего не найдено.', 'recycle-helper' ); ?></p>
+		<p><?php esc_html_e( 'Nothing found.', 'recycle-helper' ); ?></p>
 	<?php endif; ?>
 </div>
 

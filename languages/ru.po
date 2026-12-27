@@ -1,0 +1,1412 @@
+# Russian translation of the GoesWhere (recycle-helper) theme.
+# Source strings are English; edit translations here and recompile the .mo file.
+msgid ""
+msgstr ""
+"Project-Id-Version: GoesWhere theme\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: recycle-helper\n"
+
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+msgid "This link may be out of date or the page has moved. We can still help you find where your item goes."
+msgstr "Похоже, эта ссылка устарела или страница переехала. Но мы всё равно поможем найти то, куда деть вашу вещь."
+
+msgid "Go to home page"
+msgstr "На главную"
+
+msgid "Where to dispose?"
+msgstr "Куда выбросить?"
+
+msgid "Breadcrumbs"
+msgstr "Хлебные крошки"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "The full list of materials: how to sort them, where to take them and what to do with them %s. Filter by category or disposal method."
+msgstr "Полный список материалов: как сортировать, куда сдавать и что с этим делать %s. Отфильтруйте по категории или способу сдачи."
+
+msgid "Material filters"
+msgstr "Фильтры материалов"
+
+msgid "Category:"
+msgstr "Категория:"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Disposal method:"
+msgstr "Способ сдачи:"
+
+msgid "Disposal method"
+msgstr "Способ сдачи"
+
+msgid "Showing:"
+msgstr "Показано:"
+
+msgid "Nothing matches these filters yet."
+msgstr "По выбранным фильтрам пока ничего не найдено."
+
+msgid "No materials have been added yet."
+msgstr "Материалы пока не добавлены."
+
+msgid "Recognizing the item…"
+msgstr "Распознаём предмет…"
+
+msgid "This usually takes a few seconds"
+msgstr "Обычно это занимает несколько секунд"
+
+msgid "We help you work out where to recycle, dispose of, give away or hand in items %s."
+msgstr "Помогаем понять, куда сдать, выбросить, отдать или переработать вещи %s."
+
+msgid "Sections"
+msgstr "Разделы"
+
+msgid "Map"
+msgstr "Карта"
+
+msgid "Container colors"
+msgstr "Цвета контейнеров"
+
+msgid "Bottle deposit"
+msgstr "Сдать бутылки"
+
+msgid "City"
+msgstr "Город"
+
+msgid "Popular"
+msgstr "Популярное"
+
+msgid "Batteries and accumulators"
+msgstr "Батарейки и аккумуляторы"
+
+msgid "Light bulbs"
+msgstr "Лампочки"
+
+msgid "Electronics"
+msgstr "Электроника"
+
+msgid "Clothes"
+msgstr "Одежда"
+
+msgid "Bulky waste"
+msgstr "Крупногабаритные отходы"
+
+msgid "Plastic bottle with deposit"
+msgstr "Пластиковая бутылка с залогом"
+
+msgid "About"
+msgstr "О проекте"
+
+msgid "About us"
+msgstr "О нас"
+
+msgid "Report an error"
+msgstr "Сообщить об ошибке"
+
+msgid "Contact us"
+msgstr "Связаться"
+
+msgid "Legal information"
+msgstr "Правовая информация"
+
+msgid "Privacy policy"
+msgstr "Политика конфиденциальности"
+
+msgid "Cookie policy"
+msgstr "Политика cookies"
+
+msgid "Cookie settings"
+msgstr "Настройки cookies"
+
+msgid "Terms of use"
+msgstr "Правила использования"
+
+msgid "Data sources"
+msgstr "Источники данных"
+
+msgid "A volunteer project. Not an official resource of the %s municipality or VASA; the information comes from open sources and may differ from current data."
+msgstr "Волонтёрский проект. Не является официальным ресурсом %s самоуправления или VASA; информация собрана из открытых источников и может отличаться от актуальных данных."
+
+msgid "Not sure where to"
+msgstr "Не знаешь, куда"
+
+msgid "take"
+msgstr "деть"
+
+msgid "drop off"
+msgstr "сдать"
+
+msgid "sell"
+msgstr "продать"
+
+msgid "give away"
+msgstr "отдать"
+
+msgid "return"
+msgstr "вернуть"
+
+msgid "an item %s?"
+msgstr "вещь %s?"
+
+msgid "Just three steps and you will know exactly what to do with any item."
+msgstr "Всего три шага — и вы точно будете знать, что делать с любой вещью."
+
+msgid "What can you do?"
+msgstr "Что ты можешь сделать?"
+
+msgid "Ask the AI assistant"
+msgstr "Спроси у AI-помощника"
+
+msgid "Take a photo of the item or its barcode, or type its name, and the AI will tell you where it goes."
+msgstr "Сфотографируй вещь, штрих-код, или напиши — AI подскажет, куда деть вещь."
+
+msgid "Soon"
+msgstr "Скоро"
+
+msgid "The reuse section is coming soon"
+msgstr "Раздел про повторное использование пока готовится"
+
+msgid "Can it be given away or repaired?"
+msgstr "Можно ли отдать или починить?"
+
+msgid "Second hand, charity, repair shops and reuse."
+msgstr "Second hand, благотворительность, ремонтные мастерские, повторное использование."
+
+msgid "Yellow, green, blue, orange and black containers."
+msgstr "Жёлтый, зелёный, синий, оранжевый и чёрный контейнеры."
+
+msgid "Where does this item go?"
+msgstr "Куда деть вещь?"
+
+msgid "The full catalog of materials, from batteries to old furniture. Search by name or filter by category."
+msgstr "Полный каталог материалов — от батареек до старой мебели. Ищите по названию или фильтруйте по категории."
+
+msgid "Find on the map"
+msgstr "Найти на карте"
+
+msgid "The nearest containers, waste sites, collection points and machines."
+msgstr "Ближайшие контейнеры, площадки, пункты сбора и автоматы."
+
+msgid "Where can I recycle it?"
+msgstr "Где сдать на переработку?"
+
+msgid "Collection points, containers, bulky waste sites, clothes and appliances."
+msgstr "Пункты приёма, контейнеры, площадки крупногабаритных отходов, одежда, техника."
+
+msgid "Electronics, batteries, light bulbs, medicines, paint, tires and large items."
+msgstr "Электроника, батарейки, лампочки, лекарства, краски, шины, крупные вещи."
+
+msgid "Deposit return machines and the nearest return points."
+msgstr "Депозитные тароматы и ближайшие точки возврата."
+
+msgid "Yellow, green, blue, orange and mixed waste containers."
+msgstr "Жёлтый, зелёный, синий, оранжевый и смешанный контейнеры."
+
+msgid "How it works"
+msgstr "Как это работает"
+
+msgid "We help you find bulky waste sites, deposit return machines and collection points for electronics, batteries, clothes and other waste %s. The AI assistant tells you which container to use, where to take an item or how to recycle it."
+msgstr "Помогаем найти площадки крупногабаритных отходов, депозитные автоматы, пункты приёма электроники, батареек, одежды и других отходов %s. AI-помощник подскажет, в какой контейнер выбросить, куда отвезти или как сдать на переработку."
+
+msgid "Not everything has to be thrown away"
+msgstr "Не всё нужно выбрасывать"
+
+msgid "If an item still works, the AI first suggests ways to reuse it: give it away, sell it, repair it or donate it to charity. If it is broken, it shows the right way to dispose of it %s."
+msgstr "Если вещь ещё работает, AI сначала предложит варианты повторного использования: отдать, продать, починить или сдать в благотворительный пункт. Если вещь сломана — покажет правильный способ утилизации %s."
+
+msgid "Recycle Helper in numbers"
+msgstr "Recycle Helper в цифрах"
+
+msgid "points on the map"
+msgstr "точек на карте"
+
+msgid "waste categories"
+msgstr "категорий отходов"
+
+msgid "city: %s"
+msgstr "город — %s"
+
+msgid "3 ways"
+msgstr "3 способа"
+
+msgid "to find where it goes: photo, barcode, text"
+msgstr "узнать куда выбросить: фото, штрих-код, текст"
+
+msgid "Find the nearest point on the map"
+msgstr "Найди ближайший пункт на карте"
+
+msgid "We show containers, bulky waste sites, collection points for electronics, clothes and batteries, and deposit return machines %s."
+msgstr "Покажем контейнеры, площадки крупногабаритных отходов, пункты приёма электроники, одежды, батареек и тароматы %s."
+
+msgid "Open the map"
+msgstr "Открыть карту"
+
+msgid "Containers for separate collection"
+msgstr "Контейнеры для раздельного сбора"
+
+msgid "Where to take %s"
+msgstr "Куда сдать %s"
+
+msgid "Shops, EMP points"
+msgstr "Магазины, пункты EMP"
+
+msgid "Light bulbs and lamps"
+msgstr "Лампочки и светильники"
+
+msgid "Shops that sell light bulbs"
+msgstr "Магазины, где продаются лампочки"
+
+msgid "Old phone or laptop"
+msgstr "Старый телефон или ноутбук"
+
+msgid "EMP points, electronics shops"
+msgstr "Пункты EMP, магазины техники"
+
+msgid "Clothes and textiles"
+msgstr "Одежда и текстиль"
+
+msgid "Mattress and furniture"
+msgstr "Матрас и мебель"
+
+msgid "Bulky waste sites %s"
+msgstr "Площадки крупногабаритных отходов %s"
+
+msgid "Deposit machine"
+msgstr "Таромат"
+
+msgid "Frequently asked questions"
+msgstr "Частые вопросы"
+
+msgid "How do I return deposit bottles to a return machine %s?"
+msgstr "Как сдать депозитные бутылки через таромат %s?"
+
+msgid "Bottles and cans with the deposit mark carry a deposit. In %s, return them to a deposit machine, get a receipt and use it at the shop checkout."
+msgstr "На бутылках и банках с депозитным знаком есть залог. В %s сдайте такую упаковку в таромат, получите чек и используйте его на кассе магазина."
+
+msgid "Where can I take electronics and batteries %s?"
+msgstr "Куда сдать электронику и батарейки %s?"
+
+msgid "In %s, batteries are usually accepted by supermarkets and EMP points. Electronics are best taken to specialized collection points or electronics shops."
+msgstr "В %s батарейки часто принимают супермаркеты и пункты EMP. Электронику лучше сдавать в специализированные пункты приёма или магазины техники."
+
+msgid "Do I need to wash packaging before sorting?"
+msgstr "Нужно ли мыть упаковку перед сортировкой?"
+
+msgid "Just remove food and liquid leftovers. Packaging shouldn't dirty other waste in the container."
+msgstr "Достаточно удалить остатки еды и жидкости. Упаковка не должна пачкать другие отходы в контейнере."
+
+msgid "Where can I dispose of bulky waste %s?"
+msgstr "Куда выбросить крупногабаритные отходы %s?"
+
+msgid "Mattresses, furniture and other large items %s go to bulky waste sites, or you can order a collection."
+msgstr "Матрасы, мебель и крупные вещи %s отвозят на площадки крупногабаритных отходов или заказывают вывоз."
+
+msgid "Where are the bulky waste sites %s?"
+msgstr "Где находятся площадки крупногабаритных отходов %s?"
+
+msgid "Open the map and choose the bulky items category. We'll show the nearest sites and their key details."
+msgstr "Откройте карту и выберите категорию крупных вещей. Мы покажем ближайшие площадки и основные данные по ним."
+
+msgid "Where can I get rid of an old mattress or furniture?"
+msgstr "Куда выбросить старый матрас или мебель?"
+
+msgid "If the item can still be used, try giving it away or selling it first. If not, take it to a bulky waste site."
+msgstr "Если вещь пригодна к использованию, сначала попробуйте отдать или продать её. Если нет — отвезите на площадку крупногабаритных отходов."
+
+msgid "What can go in the yellow container?"
+msgstr "Что можно бросать в жёлтый контейнер?"
+
+msgid "The yellow container is usually for plastic, metal and composite packaging without food or liquid leftovers."
+msgstr "В жёлтый контейнер обычно идут пластиковая, металлическая и комбинированная упаковка без остатков еды и жидкости."
+
+msgid "Where is the nearest bottle deposit machine?"
+msgstr "Где ближайший депозитный автомат для бутылок?"
+
+msgid "Open the map and choose “Deposit machines”. They are usually near supermarkets."
+msgstr "Откройте карту и выберите «Тароматы». Автоматы чаще всего находятся рядом с супермаркетами."
+
+msgid "Language"
+msgstr "Выбор языка"
+
+msgid "Scroll categories back"
+msgstr "Прокрутить категории назад"
+
+msgid "Popular categories"
+msgstr "Популярные категории"
+
+msgid "Scroll categories forward"
+msgstr "Прокрутить категории вперёд"
+
+msgid "Give away"
+msgstr "Отдать"
+
+msgid "Sell"
+msgstr "Продать"
+
+msgid "Return"
+msgstr "Вернуть"
+
+msgid "Recycle"
+msgstr "Сдать на переработку"
+
+msgid "Throw away"
+msgstr "Выбросить"
+
+msgid "Physical location"
+msgstr "Физический пункт"
+
+msgid "Online"
+msgstr "Онлайн"
+
+msgid "Collection"
+msgstr "Вывоз"
+
+msgid "Action providers"
+msgstr "Провайдеры действий"
+
+msgid "Action provider"
+msgstr "Провайдер действий"
+
+msgid "Add provider"
+msgstr "Добавить провайдера"
+
+msgid "Edit provider"
+msgstr "Редактировать провайдера"
+
+msgid "Action options"
+msgstr "Варианты действий"
+
+msgid "Action option"
+msgstr "Вариант действия"
+
+msgid "Add option"
+msgstr "Добавить вариант"
+
+msgid "Edit option"
+msgstr "Редактировать вариант"
+
+msgid "Item categories"
+msgstr "Категории вещи"
+
+msgid "Item category"
+msgstr "Категория вещи"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Ukrainian"
+msgstr "Українська"
+
+msgid "Provider details"
+msgstr "Данные провайдера"
+
+msgid "Short service description"
+msgstr "Короткое описание сервиса"
+
+msgid "Action option details"
+msgstr "Данные варианта действия"
+
+msgid "General description of the service. Shown on item cards, so it must not contain information specific to one item."
+msgstr "Общее описание сервиса. Показывается на карточках вещей и не должно содержать информацию, специфичную для конкретного предмета."
+
+msgid "These fields are kept for compatibility and manual exceptions. For new pages, categories should come from the canonical rh_item and regular rules from LOCAL RULES."
+msgstr "Эти поля сохранены для совместимости и ручных исключений. Для новых страниц категории должны приходить из canonical rh_item, а обычные правила — из LOCAL RULES."
+
+msgid "Legacy item categories on search_result"
+msgstr "Legacy категории вещи на search_result"
+
+msgid "Legacy include: add specific options"
+msgstr "Legacy include: включить конкретные варианты"
+
+msgid "Legacy exclude: remove specific options"
+msgstr "Legacy exclude: исключить конкретные варианты"
+
+msgid "Editorial action options"
+msgstr "Редакционные варианты действий"
+
+msgid "Import actions"
+msgstr "Импорт действий"
+
+msgid "Import"
+msgstr "Импортировать"
+
+msgid "You do not have permission to do this."
+msgstr "Недостаточно прав."
+
+msgid "Material"
+msgstr "Материал"
+
+msgid "🤖 AI answer, not checked by a person. Check the rules of the collection point before you go."
+msgstr "🤖 Ответ ИИ, не проверен человеком. Перед поездкой уточните правила конкретного пункта приёма."
+
+msgid "Site"
+msgstr "Площадка"
+
+msgid "Recommended"
+msgstr "Рекомендуем"
+
+msgid "Collection point or specialized site"
+msgstr "Пункт приёма или специализированная площадка"
+
+msgid "Choose a point that accepts this type of item and check its conditions before you go."
+msgstr "Выберите пункт, который принимает такой тип предметов, и уточните условия перед визитом."
+
+msgid "Separate network of points"
+msgstr "Отдельная сеть точек"
+
+msgid "Also suitable"
+msgstr "Также подходит"
+
+msgid "Specialized collection network"
+msgstr "Специализированная сеть сбора"
+
+msgid "If the item does not go in ordinary containers, look for dedicated collection points for this category."
+msgstr "Если предмет не принимают в обычные контейнеры, ищите отдельные точки сбора по этой категории."
+
+msgid "Cache key is missing"
+msgstr "Не указан ключ кэша"
+
+msgid "We use cookies"
+msgstr "Мы используем cookies"
+
+msgid "Necessary cookies are always on. Analytics cookies are used only with your consent."
+msgstr "Необходимые — всегда включены. Аналитические — только с вашего согласия."
+
+msgid "Close and keep only necessary cookies"
+msgstr "Закрыть и оставить только необходимые cookies"
+
+msgid "Accept all"
+msgstr "Принять все"
+
+msgid "Necessary only"
+msgstr "Только необходимые"
+
+msgid "Customize"
+msgstr "Настроить"
+
+msgid "Necessary"
+msgstr "Необходимые"
+
+msgid "They make the site work. Without them the site will not work properly."
+msgstr "Обеспечивают работу сайта. Без них сайт не будет работать корректно."
+
+msgid "Always active"
+msgstr "Всегда активны"
+
+msgid "12 months"
+msgstr "12 мес."
+
+msgid "Saves your settings so we do not ask on every visit."
+msgstr "Сохраняет ваш выбор настроек, чтобы не спрашивать при каждом визите."
+
+msgid "Session"
+msgstr "Сессия"
+
+msgid "Keeps your session while you move between pages. Deleted when you close the browser."
+msgstr "Поддерживает сессию при навигации по страницам. Удаляется при закрытии браузера."
+
+msgid "Analytics"
+msgstr "Аналитические"
+
+msgid "Help us improve the site by counting visits and popular pages. Google Analytics may use technical browser identifiers. Used only with your consent."
+msgstr "Помогают улучшать сайт: считать визиты и популярные страницы. Google Analytics может использовать технические идентификаторы браузера. Используются только с вашего согласия."
+
+msgid "24 months"
+msgstr "24 мес."
+
+msgid "Google Analytics. Counts visits and popular pages. Server in the USA. Google is certified under the EU-U.S. Data Privacy Framework."
+msgstr "Google Analytics. Считает визиты и популярные страницы. Сервер в США. Google сертифицирован по EU-U.S. Data Privacy Framework."
+
+msgid "24 hours"
+msgstr "24 ч."
+
+msgid "Distinguishes unique visitors within one day."
+msgstr "Отличает уникальных посетителей в течение одного дня."
+
+msgid "Privacy policy ↗"
+msgstr "Политика конфиденциальности ↗"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "How we use your photo"
+msgstr "Как мы используем фото"
+
+msgid "Don't upload a photo"
+msgstr "Не загружать фото"
+
+msgid "Your photo is analyzed by an AI model only to identify the item."
+msgstr "Ваше фото анализируется ИИ-алгоритмом только для определения предмета."
+
+msgid "We remove GPS and all other metadata from the photo before sending it."
+msgstr "Удаляем GPS и все метаданные из фото до отправки."
+
+msgid "We do not keep the photo after showing the result."
+msgstr "Не сохраняем фото после показа результата."
+
+msgid "We send the photo to an AI provider only to recognise the item. Details are in the Privacy policy."
+msgstr "Передаём фото ИИ-провайдеру только для распознавания предмета. Подробности — в Политике конфиденциальности."
+
+msgid "The photo is processed on servers in the EU (Vertex AI, European region), with no international data transfer."
+msgstr "Фото обрабатывается на серверах в ЕС (Vertex AI, европейский регион) — без международной передачи данных."
+
+msgid "Do not upload photos of people, documents, addresses, license plates or other personal data."
+msgstr "Не загружайте фото людей, документов, адресов, номеров машин и других личных данных."
+
+msgid "The result is generated automatically and may be inaccurate."
+msgstr "Результат создаётся автоматически и может быть неточным."
+
+msgid "Continue with photo"
+msgstr "Продолжить с фото"
+
+msgid "Add canonical item"
+msgstr "Добавить canonical item"
+
+msgid "Edit canonical item"
+msgstr "Редактировать canonical item"
+
+msgid "Global item categories"
+msgstr "Глобальные категории предмета"
+
+msgid "Allowed actions for the item"
+msgstr "Разрешённые действия для вещи"
+
+msgid "If nothing is selected, the resolver uses the old category-based fallback. If actions are selected, category-level providers apply only within these action codes."
+msgstr "Если ничего не выбрано, resolver использует старую fallback-логику по категориям. Если действия выбраны, category-level providers применяются только внутри этих action codes."
+
+msgid "Links this local SEO page to an internal canonical item."
+msgstr "Связывает эту локальную SEO-страницу с внутренним canonical item."
+
+msgid "The canonical item has no categories."
+msgstr "Категории у canonical item не заданы."
+
+msgid "This search_result page has its own image; it overrides the rh_item image."
+msgstr "У этой search_result страницы задано собственное изображение; оно переопределяет rh_item."
+
+msgid "The image is inherited from rh_item. Set an image here only to override it."
+msgstr "Изображение наследуется от rh_item. Задавайте изображение здесь только для переопределения."
+
+msgid "Set the item image once on rh_item. This search_result page currently uses the shared fallback."
+msgstr "Изображение вещи лучше задать один раз на rh_item. Эта search_result страница пока использует общий fallback."
+
+msgid "Once an rh_item is selected, its item_code and canonical categories appear here."
+msgstr "После выбора rh_item здесь появятся item_code и canonical categories."
+
+msgid "Add local rule set"
+msgstr "Добавить local rule set"
+
+msgid "Edit local rule set"
+msgstr "Редактировать local rule set"
+
+msgid "LOCAL RULES / What to do with the item"
+msgstr "LOCAL RULES / Что делать с вещью"
+
+msgid "One record stores the actual local rules for one rh_item + jurisdiction pair. Language and SEO are not involved here."
+msgstr "Одна запись хранит фактические local rules для одной пары rh_item + jurisdiction. Language/SEO здесь не участвуют."
+
+msgid "These rules are shared by all language versions of search_result pages linked to the same rh_item and jurisdiction."
+msgstr "Эти правила общие для всех языковых search_result страниц, связанных с тем же rh_item и jurisdiction."
+
+msgid "Add route"
+msgstr "Добавить маршрут"
+
+msgid "Materials"
+msgstr "Материалы"
+
+msgid "Add material"
+msgstr "Добавить материал"
+
+msgid "Edit material"
+msgstr "Редактировать материал"
+
+msgid "All materials"
+msgstr "Все материалы"
+
+msgid "Search materials"
+msgstr "Искать материалы"
+
+msgid "Editorial categories / related materials"
+msgstr "Редакционные категории / похожие материалы"
+
+msgid "Content category"
+msgstr "Категория контента"
+
+msgid "All content categories"
+msgstr "Все категории контента"
+
+msgid "Plastic"
+msgstr "Пластик"
+
+msgid "Metal"
+msgstr "Металл"
+
+msgid "Paper and cardboard"
+msgstr "Бумага и картон"
+
+msgid "Glass"
+msgstr "Стекло"
+
+msgid "Food waste"
+msgstr "Пищевые отходы"
+
+msgid "Deposit"
+msgstr "Депозит"
+
+msgid "Hazardous waste"
+msgstr "Опасные отходы"
+
+msgid "Electronics and appliances"
+msgstr "Электроника и бытовая техника"
+
+msgid "Textiles"
+msgstr "Текстиль"
+
+msgid "Bulky items"
+msgstr "Крупногабаритные"
+
+msgid "Cooking oil"
+msgstr "Пищевое масло"
+
+msgid "Construction waste"
+msgstr "Строительные отходы"
+
+msgid "Machine"
+msgstr "Автомат"
+
+msgid "Shop/pharmacy"
+msgstr "Магазин/аптека"
+
+msgid "Containers"
+msgstr "Контейнеры"
+
+msgid "Deposit return machines"
+msgstr "Депозитные автоматы"
+
+msgid "Hazardous waste / EMP"
+msgstr "Опасные отходы / EMP"
+
+msgid "Shop or pharmacy"
+msgstr "Магазин или аптека"
+
+msgid "Drop-off site"
+msgstr "Площадка приема"
+
+msgid "Collection points"
+msgstr "Пункты приема"
+
+msgid "Collection point"
+msgstr "Пункт приема"
+
+msgid "Add collection point"
+msgstr "Добавить пункт приема"
+
+msgid "Edit collection point"
+msgstr "Редактировать пункт приема"
+
+msgid "All collection points"
+msgstr "Все пункты приема"
+
+msgid "Search collection points"
+msgstr "Искать пункты приема"
+
+msgid "Not checked"
+msgstr "Не проверено"
+
+msgid "Needs checking"
+msgstr "Требуется проверка"
+
+msgid "Checked"
+msgstr "Проверено"
+
+msgid "Rejected"
+msgstr "Отклонено"
+
+msgid "No method selected"
+msgstr "Способ не выбран"
+
+msgid "Checked against VASA data only"
+msgstr "Проверено только по данным VASA"
+
+msgid "Confirmed in Google Street View"
+msgstr "Подтверждено в Google Street View"
+
+msgid "Confirmed on satellite or orthophoto"
+msgstr "Подтверждено по спутнику или ортофото"
+
+msgid "Confirmed on site"
+msgstr "Подтверждено на месте"
+
+msgid "Could not be confirmed"
+msgstr "Подтвердить не удалось"
+
+msgid "not imported yet"
+msgstr "импорт ещё не выполнялся"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Source"
+msgstr "Источник"
+
+msgid "Check status"
+msgstr "Статус проверки"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Check date"
+msgstr "Дата проверки"
+
+msgid "Check the address"
+msgstr "Проверить адрес"
+
+msgid "Single address"
+msgstr "Один адрес"
+
+msgid "All sources"
+msgstr "Все источники"
+
+msgid "MKA only"
+msgstr "Только MKA"
+
+msgid "Contains paper/cardboard"
+msgstr "Содержит бумагу/картон"
+
+msgid "Contains plastic, metal or packaging"
+msgstr "Содержит пластик, металл или упаковку"
+
+msgid "Contains glass"
+msgstr "Содержит стекло"
+
+msgid "Paper, plastic or glass"
+msgstr "Бумага, пластик или стекло"
+
+msgid "Contains textiles"
+msgstr "Содержит текстиль"
+
+msgid "Contains bulky waste"
+msgstr "Содержит крупногабаритные отходы"
+
+msgid "Contains reuse"
+msgstr "Содержит повторное использование"
+
+msgid "Contains green waste"
+msgstr "Содержит зелёные отходы"
+
+msgid "All addresses"
+msgstr "Все адреса"
+
+msgid "Address needs checking"
+msgstr "Требуется проверка адреса"
+
+msgid "One served address"
+msgstr "Один обслуживаемый адрес"
+
+msgid "All check statuses"
+msgstr "Все статусы проверки"
+
+msgid "Sorting points"
+msgstr "Сортировочные точки"
+
+msgid "Check the address first"
+msgstr "Сначала проверить адрес"
+
+msgid "Regular check"
+msgstr "Обычная проверка"
+
+msgid "Mixed waste only"
+msgstr "Только смешанные отходы"
+
+msgid "Checked points"
+msgstr "Проверенные"
+
+msgid "Rejected points"
+msgstr "Отклонённые"
+
+msgid "Collection point check"
+msgstr "Проверка пункта приема"
+
+msgid "Coordinates"
+msgstr "Координаты"
+
+msgid "Copy coordinates"
+msgstr "Скопировать координаты"
+
+msgid "Number of containers"
+msgstr "Число контейнеров"
+
+msgid "Served addresses"
+msgstr "Обслуживаемые адреса"
+
+msgid "Address check"
+msgstr "Проверка адреса"
+
+msgid "Import reason"
+msgstr "Причина импорта"
+
+msgid "Check method"
+msgstr "Способ проверки"
+
+msgid "Check comment"
+msgstr "Комментарий проверки"
+
+msgid "For example: containers visible in Street View; coordinates do not match the address; needs an on-site check."
+msgstr "Например: контейнеры видны в Street View; координаты не соответствуют адресу; требуется проверка на месте."
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Technical VASA IDs"
+msgstr "Технические VASA-ID"
+
+msgid "Mark as checked"
+msgstr "Отметить как проверенные"
+
+msgid "Mark as needing a check"
+msgstr "Отметить как требующие проверки"
+
+msgid "Check status updated for %d records."
+msgstr "Статус проверки обновлен для записей: %d."
+
+msgid "Add search result"
+msgstr "Добавить Search Result"
+
+msgid "Edit search result"
+msgstr "Редактировать Search Result"
+
+msgid "All search results"
+msgstr "Все Search Results"
+
+msgid "Search search results"
+msgstr "Искать Search Results"
+
+msgid "Choose the jurisdiction for this SEO page. Language stays independent and is edited in Polylang."
+msgstr "Выберите jurisdiction для этой SEO-страницы. Language остаётся независимым и редактируется через Polylang."
+
+msgid "Jurisdiction is not saved. The legacy fallback is used for now: %s."
+msgstr "Jurisdiction не сохранён. Сейчас используется legacy fallback: %s."
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Item condition"
+msgstr "Состояние предмета"
+
+msgid "Item variant"
+msgstr "Вариант предмета"
+
+msgid "Leave empty if the route applies to all variants. This is a qualifier variant, not a separate rh_item."
+msgstr "Оставьте пустым, если route применим ко всем вариантам. Это qualifier variant, а не отдельный rh_item."
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "The map is optional. If no points are linked yet, the rule and action are still shown, just without the list of nearby places."
+msgstr "Карта необязательна. Если точки ещё не связаны, правило и действие всё равно будут показаны, но без списка ближайших мест."
+
+msgid "Map material code"
+msgstr "Код материала для карты"
+
+msgid "Not linked to a map material"
+msgstr "Не связан с материалом карты"
+
+msgid "Map point type"
+msgstr "Тип точки для карты"
+
+msgid "All types"
+msgstr "Все типы"
+
+msgid "Specific points (optional)"
+msgstr "Конкретные точки (опционально)"
+
+msgid "Remove route"
+msgstr "Удалить маршрут"
+
+msgid "The shared rule set has not been created yet. It is created safely when routes are saved, not just by viewing the admin screen."
+msgstr "Общий rule set ещё не создан. Он будет безопасно создан при сохранении маршрутов, но не создаётся от простого просмотра админки."
+
+msgid "No rh_item + jurisdiction link; the legacy disposal_routes of this search_result page are used."
+msgstr "Нет связки rh_item + jurisdiction; используется legacy disposal_routes этой search_result страницы."
+
+msgid "These local rules are shared by all language versions of search_result pages with the same rh_item and jurisdiction. Language, URL, SEO and editorial text stay on search_result."
+msgstr "Эти local rules общие для всех языковых search_result страниц с тем же rh_item и jurisdiction. Language, URL, SEO и редакционный текст остаются на search_result."
+
+msgid "Add one or more structured routes. Link regular routes through the map material code; use specific point IDs only as an exception."
+msgstr "Добавьте один или несколько структурированных маршрутов. Обычные маршруты лучше связывать через код материала карты; конкретные ID точек используйте только как исключение."
+
+msgid "Import points"
+msgstr "Импорт точек"
+
+msgid "Import collection points"
+msgstr "Импорт точек приема"
+
+msgid "VASA is imported in separate batches. Vilnius GIS textile is imported from a local GeoJSON file and published right away, because it is an official layer with exact addresses and coordinates."
+msgstr "VASA импортируется отдельными пакетами. Vilnius GIS textile импортируется из локального GeoJSON и публикуется сразу, потому что это официальный слой с точными адресами и координатами."
+
+msgid "CSV sources are downloaded in full. If VASA or ATVR return 404 again, first check the current dataset version numbers on data.gov.lt."
+msgstr "CSV-источники скачиваются целиком. Если VASA или ATVR снова вернут 404, сначала проверьте актуальные номера версий датасетов на data.gov.lt."
+
+msgid "Site batch size"
+msgstr "Размер партии площадок"
+
+msgid "Create drafts for checking"
+msgstr "Создать черновики для проверки"
+
+msgid "Start import"
+msgstr "Начать импорт"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "Delete finished job"
+msgstr "Удалить завершённое задание"
+
+msgid "Regions"
+msgstr "Регионы"
+
+msgid "Region"
+msgstr "Регион"
+
+msgid "Add region"
+msgstr "Добавить регион"
+
+msgid "Edit region"
+msgstr "Редактировать регион"
+
+msgid "Yellow container"
+msgstr "Жёлтый контейнер"
+
+msgid "Packaging: plastic, metal, Tetra Pak and packaging foam"
+msgstr "Упаковка: пластик, металл, тетрапак и упаковочный пенопласт"
+
+msgid "Green container"
+msgstr "Зелёный контейнер"
+
+msgid "Glass bottles and jars without the deposit mark"
+msgstr "Стеклянные бутылки и банки без депозитного знака"
+
+msgid "Blue container"
+msgstr "Синий контейнер"
+
+msgid "Paper and cardboard, not laminated"
+msgstr "Бумага и картон без ламинации"
+
+msgid "Orange bag"
+msgstr "Оранжевый пакет"
+
+msgid "Food waste, if your yard has this collection"
+msgstr "Пищевые отходы, если во дворе есть такой сбор"
+
+msgid "Black container"
+msgstr "Чёрный контейнер"
+
+msgid "Mixed household waste that can't be recycled"
+msgstr "Смешанные бытовые отходы, которые не подходят для переработки"
+
+msgctxt "country name"
+msgid "Lithuania"
+msgstr "Литва"
+
+msgctxt "country name, genitive"
+msgid "Lithuania"
+msgstr "Литвы"
+
+msgctxt "country name, locative"
+msgid "Lithuania"
+msgstr "Литве"
+
+msgid "in Lithuania"
+msgstr "в Литве"
+
+msgctxt "city name"
+msgid "Vilnius"
+msgstr "Вильнюс"
+
+msgctxt "city name, genitive"
+msgid "Vilnius"
+msgstr "Вильнюса"
+
+msgctxt "city name, locative"
+msgid "Vilnius"
+msgstr "Вильнюсе"
+
+msgid "in Vilnius"
+msgstr "в Вильнюсе"
+
+msgid "Vilnius city"
+msgstr "Вильнюсского"
+
+msgid "Empty query"
+msgstr "Пустой запрос"
+
+msgid "item from a photo"
+msgstr "предмет с фото"
+
+msgid "Main menu (dropdown)"
+msgstr "Главное меню (в выпадающем списке)"
+
+msgid "Footer"
+msgstr "Футер"
+
+msgid "Search result"
+msgstr "Результат поиска"
+
+msgid "%1$s: where to take it %2$s — Recycle"
+msgstr "%1$s: куда сдать %2$s — Recycle"
+
+msgid "%s has five container colors: yellow, green, blue, orange and black. See where specific items go and what to hand in separately."
+msgstr "В %s пять цветов контейнеров: жёлтый, зелёный, синий, оранжевый и чёрный. Смотрите, куда класть конкретные предметы и что сдавать отдельно."
+
+msgid "How to return bottles and cans in %s: where to find the deposit mark, what the machines accept, how to get your deposit back and where to find points nearby."
+msgstr "Как сдать бутылки и банки в %s: где найти депозитный знак, что принимают тароматы, как вернуть залог и где посмотреть точки рядом."
+
+msgid "Analyzing..."
+msgstr "Анализируем..."
+
+msgid "Analyzing “%s”..."
+msgstr "Анализируем «%s»..."
+
+msgid "The search didn't work. Please try again."
+msgstr "Не получилось выполнить поиск. Попробуйте ещё раз."
+
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+msgid "Contacts"
+msgstr "Контакты"
+
+msgid "Found an error, want to suggest a collection point or just get in touch? Write to us."
+msgstr "Нашли ошибку, хотите предложить пункт приёма или просто написать нам — мы на связи."
+
+msgid "Write to us"
+msgstr "Написать нам"
+
+msgid "Privacy policy, use of cookies, terms of use and data sources."
+msgstr "Политика конфиденциальности, использование cookies, правила пользования сайтом и источники данных."
+
+msgid "Find the deposit mark"
+msgstr "Найдите значок депозита"
+
+msgid "The bottle or can label must show the deposit system mark (a “D” and a barcode)."
+msgstr "На этикетке бутылки или банки должен быть знак депозитной системы («D» + штрихкод)."
+
+msgid "Take it to a shop"
+msgstr "Отнесите в магазин"
+
+msgid "Deposit machines stand at the entrance of Maxima, Rimi, IKI and other large shops."
+msgstr "Тароматы стоят у входа в Maxima, Rimi, IKI и других крупных магазинах."
+
+msgid "Scan the container"
+msgstr "Отсканируйте тару"
+
+msgid "The machine reads the barcode and accepts bottles and cans one at a time."
+msgstr "Автомат считает штрихкод и примет бутылку или банку по одной штуке."
+
+msgid "Take the receipt"
+msgstr "Заберите чек"
+
+msgid "Exchange the receipt for cash at the checkout or use it as a discount on your purchase."
+msgstr "Обменяйте чек на деньги на кассе или используйте как скидку при покупке."
+
+msgid "Accepted"
+msgstr "Принимают"
+
+msgid "PET plastic bottles (0.1–3 l) with the deposit mark"
+msgstr "Пластиковые бутылки PET (0,1–3 л) с депозитным знаком"
+
+msgid "Glass bottles with the deposit system mark"
+msgstr "Стеклянные бутылки со знаком депозитной системы"
+
+msgid "Aluminum and tin drink cans"
+msgstr "Алюминиевые и жестяные банки из-под напитков"
+
+msgid "Not accepted"
+msgstr "Не принимают"
+
+msgid "Bottles without the deposit mark"
+msgstr "Бутылки без депозитного знака"
+
+msgid "Broken glass"
+msgstr "Разбитое стекло"
+
+msgid "Containers bought in another country"
+msgstr "Тара, купленная в другой стране"
+
+msgid "Badly crushed or dirty containers may not scan"
+msgstr "Сильно мятая или грязная тара — может не отсканироваться"
+
+msgid "How much is the deposit per bottle?"
+msgstr "Сколько стоит залог за бутылку?"
+
+msgid "The deposit is fixed at 10 euro cents per container, whatever its size or type. It was set in 2015 by the Ministry of Environment of Lithuania."
+msgstr "Залог фиксированный — 10 евроцентов за единицу тары, независимо от объёма и типа упаковки. Установлен в 2015 году министерством охраны окружающей среды Литвы."
+
+msgid "Can I return containers bought outside Lithuania?"
+msgstr "Можно ли сдать тару, купленную не в Литве?"
+
+msgid "No, the Lithuanian deposit system only accepts containers with the local deposit mark."
+msgstr "Нет, депозитная система Литвы принимает только тару с местным депозитным знаком."
+
+msgid "What if the machine is broken or full?"
+msgstr "Что делать, если автомат неисправен или переполнен?"
+
+msgid "Try another machine nearby. You can find them on the map of collection points."
+msgstr "Попробуйте другой автомат поблизости — их список есть на карте пунктов приёма."
+
+msgid "Lithuania has a deposit return system (DGS): you get the deposit back for marked bottles and cans at a return machine in any large shop."
+msgstr "В Литве действует депозитная система (DGS): за бутылки и банки с маркировкой можно вернуть залог в таромате в любом крупном магазине."
+
+msgid "Bottles and cans for the deposit return machine"
+msgstr "Бутылки и банки для сдачи в депозитный автомат"
+
+msgid "What the machines accept"
+msgstr "Что принимают автоматы"
+
+msgid "Find a machine nearby"
+msgstr "Найти автомат рядом"
+
+msgid "See the nearest deposit return machines on the map of collection points."
+msgstr "Посмотрите ближайшие таромат-автоматы на карте пунктов приёма."
+
+msgid "Open the map →"
+msgstr "Открыть карту →"
+
+msgid "Deposit FAQ"
+msgstr "Частые вопросы про депозит"
+
+msgid "How to return bottles in Lithuania"
+msgstr "Как сдать бутылки в Литве"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Type an item in the search bar"
+msgstr "Введите предмет в поиске"
+
+msgid "This page shows the result after you search from the search bar."
+msgstr "Эта страница показывает результат после запроса из строки поиска."
+
+msgid "Back to home page"
+msgstr "Вернуться на главную"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Where it goes"
+msgstr "Куда деть"
+
+msgid "Option"
+msgstr "Вариант"
+
+msgid "Read also"
+msgstr "Читайте также"
+
+msgid "Plastic bottle (no deposit)"
+msgstr "Пластиковая бутылка (без залога)"
+
+msgid "Metal can"
+msgstr "Металлическая банка"
+
+msgid "Tetra Pak (milk, juice)"
+msgstr "Тетрапак (молоко, сок)"
+
+msgid "Yogurt pot (rinsed)"
+msgstr "Йогуртовая баночка (ополоснутая)"
+
+msgid "Metal jar lid"
+msgstr "Металлическая крышка от банки"
+
+msgid "Plastic bag, film"
+msgstr "Полиэтиленовый пакет, плёнка"
+
+msgid "Packaging foam"
+msgstr "Упаковочный пенопласт"
+
+msgid "Large scrap metal does not go here: it needs a separate paid collection (EMP, Metruna) and by law cannot go in the container."
+msgstr "Крупный металлолом сюда не кладут — платный отдельный вывоз (EMP, Metruna), по закону в контейнер нельзя."
+
+msgid "Glass bottle or jar"
+msgstr "Стеклянная бутылка или банка"
+
+msgid "Paper, cardboard (not laminated)"
+msgstr "Бумага, картон (без ламинации)"
+
+msgid "Newspapers, magazines"
+msgstr "Газеты, журналы"
+
+msgid "Cores, peels, food leftovers"
+msgstr "Огрызки, кожура, остатки еды"
+
+msgid "Tie the bag tightly and put it in the food waste container if your yard has one; if not, in the black container."
+msgstr "Пакет плотно завяжите и выбросите в контейнер для пищевых отходов, если он есть во дворе — если нет, в чёрный контейнер."
+
+msgid "Used paper napkin"
+msgstr "Использованная бумажная салфетка"
+
+msgid "Disposable diaper"
+msgstr "Одноразовый подгузник"
+
+msgid "Used toothbrush"
+msgstr "Использованная зубная щётка"
+
+msgid "Greasy pizza box"
+msgstr "Жирная коробка от пиццы"
+
+msgid "Receipt (thermal paper)"
+msgstr "Чек, квитанция (термобумага)"
+
+msgid "Shop"
+msgstr "Магазин"
+
+msgid "Battery, accumulator"
+msgstr "Батарейка, аккумулятор"
+
+msgid "Old clothes"
+msgstr "Старая одежда"
+
+msgid "Cooking oil (used)"
+msgstr "Пищевое масло (использованное)"
+
+msgid "Construction debris"
+msgstr "Строительный мусор"
+
+msgid "Window glass, mirror"
+msgstr "Оконное стекло, зеркало"
+
+msgid "What if I'm not sure which container an item goes in?"
+msgstr "Что делать, если не уверен, в какой контейнер класть предмет?"
+
+msgid "Use the search on this site: take a photo of the item, describe it or scan its barcode."
+msgstr "Используйте поиск на этом сайте — сфотографируйте предмет, опишите словами или отсканируйте штрих-код."
+
+msgid "Do I need to wash packaging before throwing it away?"
+msgstr "Нужно ли мыть упаковку перед тем, как выбросить?"
+
+msgid "A quick rinse to remove food is enough. It doesn't have to be perfectly clean, but dirty packaging spoils a batch of recyclables."
+msgstr "Достаточно ополоснуть от остатков еды — идеальная чистота не требуется, но грязная упаковка портит партию вторсырья."
+
+msgid "What do I do with bulky waste that doesn't fit in a container?"
+msgstr "Что делать с крупногабаритным мусором, который не влезает в контейнер?"
+
+msgid "Furniture, mattresses and appliances don't go in ordinary bins. Take them to a special site or order a collection."
+msgstr "Мебель, матрасы и технику в обычные баки не кладут — сдавайте на специальных площадках или закажите вывоз."
+
+msgid "%s has five container colors. Below is a table of specific items so you don't have to guess what goes where."
+msgstr "В %s пять цветов контейнеров. Ниже — таблица конкретных предметов, чтобы не гадать, куда что класть."
+
+msgid "Five containers"
+msgstr "Пять контейнеров"
+
+msgid "Where a specific item goes"
+msgstr "Куда класть конкретный предмет"
+
+msgid "Not in containers"
+msgstr "Не в контейнеры"
+
+msgid "These items are handed in separately: to a shop, a special network of points or a waste site."
+msgstr "Эти вещи сдают отдельно: в магазин, специальную сеть точек или на площадку."
+
+msgid "Oil goes in the “Riebukas” containers (VASA), free of charge. Pour cooled oil into any sealed container; no need to wash it."
+msgstr "Масло — в контейнеры сети «Riebukas» (VASA), бесплатно. Остывшее масло — в любую герметично закрытую ёмкость, мыть не нужно."
+
+msgid "Sorting FAQ"
+msgstr "Частые вопросы про сортировку"
+
+msgid "📅 Updated: %s"
+msgstr "📅 Обновлено: %s"
+
+msgid "⏱️ %d min read"
+msgstr "⏱️ %d минут чтения"
+
+msgid "✓ Prepared by the editors"
+msgstr "✓ Подготовлено редакцией"
+
+msgid "In short"
+msgstr "Коротко: главное"
+
+msgid "Material tags"
+msgstr "Теги материала"
+
+msgid "Go to search →"
+msgstr "Перейти к поиску →"
+
+msgid "Article contents"
+msgstr "Содержание статьи"
+
+msgid "Contents"
+msgstr "Содержание"
+
+msgid "Checked: %s"
+msgstr "Проверено: %s"
+
+msgid "Available actions"
+msgstr "Доступные действия"
+
+msgid "Map of options"
+msgstr "Карта вариантов действий"
+
+msgid "Map of collection points"
+msgstr "Карта пунктов приёма"
+
+msgid "Important conditions"
+msgstr "Важные условия"
+
+msgid "Good to know"
+msgstr "Полезно знать"
+
+msgid "For example: mattress, battery..."
+msgstr "Например: матрас, батарейка..."
+
+msgid "Take a photo"
+msgstr "Сфотографировать"
+
+msgid "Scan a barcode"
+msgstr "Отсканировать штрих-код"
+
+msgid "Find"
+msgstr "Найти"
+
+msgid "Clear search"
+msgstr "Очистить поиск"
+
+msgid "Take a photo or describe it"
+msgstr "Сфотографируй или опиши"
+
+msgid "Camera, text or barcode, whichever suits you."
+msgstr "Камера, текст или штрих-код — как удобнее."
+
+msgid "The AI suggests a category"
+msgstr "ИИ подсказывает категорию"
+
+msgid "You learn exactly where it belongs, and why."
+msgstr "Узнаёшь, куда именно это относится — и почему."
+
+msgid "You find a point nearby"
+msgstr "Находишь пункт рядом"
+
+msgid "The nearest container, machine or collection point."
+msgstr "Ближайший контейнер, автомат или пункт приёма."
+
+msgid "How to use the recycling assistant"
+msgstr "Как пользоваться помощником переработки"
+
+msgid "Orange container"
+msgstr "Оранжевый контейнер"
+
+msgid "FAQ"
+msgstr "FAQ"

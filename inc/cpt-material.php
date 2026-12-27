@@ -1,12 +1,12 @@
 <?php
 /**
- * CPT «material» — это шаблон «Статья» из Figma (Пластик, Бумага, Стекло, Батарейки...).
- * Специально НЕ используем стандартные Posts, чтобы не смешивать с блогом/новостями,
- * если он появится позже.
+ * The "material" post type is the "Article" template from Figma (Plastic, Paper, Glass, Batteries...).
+ * Standard Posts are deliberately not used, so materials never mix with a blog or news
+ * if one is added later.
  *
- * Таксономия «material_category» — это и есть категории с страницы «Куда выбросить?».
- * Архив по этой таксономии (archive-material.php) заменяет собой отдельную страницу-хаб —
- * добавили новую статью с нужной категорией, и она сама появилась в списке, без ручной правки.
+ * The "material_category" taxonomy holds the categories of the "Where to dispose?" page.
+ * The archive (archive-material.php) replaces a separate hub page:
+ * a new article with a category appears in the list by itself, with no manual editing.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,13 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 function rh_register_material_cpt() {
 
 	$labels = array(
-		'name'          => __( 'Материалы', 'recycle-helper' ),
-		'singular_name' => __( 'Материал', 'recycle-helper' ),
-		'add_new_item'  => __( 'Добавить материал', 'recycle-helper' ),
-		'edit_item'     => __( 'Редактировать материал', 'recycle-helper' ),
-		'all_items'     => __( 'Все материалы', 'recycle-helper' ),
-		'search_items'  => __( 'Искать материалы', 'recycle-helper' ),
-		'menu_name'     => __( 'Материалы', 'recycle-helper' ),
+		'name'          => __( 'Materials', 'recycle-helper' ),
+		'singular_name' => __( 'Material', 'recycle-helper' ),
+		'add_new_item'  => __( 'Add material', 'recycle-helper' ),
+		'edit_item'     => __( 'Edit material', 'recycle-helper' ),
+		'all_items'     => __( 'All materials', 'recycle-helper' ),
+		'search_items'  => __( 'Search materials', 'recycle-helper' ),
+		'menu_name'     => __( 'Materials', 'recycle-helper' ),
 	);
 
 	register_post_type(
@@ -30,11 +30,11 @@ function rh_register_material_cpt() {
 		array(
 			'labels'       => $labels,
 			'public'       => true,
-			'has_archive'  => true, // archive-material.php — это хаб «Куда выбросить?»
-			'show_in_rest' => true, // нужно для Gutenberg и для REST API (поиск/AI берут данные отсюда)
+			'has_archive'  => true, // archive-material.php is the "Where to dispose?" hub
+			'show_in_rest' => true, // needed by Gutenberg and the REST API (search and AI read data from here)
 			'menu_icon'    => 'dashicons-recycle',
 			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-			'rewrite'      => array( 'slug' => 'materials' ), // URL вида /materials/plastic/
+			'rewrite'      => array( 'slug' => 'materials' ), // URLs like /materials/plastic/
 		)
 	);
 }
@@ -43,9 +43,9 @@ add_action( 'init', 'rh_register_material_cpt' );
 function rh_register_material_taxonomy() {
 
 	$labels = array(
-		'name'          => __( 'Редакционные категории / похожие материалы', 'recycle-helper' ),
-		'singular_name' => __( 'Категория контента', 'recycle-helper' ),
-		'all_items'     => __( 'Все категории контента', 'recycle-helper' ),
+		'name'          => __( 'Editorial categories / related materials', 'recycle-helper' ),
+		'singular_name' => __( 'Content category', 'recycle-helper' ),
+		'all_items'     => __( 'All content categories', 'recycle-helper' ),
 	);
 
 	register_taxonomy(
@@ -77,8 +77,8 @@ function rh_register_material_category_meta() {
 add_action( 'init', 'rh_register_material_category_meta' );
 
 /**
- * Категории материалов теперь являются фильтром единой страницы «Куда выбросить?»,
- * а не отдельными публичными страницами-дублями.
+ * Material categories are now a filter on the single "Where to dispose?" page,
+ * not separate public duplicate pages.
  */
 function rh_redirect_material_category_archives() {
 	if ( ! is_tax( 'material_category' ) ) {
@@ -100,39 +100,39 @@ function rh_redirect_material_category_archives() {
 add_action( 'template_redirect', 'rh_redirect_material_category_archives' );
 
 /**
- * Стартовый набор категорий для единой страницы «Куда выбросить?».
+ * Default set of categories for the single "Where to dispose?" page.
  */
 function rh_get_default_material_categories() {
 	return array(
-		'plastic'            => __( 'Пластик', 'recycle-helper' ),
-		'metal'              => __( 'Металл', 'recycle-helper' ),
-		'paper'              => __( 'Бумага и картон', 'recycle-helper' ),
-		'glass'              => __( 'Стекло', 'recycle-helper' ),
-		'food-waste'         => __( 'Пищевые отходы', 'recycle-helper' ),
-		'deposit'            => __( 'Депозит', 'recycle-helper' ),
-		'hazardous'          => __( 'Опасные отходы', 'recycle-helper' ),
-		'electronics'        => __( 'Электроника и бытовая техника', 'recycle-helper' ),
-		'textile'            => __( 'Текстиль', 'recycle-helper' ),
-		'bulky'              => __( 'Крупногабаритные', 'recycle-helper' ),
-		'cooking-oil'        => __( 'Пищевое масло', 'recycle-helper' ),
-		'construction-waste' => __( 'Строительные отходы', 'recycle-helper' ),
+		'plastic'            => __( 'Plastic', 'recycle-helper' ),
+		'metal'              => __( 'Metal', 'recycle-helper' ),
+		'paper'              => __( 'Paper and cardboard', 'recycle-helper' ),
+		'glass'              => __( 'Glass', 'recycle-helper' ),
+		'food-waste'         => __( 'Food waste', 'recycle-helper' ),
+		'deposit'            => __( 'Deposit', 'recycle-helper' ),
+		'hazardous'          => __( 'Hazardous waste', 'recycle-helper' ),
+		'electronics'        => __( 'Electronics and appliances', 'recycle-helper' ),
+		'textile'            => __( 'Textiles', 'recycle-helper' ),
+		'bulky'              => __( 'Bulky items', 'recycle-helper' ),
+		'cooking-oil'        => __( 'Cooking oil', 'recycle-helper' ),
+		'construction-waste' => __( 'Construction waste', 'recycle-helper' ),
 	);
 }
 
 /**
- * Единый справочник способов сдачи для ACF, фильтра каталога и карточек.
+ * One list of drop-off methods for ACF, the catalog filter and the cards.
  */
 function rh_get_material_dropoff_methods() {
 	return array(
-		'machine'        => __( 'Автомат', 'recycle-helper' ),
-		'store-pharmacy' => __( 'Магазин/аптека', 'recycle-helper' ),
-		'site'           => __( 'Площадка', 'recycle-helper' ),
-		'network'        => __( 'Отдельная сеть точек', 'recycle-helper' ),
+		'machine'        => __( 'Machine', 'recycle-helper' ),
+		'store-pharmacy' => __( 'Shop/pharmacy', 'recycle-helper' ),
+		'site'           => __( 'Site', 'recycle-helper' ),
+		'network'        => __( 'Separate network of points', 'recycle-helper' ),
 	);
 }
 
 /**
- * Возвращает стабильный внутренний ключ категории, общий для всех языков.
+ * Returns the stable internal category key, shared by all languages.
  */
 function rh_get_material_category_key( $term ) {
 	if ( is_numeric( $term ) ) {
@@ -172,7 +172,7 @@ function rh_get_material_category_key( $term ) {
 }
 
 /**
- * Добавляет недостающие категории и обновляет названия уже существующих slug.
+ * Adds missing categories and updates the names of existing slugs.
  */
 function rh_sync_default_material_categories() {
 	foreach ( rh_get_default_material_categories() as $slug => $name ) {
@@ -200,8 +200,8 @@ function rh_sync_default_material_categories() {
 }
 
 /**
- * Удаляет только известные старые ручные термины. Новые неизвестные термины
- * не трогаем: это могут быть переводы, созданные мультиязычным плагином.
+ * Removes only known old manual terms. Unknown new terms are left alone:
+ * they may be translations created by the multilingual plugin.
  */
 function rh_delete_legacy_material_categories() {
 	$legacy_slugs = array(
@@ -235,7 +235,7 @@ function rh_create_default_material_categories() {
 add_action( 'after_switch_theme', 'rh_create_default_material_categories' );
 
 /**
- * На уже активной теме синхронизирует новый список один раз без переактивации.
+ * On an already active theme, syncs the new list once without reactivation.
  */
 function rh_migrate_default_material_categories() {
 	$migration_version = 4;
@@ -251,7 +251,7 @@ function rh_migrate_default_material_categories() {
 add_action( 'init', 'rh_migrate_default_material_categories', 20 );
 
 /**
- * Возвращает категории в продуктовой последовательности, а не по алфавиту.
+ * Returns categories in product order, not alphabetically.
  */
 function rh_get_material_category_terms() {
 	$args = array(
@@ -323,7 +323,7 @@ function rh_get_material_category_terms() {
 }
 
 /**
- * Нормализует кириллические slug для материалов, чтобы URL не превращались в %d0...
+ * Turns Cyrillic material slugs into Latin ones, so URLs do not become %d0...
  */
 function rh_latinize_slug( $text ) {
 	$text = rawurldecode( $text );
@@ -350,8 +350,8 @@ function rh_latinize_slug( $text ) {
 }
 
 /**
- * Один раз после смены URL-структуры обновляет rewrite-правила и уже созданные
- * материалы с кириллическими slug. Ручные латинские slug не трогает.
+ * After the URL structure changed, refreshes rewrite rules once and updates existing
+ * materials with Cyrillic slugs. Manual Latin slugs are left as they are.
  */
 function rh_migrate_material_urls() {
 	$migration_version = 1;
@@ -393,8 +393,8 @@ function rh_migrate_material_urls() {
 add_action( 'init', 'rh_migrate_material_urls', 20 );
 
 /**
- * Для новых материалов, созданных из русского заголовка, сразу предлагает
- * латинский slug. Ручные латинские slug редактора не меняет.
+ * Suggests a Latin slug right away for new materials with a Russian title.
+ * An editor's manual Latin slug is never changed.
  */
 function rh_normalize_material_insert_slug( $data, $postarr ) {
 	$normalized_post_types = array( 'material', 'search_result' );

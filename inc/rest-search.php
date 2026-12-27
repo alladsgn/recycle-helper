@@ -1,13 +1,13 @@
 <?php
 /**
- * REST-эндпоинт /wp-json/recycle/v1/search
+ * REST endpoint /wp-json/recycle/v1/search
  *
- * Смысл существования этого файла: ключ Claude API живёт только здесь, на сервере.
- * Браузер шлёт запрос СЮДА (на свой же сайт), а уже отсюда PHP стучится в Anthropic —
- * так ключ никогда не появляется в исходном коде страницы.
+ * Why this file exists: the Claude API key lives only here, on the server.
+ * The browser sends its request HERE (to the same site), and PHP calls Anthropic from here,
+ * so the key never appears in the page source.
  *
- * Сейчас это заглушка: возвращает тестовый ответ, чтобы фронтенд можно было
- * собирать и тестировать уже сейчас, не дожидаясь настоящей интеграции с API.
+ * For now this is a stub: it returns a test answer, so the front end can be
+ * built and tested before the real API integration is in place.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,7 +21,7 @@ function rh_register_search_route() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'rh_handle_search_request',
-			'permission_callback' => '__return_true', // публичный эндпоинт, без входа в аккаунт
+			'permission_callback' => '__return_true', // public endpoint, no login required
 		)
 	);
 }
@@ -188,7 +188,7 @@ function rh_handle_search_request( WP_REST_Request $request ) {
 	$mode       = sanitize_key( $request->get_param( 'mode' ) ); // text | photo | barcode
 
 	if ( empty( $query_text ) && 'photo' !== $mode ) {
-		return new WP_Error( 'rh_empty_query', __( 'Пустой запрос', 'recycle-helper' ), array( 'status' => 400 ) );
+		return new WP_Error( 'rh_empty_query', __( 'Empty query', 'recycle-helper' ), array( 'status' => 400 ) );
 	}
 
 	if ( 'text' === $mode ) {
@@ -211,8 +211,8 @@ function rh_handle_search_request( WP_REST_Request $request ) {
 		return rh_search_redirect_response( 'search_result_template', get_permalink( $search_result ), get_the_title( $search_result ) );
 	}
 
-	$ai_result = function_exists( 'rh_ai_result_get_or_create' ) ? rh_ai_result_get_or_create( $query_text ? $query_text : __( 'предмет с фото', 'recycle-helper' ) ) : null;
-	$item      = $ai_result['sourceQuery'] ?? ( $query_text ? $query_text : __( 'предмет с фото', 'recycle-helper' ) );
+	$ai_result = function_exists( 'rh_ai_result_get_or_create' ) ? rh_ai_result_get_or_create( $query_text ? $query_text : __( 'item from a photo', 'recycle-helper' ) ) : null;
+	$item      = $ai_result['sourceQuery'] ?? ( $query_text ? $query_text : __( 'item from a photo', 'recycle-helper' ) );
 
 	return rest_ensure_response(
 		array(

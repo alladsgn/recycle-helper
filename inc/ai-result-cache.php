@@ -101,7 +101,7 @@ function rh_ai_result_infer_category_key( $query ) {
 function rh_ai_result_category_label( $category_key ) {
 	$categories = function_exists( 'rh_get_default_material_categories' ) ? rh_get_default_material_categories() : array();
 
-	return $categories[ $category_key ] ?? __( 'Материал', 'recycle-helper' );
+	return $categories[ $category_key ] ?? __( 'Material', 'recycle-helper' );
 }
 
 function rh_ai_result_mock_response( $query, $normalized_key ) {
@@ -116,23 +116,23 @@ function rh_ai_result_mock_response( $query, $normalized_key ) {
 			'key'   => $category_key,
 			'label' => rh_ai_result_category_label( $category_key ),
 		),
-		'warningText'   => __( '🤖 Ответ ИИ, не проверен человеком. Перед поездкой уточните правила конкретного пункта приёма.', 'recycle-helper' ),
+		'warningText'   => __( '🤖 AI answer, not checked by a person. Check the rules of the collection point before you go.', 'recycle-helper' ),
 		'options'       => array(
 			array(
 				'type'          => 'primary',
 				'dropoffMethod' => 'site',
-				'dropoffLabel'  => __( 'Площадка', 'recycle-helper' ),
-				'badge'         => __( 'Рекомендуем', 'recycle-helper' ),
-				'title'         => __( 'Пункт приёма или специализированная площадка', 'recycle-helper' ),
-				'text'          => __( 'Выберите пункт, который принимает такой тип предметов, и уточните условия перед визитом.', 'recycle-helper' ),
+				'dropoffLabel'  => __( 'Site', 'recycle-helper' ),
+				'badge'         => __( 'Recommended', 'recycle-helper' ),
+				'title'         => __( 'Collection point or specialized site', 'recycle-helper' ),
+				'text'          => __( 'Choose a point that accepts this type of item and check its conditions before you go.', 'recycle-helper' ),
 			),
 			array(
 				'type'          => 'secondary',
 				'dropoffMethod' => 'network',
-				'dropoffLabel'  => __( 'Отдельная сеть точек', 'recycle-helper' ),
-				'badge'         => __( 'Также подходит', 'recycle-helper' ),
-				'title'         => __( 'Специализированная сеть сбора', 'recycle-helper' ),
-				'text'          => __( 'Если предмет не принимают в обычные контейнеры, ищите отдельные точки сбора по этой категории.', 'recycle-helper' ),
+				'dropoffLabel'  => __( 'Separate network of points', 'recycle-helper' ),
+				'badge'         => __( 'Also suitable', 'recycle-helper' ),
+				'title'         => __( 'Specialized collection network', 'recycle-helper' ),
+				'text'          => __( 'If the item does not go in ordinary containers, look for dedicated collection points for this category.', 'recycle-helper' ),
 			),
 		),
 		'generatedAt'   => current_time( 'mysql' ),
@@ -253,7 +253,7 @@ function rh_handle_ai_result_cache_reset( WP_REST_Request $request ) {
 	$key = sanitize_text_field( $request->get_param( 'key' ) );
 
 	if ( ! rh_ai_result_delete_cache( $key ) ) {
-		return new WP_Error( 'rh_ai_cache_empty_key', __( 'Не указан ключ кэша', 'recycle-helper' ), array( 'status' => 400 ) );
+		return new WP_Error( 'rh_ai_cache_empty_key', __( 'Cache key is missing', 'recycle-helper' ), array( 'status' => 400 ) );
 	}
 
 	return rest_ensure_response(

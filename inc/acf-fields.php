@@ -1,8 +1,8 @@
 <?php
 /**
- * Поля для CPT «material», через плагин Advanced Custom Fields (бесплатная версия достаточно).
- * Этот файл подключается из functions.php только если ACF уже установлен и активирован —
- * поставьте плагин первым делом, иначе поля просто не появятся в админке.
+ * Fields for the "material" post type, via the Advanced Custom Fields plugin (the free version is enough).
+ * functions.php loads this file only when ACF is installed and active;
+ * without the plugin the fields simply do not appear in the admin.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
